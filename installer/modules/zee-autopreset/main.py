@@ -4,8 +4,9 @@
 Only in the unattended sequence and only while /run/zeeos-autoinstall/preset.json exists. Creates
 the preset user (wheel, password from the preset via chpasswd stdin, never on a command line or in
 the log) and installs the test-only first-boot marker unit (zeeos-install-markers), which prints
-ZEEOS_BOOTMENU, ZEEOS_ROOTFS and ZEEOS_DESKTOP_READY on the installed system. Interactive installs
-never run this job, so they never get that unit. The preset's optional console= value goes to
+ZEEOS_BOOTMENU, ZEEOS_ROOTFS and ZEEOS_DESKTOP_READY on the installed system, plus a drop-in that lets
+the hardening check run there (ZEEOS_HARDENING_*). Interactive installs never run this job, so they get
+neither. The preset's optional console= value goes to
 globalstorage `zeeConsole` for zee-bootmenu (serial console on the installed system, #250). Writes only inside the target root, no disk
 device. Dry run: globalstorage `zeeDryRun` true, or ZEE_DRY_RUN=1.
 """
@@ -24,6 +25,10 @@ RUN = Path("/run/zeeos-autoinstall")
 FIRSTBOOT = Path("/usr/share/zeeos/autoinstall/firstboot")
 UNIT = "zeeos-install-markers.service"
 SCRIPT = "zeeos-install-markers"
+# The hardening check (security/overlay) is enabled in the image but conditioned to live boots. On a test install the
+# installed system runs it too, so CI sees ZEEOS_HARDENING_OK ... autoupdate=on (Phase 5 exit check 2, #321): an empty
+# ConditionKernelCommandLine= resets the unit's condition list.
+HARDENING_DROPIN = "etc/systemd/system/zeeos-hardening-check.service.d/50-zeeos-test-preset.conf"
 
 
 def pretty_name() -> str:
@@ -89,6 +94,12 @@ def run():
             shutil.copy(FIRSTBOOT / SCRIPT, dst_bin)
             os.chmod(dst_unit, 0o644)
             os.chmod(dst_bin, 0o755)
+            dropin = Path(root, HARDENING_DROPIN)
+            dropin.parent.mkdir(parents=True, exist_ok=True)
+            dropin.write_text("# Test preset only (zee-autopreset, #321): run the hardening check on the installed system.\n"
+                              "[Unit]\nConditionKernelCommandLine=\n")
+            os.chmod(dropin, 0o644)
+        relabel(root, [os.path.dirname(HARDENING_DROPIN), HARDENING_DROPIN], dry)
         chroot(root, ["systemctl", "enable", UNIT], dry)
     except (OSError, RuntimeError, KeyError) as e:
         return fail(str(e))
