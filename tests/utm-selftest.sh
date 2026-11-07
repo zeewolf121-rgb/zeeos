@@ -61,7 +61,7 @@ if BUNDLE=$tmp/nonexistent vm/utm/utm-test.sh >/dev/null 2>&1; then die "missing
 utm_replay() {
   local fx=$1 want=$2 extra=$3 o rc=0; shift 3
   o=$tmp/t-${fx%.log}-${extra//[^a-z0-9]/}
-  env FAKE_SERIAL=tests/fixtures/$fx QEMU_BIN=$tmp/qemu QEMU_IMG=$tmp/qemu-img FW_CODE=$fw FW_VARS=$fw \
+  env FAKE_SERIAL=${FXDIR:-tests/fixtures}/$fx QEMU_BIN=$tmp/qemu QEMU_IMG=$tmp/qemu-img FW_CODE=$fw FW_VARS=$fw \
     BUNDLE=$tmp/b/zeeos-1.2.3-aarch64.utm.zip OUT=$o SETTLE=0 TIMEOUT=6 HARDENING_TIMEOUT=3 ${extra/#-/X=} \
     vm/utm/utm-test.sh >"$o.log" 2>&1 || rc=$?
   if { [ "$want" = pass ] && [ "$rc" != 0 ]; } || { [ "$want" = fail ] && [ "$rc" = 0 ]; }; then
@@ -81,6 +81,36 @@ utm_replay serial-oem-hardening-missing.log fail - 'hardening-timeout'
 utm_replay serial-oem-no-sddm.log fail - 'missing_markers" value="sddm"'
 utm_replay serial-oem-failed.log fail - 'boot_failed'
 utm_replay serial-oem-wizard-died.log fail - 'wizard_session_ended'
+
+# Phase-6 markers (phase-6.md). The tails are appended to the real oem console log; SEED_USER=1 makes ZEEOS_DESKTOP_READY part
+# of the pass marker and attaches the seed disk that creates the first user.
+mkdir -p "$tmp/fx"
+for t in ok branding-fail firstrun-missing ram-over no-announce; do
+  cat tests/fixtures/serial-oem-ok.log "tests/fixtures/serial-utm-p6-$t.tail" > "$tmp/fx/serial-oem-p6-$t.log"
+done
+export FXDIR=$tmp/fx
+utm_replay serial-oem-p6-ok.log pass SEED_USER=1 'failures="0"' 'branding" value="ok"' 'firstrun" value="ok"' \
+  'idle_ram_mb" value="976"' 'seed_user" value="1"' 'branding_logo" value="present"'
+sd=$tmp/t-serial-oem-p6-ok-1  # utm_replay names the directory after the lower-case/digit part of the env assignment
+grep -q '^user=zee$' "$sd/seed.conf" && grep -q '^password=.' "$sd/seed.conf" \
+  && grep -q '^firstrun_layout=hybrid$' "$sd/seed.conf" || die "seed disk preset lacks the first user"
+[ -s "$sd/seed.img" ] || die "no seed disk"
+# Without a seed, the same log passes on the OEM markers alone; the announced checks still count.
+utm_replay serial-oem-p6-ok.log pass - 'failures="0"' 'seed_user" value="0"' 'branding" value="ok"'
+# No ZEEOS_DESKTOP_READY with a seeded user: the pass marker is missing.
+utm_replay serial-oem-ok.log fail SEED_USER=1 'timeout' 'seed_user" value="1"'
+utm_replay serial-oem-p6-no-announce.log pass - 'failures="0"' 'branding" value="none"' 'firstrun" value="none"' 'idle_ram_mb" value="976"'
+utm_replay serial-oem-p6-branding-fail.log fail SEED_USER=1 'branding-fail' 'theme is bgrt, want zeeos'
+utm_replay serial-oem-p6-firstrun-missing.log fail SEED_USER=1 'firstrun-timeout' 'no ZEEOS_FIRSTRUN_OK'
+utm_replay serial-oem-p6-ram-over.log fail - 'idle-ram-over' 'idle_ram_mb" value="1269"' 'limit 1200 MB'
+utm_replay serial-oem-p6-ram-over.log pass MAX_IDLE_MB=1300 'failures="0"'
+# The seed disk is only in the QEMU command with SEED_USER=1, and a dry run writes nothing.
+out=$(DRY_RUN=1 SEED_USER=1 BUNDLE=$tmp/b/zeeos-1.2.3-aarch64.utm.zip OUT=$tmp/dry-seed FW_CODE=$fw FW_VARS=$fw vm/utm/utm-test.sh)
+grep -q 'serial=ZEEOS-AUTOINSTALL' <<<"$out" || die "seed disk missing from the QEMU command"
+[ ! -e "$tmp/dry-seed/seed.img" ] || die "dry run wrote the seed disk"
+if grep -q 'ZEEOS-AUTOINSTALL' <<<"$(DRY_RUN=1 BUNDLE=$tmp/b/zeeos-1.2.3-aarch64.utm.zip OUT=$tmp/dry-noseed FW_CODE=$fw FW_VARS=$fw vm/utm/utm-test.sh)"; then
+  die "seed disk attached without SEED_USER=1"; fi
+unset FXDIR
 
 # UTM refuses a config without a key it decodes unconditionally (Codex P1 on #313).
 python3 -I - "$b/config.plist" "$tmp/broken.plist" <<'PY'

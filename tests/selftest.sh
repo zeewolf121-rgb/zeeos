@@ -54,6 +54,21 @@ replay serial-hardening-missing.log fail 'hardening" value="timeout"' 'hardening
 replay serial-hardening-sb-mismatch.log fail 'secureboot-marker-on' 'secureboot_guest" value="on"'
 REPLAY_SB=on replay serial-hardening-sb-on-mismatch.log fail 'secureboot-marker-off' 'secureboot_guest" value="off"'
 
+# Phase-6 marker protocol: ZEEOS_BRANDING_* and the idle-RAM limit. No announce = nothing new is checked.
+replay serial-branding-ok.log pass 'branding" value="ok"' 'branding_logo" value="present"' 'idle_ram_mb" value="976"' \
+  'tests="3"' 'failures="0"' 'name="boot.x86_64.sb-off.branding"' 'name="boot.x86_64.sb-off.idle-ram"'
+replay serial-branding-no-announce.log pass 'branding" value="none"' 'idle_ram_mb" value="976"' 'tests="2"' 'failures="0"'
+if grep -q '\.branding"' "$tmp/out-serial-branding-no-announce/junit.xml"; then
+  echo "FAIL: no-announce run has a branding testcase" >&2; exit 1; fi
+replay serial-plain.log pass 'branding" value="none"' 'idle_ram_mb" value="n/a"' 'tests="1"'
+replay serial-branding-fail.log fail 'branding" value="fail"' 'branding-fail' 'theme is bgrt, want zeeos'
+replay serial-branding-missing.log fail 'branding" value="timeout"' 'branding-timeout' 'no ZEEOS_BRANDING_OK'
+replay serial-branding-wrong-os.log fail 'branding" value="fail"' 'missing sddm=zeeos' 'missing os=ZeeOS' 'branding_logo" value="missing"'
+# Idle RAM: 1300000 KB is over the limit; 1228800 KB (1200 MB) is the first failing value; MAX_IDLE_MB moves the line.
+replay serial-ram-over.log fail 'idle_ram_mb" value="1269"' 'idle-ram-over' 'name="boot.x86_64.sb-off.idle-ram"><failure' 'limit 1200 MB'
+replay serial-ram-edge.log fail 'idle_ram_mb" value="1200"' 'idle-ram-over'
+MAX_IDLE_MB=1300 replay serial-ram-over.log pass 'idle_ram_mb" value="1269"' 'failures="0"'
+
 # Real baselines present: a copy of the harness with a full-size baseline at the default location.
 # An unisolated fixture run (1x1 shots) must hit the gate; the isolated runs above must not.
 mkdir -p "$tmp/repo/build/arch/x86_64/baselines"

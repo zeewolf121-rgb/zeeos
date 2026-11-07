@@ -53,6 +53,86 @@ hardening_worst() {
   echo none
 }
 
+# --- Phase-6 marker protocol (docs/phases/phase-6.md): ZEEOS_BRANDING_*, ZEEOS_FIRSTRUN_*, idle RAM ---------------------
+# Same shape as the hardening check: the CHECK announce makes the harness wait for an OK; no announce, nothing checked.
+# PREFIX is BRANDING or FIRSTRUN.
+
+# marker_wait PREFIX LOG SECONDS PID: block until an OK or FAIL line shows up, the timeout runs out, or PID is gone.
+marker_wait() {
+  local t=$SECONDS
+  while (( SECONDS - t < $3 )); do
+    grep -aq -e "^ZEEOS_$1_OK" -e "^ZEEOS_$1_FAIL" "$2" 2>/dev/null && return 0
+    kill -0 "$4" 2>/dev/null || return 1
+    sleep 2
+  done
+  return 1
+}
+
+# marker_state PREFIX LOG WAITED(0|1) [EXPECT...] -> none | ok | fail | timeout | unchecked
+#   fail      a _FAIL line (wins over OK), or an OK line that lacks one of the EXPECT words (e.g. plymouth=zeeos)
+#   ok        an OK line carrying every EXPECT word
+#   timeout   announced, no OK, and the caller waited (WAITED=1)
+#   unchecked announced, no OK, caller did not wait (the boot had already failed)
+#   none      no announce: nothing is checked
+marker_state() {
+  local p=$1 log=$2 waited=$3 line w; shift 3
+  if grep -aq "^ZEEOS_${p}_FAIL" "$log" 2>/dev/null; then echo fail; return 0; fi
+  line=$(grep -aom1 "^ZEEOS_${p}_OK.*" "$log" 2>/dev/null | tr -d '\r' || true)
+  if [ -n "$line" ]; then
+    for w in "$@"; do
+      case " $line " in *" $w "*) ;; *) echo fail; return 0;; esac
+    done
+    echo ok; return 0
+  fi
+  if grep -aq "^ZEEOS_${p}_CHECK" "$log" 2>/dev/null; then
+    if [ "$waited" = 1 ]; then echo timeout; else echo unchecked; fi
+  else echo none; fi
+}
+
+# marker_msg PREFIX STATE LOG [EXPECT...] -> human text for a junit failure
+marker_msg() {
+  local p=$1 st=$2 log=$3 line w; shift 3
+  case $st in
+    timeout) echo "ZEEOS_${p}_CHECK announced but no ZEEOS_${p}_OK";;
+    fail)
+      line=$(grep -aom1 "^ZEEOS_${p}_FAIL.*" "$log" | tr -d '\r' || true)
+      if [ -z "$line" ]; then
+        line=$(grep -aom1 "^ZEEOS_${p}_OK.*" "$log" | tr -d '\r' || true)
+        for w in "$@"; do case " $line " in *" $w "*) ;; *) line="$line (missing $w)";; esac; done
+      fi
+      echo "$line";;
+  esac
+}
+
+# The branding OK line must show the ZeeOS plymouth theme, SDDM theme and os-release name (logo= is only recorded).
+BRANDING_EXPECT=(plymouth=zeeos sddm=zeeos os=ZeeOS)
+branding_state() { marker_state BRANDING "$1" "$2" "${BRANDING_EXPECT[@]}"; }
+branding_msg() { marker_msg BRANDING "$1" "$2" "${BRANDING_EXPECT[@]}"; }
+# firstrun_state LOG WAITED [EXPECT...]: EXPECT words come from the test preset (layout=hybrid theme=dark accent=#rrggbb).
+firstrun_state() { local l=$1 w=$2; shift 2; marker_state FIRSTRUN "$l" "$w" ${1+"$@"}; }
+firstrun_msg() { local s=$1 l=$2; shift 2; marker_msg FIRSTRUN "$s" "$l" ${1+"$@"}; }
+# branding_logo LOG -> present | missing | n/a (recorded in junit only)
+branding_logo() {
+  local v; v=$(grep -aom1 '^ZEEOS_BRANDING_OK .*' "$1" 2>/dev/null | grep -o 'logo=[a-z]*' | cut -d= -f2 || true)
+  echo "${v:-n/a}"
+}
+
+# Idle RAM (MISSION section 6: under 1.2 GB). ZEEOS_MEM total_kb=<n> available_kb=<n> used_kb=<n> is printed at
+# desktop-ready. idle_ram_mb LOG -> used_kb in MiB (integer), empty when the guest printed no ZEEOS_MEM.
+# MAX_IDLE_MB (default 1200, a little under 1.2 GiB) is the limit: used >= MAX_IDLE_MB fails.
+idle_ram_mb() {
+  local kb; kb=$(grep -aom1 '^ZEEOS_MEM .*' "$1" 2>/dev/null | grep -o 'used_kb=[0-9]*' | cut -d= -f2 || true)
+  [ -z "$kb" ] || echo $((kb / 1024))
+}
+# mem_state LOG -> none (no ZEEOS_MEM) | ok | over
+mem_state() {
+  local mb; mb=$(idle_ram_mb "$1")
+  if [ -z "$mb" ]; then echo none
+  elif [ "$mb" -ge "${MAX_IDLE_MB:-1200}" ]; then echo over
+  else echo ok; fi
+}
+mem_msg() { echo "idle RAM $(idle_ram_mb "$1") MB, limit ${MAX_IDLE_MB:-1200} MB (MISSION section 6)"; }
+
 # --- OEM disk (vm/oem-boot-test.sh, #277) -----------------------------------------------------------------------
 # The raw oem disk has no user until the plasma-setup wizard runs (no default passwords, docs/phases/phase-5.md), so
 # there is no ZEEOS_DESKTOP_READY. The markers below are what the stock Fedora kernel and systemd print on the

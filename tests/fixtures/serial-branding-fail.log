@@ -1,0 +1,5 @@
+secureboot: Secure boot disabled
+ZEEOS_BRANDING_CHECK
+ZEEOS_DESKTOP_READY
+ZEEOS_MEM total_kb=4000000 available_kb=3000000 used_kb=1000000
+ZEEOS_BRANDING_FAIL plymouth: theme is bgrt, want zeeos

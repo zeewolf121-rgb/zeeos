@@ -1,0 +1,4 @@
+secureboot: Secure boot disabled
+ZEEOS_BRANDING_CHECK
+ZEEOS_DESKTOP_READY
+ZEEOS_BRANDING_OK plymouth=zeeos sddm=breeze os=Fedora logo=missing
