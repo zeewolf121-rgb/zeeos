@@ -4,6 +4,8 @@
 # Env: ARCH=x86_64|aarch64  SECUREBOOT=on|off  ISO=<path>  DISK=<seed image, optional>
 #      OUT=<result dir>  TIMEOUT=<seconds>  MARKER=<serial string>  DRY_RUN=1 (print command only)
 #      THEME_TIMEOUT=<seconds, default 600> per theme/layout step, and for ZEEOS_HARDENING_OK after its announce
+#      THEME_TIMEOUT also bounds the wait for ZEEOS_BRANDING_OK after ZEEOS_BRANDING_CHECK (phase-6 marker protocol)
+#      MAX_IDLE_MB=<default 1200>: a ZEEOS_MEM line with used_kb at or above it fails the cell (MISSION section 6)
 #      SCREENSHOT_DELAY=<seconds after the marker; default 0, 90 under TCG>
 #      QEMU_BIN / FW_CODE / FW_VARS override the emulator and firmware (offline tests/selftest.sh)
 # Writes OUT/{serial.log,screenshot.ppm,junit.xml,accel}. DISK is attached through a qcow2
@@ -110,7 +112,7 @@ wait_for() {
 }
 # stepres[i] is the result of steps[i]. Indexed arrays only, and every expansion of a maybe-empty array is
 # guarded: the macOS runner's bash is 3.2 (no declare -A, and "${a[@]}" of an empty array trips set -u).
-theme=none; layout=none; hwaited=0; steps=(); stepres=()
+theme=none; layout=none; hwaited=0; bwaited=0; steps=(); stepres=()
 start=$SECONDS; result=timeout; retried=0
 while (( SECONDS - start < TIMEOUT )); do
   if grep -aq -- "$MARKER" "$OUT/serial.log"; then result=pass; break; fi
@@ -176,6 +178,10 @@ if kill -0 "$qpid" 2>/dev/null; then
   if [ "$result" = pass ] && grep -aq '^ZEEOS_HARDENING_CHECK' "$OUT/serial.log"; then
     hwaited=1; hardening_wait "$OUT/serial.log" "${THEME_TIMEOUT:-600}" "$qpid" || true
   fi
+  # Branding check (phase-6.md marker protocol): same rule, announce first, then wait for the verdict.
+  if [ "$result" = pass ] && grep -aq '^ZEEOS_BRANDING_CHECK' "$OUT/serial.log"; then
+    bwaited=1; marker_wait BRANDING "$OUT/serial.log" "${THEME_TIMEOUT:-600}" "$qpid" || true
+  fi
   python3 -I "$here/qmp.py" "$sock" quit >/dev/null 2>&1 || true
 fi
 
@@ -210,8 +216,13 @@ sbg=$(sb_guest "$OUT/serial.log")
 if [ "$sbg" != unreported ] && [ "$sbg" != "$SECUREBOOT" ]; then result="$result,secureboot-marker-$sbg"; fi
 hard=$(hardening_state "$OUT/serial.log" "$hwaited")
 case $hard in fail|timeout) result="$result,hardening-$hard";; esac
+brand=$(branding_state "$OUT/serial.log" "$bwaited")
+case $brand in fail|timeout) result="$result,branding-$brand";; esac
+ram_mb=$(idle_ram_mb "$OUT/serial.log"); ramst=$(mem_state "$OUT/serial.log")
+[ "$ramst" != over ] || result="$result,idle-ram-over"
 
 name="boot.$ARCH.sb-$SECUREBOOT"
+esc() { sed -e 's/&/\&amp;/g' -e 's/"/\&quot;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
 fail=1; [ "$result" = pass ] && fail=0
 {
   echo '<?xml version="1.0" encoding="UTF-8"?>'
@@ -219,13 +230,19 @@ fail=1; [ "$result" = pass ] && fail=0
   nfail=$fail; for r in ${stepres[@]+"${stepres[@]}"}; do [ "$r" = ok ] || [ "$r" = skipped ] || nfail=$((nfail + 1)); done
   nhard=0; [ "$hard" = none ] || nhard=1
   case $hard in fail|timeout) nfail=$((nfail + 1));; esac
-  printf '<testsuite name="zeeos-boot" tests="%d" failures="%d" time="%d">\n' "$((1 + ${#steps[@]} + nhard))" "$nfail" "$elapsed"
+  nbrand=0; [ "$brand" = none ] || nbrand=1
+  case $brand in fail|timeout) nfail=$((nfail + 1));; esac
+  nram=0; [ "$ramst" = none ] || nram=1
+  [ "$ramst" != over ] || nfail=$((nfail + 1))
+  printf '<testsuite name="zeeos-boot" tests="%d" failures="%d" time="%d">\n' "$((1 + ${#steps[@]} + nhard + nbrand + nram))" "$nfail" "$elapsed"
   printf '<properties><property name="accel" value="%s"/><property name="arch" value="%s"/><property name="secureboot" value="%s"/>' "$accel" "$ARCH" "$SECUREBOOT"
   printf '<property name="imgdiff_gate" value="%s"/><property name="boot_retry" value="%d"/>' "$gate" "$retried"
   printf '<property name="theme_check" value="%s"/><property name="boot_seconds" value="%d"/>' "$theme" "$elapsed"
   printf '<property name="layout_check" value="%s"/>' "$layout"
   # secureboot above is what was requested; secureboot_guest is what the guest reported (or unreported).
   printf '<property name="secureboot_guest" value="%s"/><property name="hardening" value="%s"/>' "$sbg" "$hard"
+  printf '<property name="branding" value="%s"/><property name="branding_logo" value="%s"/>' "$brand" "$(branding_logo "$OUT/serial.log")"
+  printf '<property name="idle_ram_mb" value="%s"/>' "${ram_mb:-n/a}"
   for k in total_kb available_kb used_kb; do
     v=$(memkv "$k"); [ -z "$v" ] || printf '<property name="idle_%s" value="%s"/>' "$k" "$v"
   done
@@ -248,6 +265,20 @@ fail=1; [ "$result" = pass ] && fail=0
       *) hmsg=$(hardening_msg "$hard" "$OUT/serial.log" | sed -e 's/&/\&amp;/g' -e 's/"/\&quot;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g')
          printf '<failure message="step hardening: %s"/>' "$hmsg";;
     esac
+    echo '</testcase>'
+  fi
+  if [ "$brand" != none ]; then
+    printf '<testcase classname="boot.step" name="%s.branding">' "$name"
+    case $brand in
+      ok) ;;
+      unchecked) printf '<skipped/>';;
+      *) printf '<failure message="step branding: %s"/>' "$(branding_msg "$brand" "$OUT/serial.log" | esc)";;
+    esac
+    echo '</testcase>'
+  fi
+  if [ "$ramst" != none ]; then
+    printf '<testcase classname="boot.step" name="%s.idle-ram">' "$name"
+    [ "$ramst" = ok ] || printf '<failure message="step idle-ram: %s"/>' "$(mem_msg "$OUT/serial.log" | esc)"
     echo '</testcase>'
   fi
   echo '</testsuite>'

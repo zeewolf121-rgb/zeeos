@@ -20,6 +20,20 @@ at the desktop-ready marker). Without `ZEEOS_THEME_CHECK` nothing changes. junit
 `boot_seconds`, `idle_total_kb`/`idle_available_kb`/`idle_used_kb` (from `ZEEOS_MEM`), and `light_dark_diff_pct`
 (`imgdiff.py`, report-only).
 
+Branding check and idle RAM (phase-6 marker protocol, P6-6): if the guest prints `ZEEOS_BRANDING_CHECK`, the harness
+waits (`THEME_TIMEOUT`) for `ZEEOS_BRANDING_OK plymouth=zeeos sddm=zeeos os=ZeeOS logo=<present|missing>`; a
+`ZEEOS_BRANDING_FAIL`, a missing `_OK`, or an OK line without those three words fails the cell (`branding-fail|timeout`).
+A `ZEEOS_MEM` line is now a gate: `used_kb` of `MAX_IDLE_MB` (default 1200) MiB or more fails with `idle-ram-over`
+(MISSION section 6). junit properties `branding`, `branding_logo`, `idle_ram_mb`, plus `boot.step` testcases `.branding`
+and `.idle-ram`. `vm/install-test.sh` does the same on both boots (`branding-install`, `branding-installed`,
+`idle-ram-installed`) and adds `ZEEOS_FIRSTRUN_CHECK` / `ZEEOS_FIRSTRUN_OK layout= theme= accent=` on the installed
+system, which must equal the wizard preset the harness wrote into the preset disk (`branding_check=1`,
+`firstrun_check=1`, `firstrun_layout|theme|accent=`, defaults hybrid / dark / `#3584e4`; override with
+`FIRSTRUN_LAYOUT|THEME|ACCENT`). `vm/utm/utm-test.sh` checks the same markers and idle RAM; with `SEED_USER=1` it also
+attaches a seed disk (virtio-blk serial `ZEEOS-AUTOINSTALL`, `case=oem`, `user=zee`, a per-run password in
+`OUT/seed.conf`, the same preset keys) and `ZEEOS_DESKTOP_READY` joins the pass marker. The guest side that reads these
+keys is not part of this change (installer and image work); without the announces nothing new is checked.
+
 Gating diff (P3-8): after the run, `tests/imgdiff_gate.py` compares each `screenshot-<step>.ppm` with
 `build/arch/$ARCH/baselines/<step>.ppm` (override with `BASELINES`). Only steps with a baseline are compared; with no
 baseline directory or no matching file nothing is gated. Clock/cursor regions are masked via `masks.txt` in the
