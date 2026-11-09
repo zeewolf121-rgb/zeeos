@@ -1,0 +1,73 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Guest branding check (P6-7, marker protocol in docs/phases/phase-6.md, ADR-0014). Modes:
+#   announce  print ZEEOS_BRANDING_CHECK
+#   check     (default) print ZEEOS_BRANDING_OK plymouth=<t> sddm=<t> os=<NAME> logo=<present|missing>,
+#             or one ZEEOS_BRANDING_FAIL <item>: <reason> per wrong item (items: plymouth, sddm, os-release).
+# ROOT prefixes /etc, /usr and /sys (self-test trees). PLYMOUTH_SET_DEFAULT replaces plymouth-set-default-theme.
+# The logo is only recorded (logo=), it does not fail the check. DRY_RUN=1 prints instead of writing to the ttys.
+set -u
+ROOT=${ROOT:-}
+DRY_RUN=${DRY_RUN:-0}
+PLYMOUTH_SET_DEFAULT=${PLYMOUTH_SET_DEFAULT:-plymouth-set-default-theme}
+WANT_PLYMOUTH=zeeos WANT_SDDM=zeeos WANT_OS=ZeeOS
+
+ttys=()
+for t in ttyS0 ttyAMA0; do
+    read -r type 2>/dev/null <"$ROOT/sys/class/tty/$t/type" &&[ "$type" != 0 ] && [ -w "/dev/$t" ] \
+        && ttys+=("/dev/$t")
+done
+emit() {
+    if [ "$DRY_RUN" = 1 ]; then echo "$*"; return 0; fi
+    echo "$*" | timeout -k 5 30 tee -- "${ttys[@]+"${ttys[@]}"}" /dev/console >/dev/null || true
+}
+
+if [ "${1:-check}" = announce ]; then emit ZEEOS_BRANDING_CHECK; exit 0; fi
+
+# ini_last <key> <file>...: the last "key=value" over the files, in order (later files win), whitespace trimmed.
+ini_last() {
+    local key=$1 f v out=""
+    shift
+    for f; do
+        [ -f "$f" ] || continue
+        v=$(sed -n "s/^[[:space:]]*${key}[[:space:]]*=[[:space:]]*//p" "$f" | tail -n 1 | sed 's/[[:space:]]*$//')
+        [ -n "$v" ] && out=$v
+    done
+    echo "$out"
+}
+
+# Plymouth: what plymouth-set-default-theme reports, else the Theme= it wrote to plymouthd.conf.
+plymouth=$("$PLYMOUTH_SET_DEFAULT" 2>/dev/null | head -n 1 | tr -d '[:space:]') || plymouth=""
+[ -n "$plymouth" ] || plymouth=$(ini_last Theme "$ROOT/usr/share/plymouth/plymouthd.defaults" "$ROOT/etc/plymouth/plymouthd.conf")
+
+# SDDM: Current= from the merged config: /usr/lib/sddm/sddm.conf.d, /etc/sddm.conf.d (each by name), /etc/sddm.conf.
+sddm_files=()
+for f in "$ROOT"/usr/lib/sddm/sddm.conf.d/*.conf "$ROOT"/etc/sddm.conf.d/*.conf "$ROOT/etc/sddm.conf"; do
+    [ -f "$f" ] && sddm_files+=("$f")
+done
+sddm=$(ini_last Current ${sddm_files[@]+"${sddm_files[@]}"})
+
+# os-release: /etc/os-release (a symlink to /usr/lib/os-release on an image).
+osr=$ROOT/etc/os-release
+[ -r "$osr" ] || osr=$ROOT/usr/lib/os-release
+os_name="" os_logo=""
+if [ -r "$osr" ]; then
+    os_name=$(sed -n 's/^NAME=//p' "$osr" | tail -n 1 | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'\$//")
+    os_logo=$(sed -n 's/^LOGO=//p' "$osr" | tail -n 1 | sed -e 's/^"//' -e 's/"$//')
+fi
+# The logo is the icon os-release names (ADR-0014: LOGO=zeeos, the ZeeOS hicolor icon).
+logo=missing
+if [ -n "$os_logo" ] && [ -s "$ROOT/usr/share/icons/hicolor/scalable/apps/$os_logo.svg" ]; then
+    logo=present
+fi
+
+fails=()
+[ "$plymouth" = "$WANT_PLYMOUTH" ] || fails+=("plymouth: theme is ${plymouth:-unset}, want $WANT_PLYMOUTH")
+[ "$sddm" = "$WANT_SDDM" ] || fails+=("sddm: Current= is ${sddm:-unset}, want $WANT_SDDM")
+[ "$os_name" = "$WANT_OS" ] || fails+=("os-release: NAME is ${os_name:-unset}, want $WANT_OS")
+
+if [ "${#fails[@]}" -gt 0 ]; then
+    for f in "${fails[@]}"; do emit "ZEEOS_BRANDING_FAIL $f"; done
+    exit 1
+fi
+emit "ZEEOS_BRANDING_OK plymouth=$plymouth sddm=$sddm os=$os_name logo=$logo"
