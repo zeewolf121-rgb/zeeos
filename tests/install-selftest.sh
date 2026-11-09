@@ -107,7 +107,7 @@ run installed-sb-marker-mismatch erase "$tmp/blank" serial-install-done.log seri
 [ -s "$tmp/out-refuse-ok/checksums-partitions-before.json" ] || fail "no partition checksums"
 
 # Phase-6 marker protocol on the installed boot (and the live install boot). No announce = nothing new is checked.
-run p6-ok erase "$tmp/blank" serial-install-done.log serial-installed-p6-ok.log pass \
+PHASE6_PRESET=1 run p6-ok erase "$tmp/blank" serial-install-done.log serial-installed-p6-ok.log pass \
   'failures="0"' 'skipped="0"' 'branding" value="ok"' 'firstrun" value="ok"' 'idle_ram_mb" value="976"' 'branding_logo" value="present"' \
   'name="install.x86_64.erase.branding-installed"' 'name="install.x86_64.erase.firstrun-installed"' \
   'name="install.x86_64.erase.idle-ram-installed"'
@@ -116,6 +116,9 @@ grep -q '^branding_check=1$' "$tmp/out-p6-ok/preset.conf" && grep -q '^firstrun_
   || fail "preset lacks the check units / wizard preset"
 run p6-none erase "$tmp/blank" serial-install-done.log serial-installed-ok.log pass \
   'failures="0"' 'branding" value="none"' 'firstrun" value="none"' 'idle_ram_mb" value="n/a"'
+# Default preset: only the keys installer/autoinstall/zeeos-autoinstall accepts (its parse_preset rejects the rest).
+if grep -qv -e '^case=' -e '^user=' -e '^password=' -e '^luks_passphrase=' -e '^console=' "$tmp/out-p6-none/preset.conf"; then
+  fail "default preset.conf carries keys the guest reader rejects"; fi
 grep -q 'branding-\|firstrun-\|idle-ram' "$tmp/out-erase-ok/junit.xml" && fail "no announce still produced a phase-6 testcase"
 run p6-branding-fail erase "$tmp/blank" serial-install-done.log serial-installed-branding-fail.log fail \
   'branding" value="fail"' 'os-release: NAME is Fedora Linux, want ZeeOS' 'firstrun" value="ok"'
