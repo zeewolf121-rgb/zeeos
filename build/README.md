@@ -49,6 +49,15 @@ ZEEOS_CLOSURE_REBUILD=1 make iso ARCH=x86_64   # rebuilds; rebuilt NEVRAs must e
   `package_gpgcheck="false"`. Before kiwi runs, `build-iso.sh` checks every file in it against the lock's sha256 and fails
   on a tampered, missing or unlocked RPM. The Fedora closure repo keeps `package_gpgcheck="true"`. This mode is for the
   ISO build only; installed systems must never get a repo configured like this.
+- **ZeeOS-authored RPMs (#348).** `build/rpms/<name>/<name>.spec` with a `local-source.lock` (and no `source.lock`) is built from
+  this checkout after the rebuilds. `zeeos-calamares-zee-summary` compiles `installer/modules/zee-summary` against the ZeeOS
+  `calamares-devel` (installed from the just-built `zeeos/` repo; the spec pins the exact `.zeeos` NEVRA) and ships
+  `libcalamares_viewmodule_zee-summary.so` + `module.desc` in `/usr/lib/calamares/modules/zee-summary/`. Source0 is a
+  byte-reproducible tar of the module directory. Bump the spec's Release (and add a changelog line) when that directory changes,
+  otherwise the locked RPM keeps the old `.so`. `stage-installer.sh` does not stage modules that have a `CMakeLists.txt`.
+  After adding or changing such a package, run `pin-packages` with `build_rpms=true` to lock it and write its `rpms-buildroot` lock.
+- **Guard.** After kiwi, `build-iso.sh` runs `build/check-calamares-modules.sh` on the image root: every module named in
+  `/etc/calamares/settings.conf` and the unattended `settings.conf` must have a `module.desc`, and a `qtplugin` its `.so`.
 - Tests: `make test-build` (also part of `make lint`) runs fixtures only; it builds no RPM.
 
 ## Build container caching (opt-in)
