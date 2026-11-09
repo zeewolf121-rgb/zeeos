@@ -113,3 +113,19 @@ Root-tree overlay for the live session, to be copied into the image by `build/` 
 
 Needs from image-builder: packages (`plasma-desktop`, `sddm`, `kwin`), a `liveuser` account, `graphical.target` as default,
 `systemctl enable sddm zeeos-desktop-ready`, and this overlay installed. Not yet wired, so no boot evidence exists yet.
+
+## Branding check (issue #331, P6-7)
+
+- `usr/libexec/zeeos-branding-check` and `zeeos-branding-check.service` (enabled by the
+  `multi-user.target.wants` symlink, so no `config.sh` step): print `ZEEOS_BRANDING_CHECK`, then
+  `ZEEOS_BRANDING_OK plymouth=zeeos sddm=zeeos os=ZeeOS logo=<present|missing>` or one
+  `ZEEOS_BRANDING_FAIL <item>: <reason>` per wrong item (`plymouth`, `sddm`, `os-release`), per the marker protocol
+  in docs/phases/phase-6.md and ADR-0014. Sources: `plymouth-set-default-theme` (else `plymouthd.conf` `Theme=`), the
+  merged SDDM `Current=`, `NAME=` and `LOGO=` of `/etc/os-release` plus `hicolor/scalable/apps/<LOGO>.svg`. The logo is
+  only recorded. `ROOT=`/`DRY_RUN=1` run it against a fake tree.
+- Live boots: always (`ConditionKernelCommandLine=rd.live.image`). Installed and oem systems: only with a test preset,
+  whose drop-in at `etc/systemd/system/zeeos-branding-check.service.d/50-zeeos-test-preset.conf` sets
+  `ConditionKernelCommandLine=` (same as `zeeos-hardening-check`; the zee-autopreset change is a follow-up, installer).
+- Expect `ZEEOS_BRANDING_FAIL` until P6-4/P6-6 land the ZeeOS os-release, Plymouth theme and SDDM theme (the current
+  `20-zeeos-theme.conf` still names Breeze).
+- Self-test: `bash desktop/branding-check-selftest.sh` (fake `/etc`, `/usr`, stub `plymouth-set-default-theme`).
