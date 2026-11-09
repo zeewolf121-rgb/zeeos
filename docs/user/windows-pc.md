@@ -14,8 +14,9 @@ Read the warnings below before you start. They are not optional.
   not in the interactive install yet, so you have to make the backup yourself. Copy anything you
   cannot replace to another drive or a cloud service, and check that the copy opens.
 - **BitLocker.** If the Windows drive is encrypted with BitLocker, the installer does not detect it
-  in the interactive install yet. Before you shrink the Windows drive, save your BitLocker recovery
-  key somewhere other than this PC, and suspend BitLocker. Steps are in section 2 below.
+  in the interactive install yet. Save your BitLocker recovery key somewhere other than this PC, and
+  suspend BitLocker. Suspending does not decrypt the drive, so never let the installer shrink it.
+  You must shrink it in Windows and install into the free space. Steps are in section 2 below.
 - **Fast Startup.** Turn Fast Startup off and shut Windows down fully before you install. A
   hibernated Windows partition holds a memory image. If ZeeOS resizes it, Windows can resume from a
   stale image and lose data. The interactive installer does not detect this yet either.
@@ -49,7 +50,8 @@ Do these in Windows, while it is running normally.
       protection back on after a restart, depending on its settings. Check the status again if you
       restarted.
 5. **Make room.** Open Disk Management, right-click the Windows volume, and choose Shrink Volume.
-   Leave at least 22 GiB of free space. The layout in `installer/calamares/modules/partition.conf`
+   This step is mandatory if the drive uses BitLocker, even when suspended: Linux tools cannot
+   shrink an encrypted volume, and the interactive installer will not stop you from trying. Leave at least 22 GiB of free space. The layout in `installer/calamares/modules/partition.conf`
    needs a 2 GiB `/boot` and a root partition of at least 20 GiB, and the existing EFI partition is
    reused.
 6. **Shut down fully** again.
@@ -62,9 +64,9 @@ Do these in Windows, while it is running normally.
 3. Work through the pages:
    - **Welcome, locale, keyboard.** The installer is English only (ADR-0009).
    - **Partition.** Choose one of:
-     - *Install alongside*, to install into the free space you made in section 2, or to let the
-       installer shrink the Windows partition. Use the free space if you can. It is the path you
-       prepared in section 2.
+     - *Install alongside*, to install into the free space you made in section 2. Do not let the
+       installer shrink the Windows partition if the drive uses BitLocker, even if protection is
+       suspended. Without BitLocker, using the free space is still the safer path.
      - *Erase disk*, to replace Windows. This deletes everything on the selected disk.
      - *Manual*, for an advanced layout. ZeeOS uses btrfs for `/`, with an ext4 `/boot`.
      The LUKS2 option encrypts the ZeeOS root. You then type the passphrase every time the
