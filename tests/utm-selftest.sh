@@ -61,7 +61,9 @@ if BUNDLE=$tmp/nonexistent vm/utm/utm-test.sh >/dev/null 2>&1; then die "missing
 utm_replay() {
   local fx=$1 want=$2 extra=$3 o rc=0; shift 3
   o=$tmp/t-${fx%.log}-${extra//[^a-z0-9]/}
-  env FAKE_SERIAL=${FXDIR:-tests/fixtures}/$fx QEMU_BIN=$tmp/qemu QEMU_IMG=$tmp/qemu-img FW_CODE=$fw FW_VARS=$fw \
+  # FXDIR holds only the generated phase-6 logs; every other fixture still comes from tests/fixtures.
+  local src=tests/fixtures/$fx; [ -z "${FXDIR:-}" ] || [ ! -e "$FXDIR/$fx" ] || src=$FXDIR/$fx
+  env FAKE_SERIAL=$src QEMU_BIN=$tmp/qemu QEMU_IMG=$tmp/qemu-img FW_CODE=$fw FW_VARS=$fw \
     BUNDLE=$tmp/b/zeeos-1.2.3-aarch64.utm.zip OUT=$o SETTLE=0 TIMEOUT=6 HARDENING_TIMEOUT=3 ${extra/#-/X=} \
     vm/utm/utm-test.sh >"$o.log" 2>&1 || rc=$?
   if { [ "$want" = pass ] && [ "$rc" != 0 ]; } || { [ "$want" = fail ] && [ "$rc" = 0 ]; }; then

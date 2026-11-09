@@ -27,7 +27,9 @@ A `ZEEOS_MEM` line is now a gate: `used_kb` of `MAX_IDLE_MB` (default 1200) MiB 
 (MISSION section 6). junit properties `branding`, `branding_logo`, `idle_ram_mb`, plus `boot.step` testcases `.branding`
 and `.idle-ram`. `vm/install-test.sh` does the same on both boots (`branding-install`, `branding-installed`,
 `idle-ram-installed`) and adds `ZEEOS_FIRSTRUN_CHECK` / `ZEEOS_FIRSTRUN_OK layout= theme= accent=` on the installed
-system, which must equal the wizard preset the harness wrote into the preset disk (`branding_check=1`,
+system, which must equal the wizard preset the harness wrote into the preset disk when `PHASE6_PRESET=1` (off by
+default: `installer/autoinstall/zeeos-autoinstall` rejects any key outside case/user/password/luks_passphrase/console, so
+sending them early would fail every install case) (`branding_check=1`,
 `firstrun_check=1`, `firstrun_layout|theme|accent=`, defaults hybrid / dark / `#3584e4`; override with
 `FIRSTRUN_LAYOUT|THEME|ACCENT`). `vm/utm/utm-test.sh` checks the same markers and idle RAM; with `SEED_USER=1` it also
 attaches a seed disk (virtio-blk serial `ZEEOS-AUTOINSTALL`, `case=oem`, `user=zee`, a per-run password in

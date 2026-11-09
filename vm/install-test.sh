@@ -8,6 +8,7 @@
 #      UNLOCK_TIMEOUT (s, default BOOT_TIMEOUT): the luks case waits this long for the passphrase prompt
 #      THEME_TIMEOUT (s, default 600): how long the installed boot waits for ZEEOS_HARDENING_OK after its announce
 #      THEME_TIMEOUT also bounds the wait for ZEEOS_BRANDING_OK / ZEEOS_FIRSTRUN_OK after their announces (phase-6 markers)
+#      PHASE6_PRESET=1 (default off) sends branding_check/firstrun_* in preset.conf; needs a guest reader that accepts them
 #      FIRSTRUN_LAYOUT/FIRSTRUN_THEME/FIRSTRUN_ACCENT (hybrid/dark/#3584e4): the wizard preset written into preset.conf;
 #      the installed system's ZEEOS_FIRSTRUN_OK must report exactly these. MAX_IDLE_MB (1200): idle-RAM limit (ZEEOS_MEM)
 #      VIRT_FW_VARS=<command> overrides virt-fw-vars (python virt-firmware 26.9), which alongside/refuse-* need
@@ -76,7 +77,8 @@ if [ "${DRY_RUN:-0}" = 1 ]; then
   if [ -n "${SEED_DIR:-}" ]; then echo "  would copy $SEED_DIR/{disk.img,seed.json} to $OUT/"
   else python3 -I "$here/install-seed.py" --dry-run "$CASE" "$OUT"; fi
   echo "  would remove $OUT/{serial-*.log,checksums-*.json,junit.xml}"
-  echo "  would put branding_check, firstrun_check and the firstrun_* wizard preset into the preset disk"
+  if [ "${PHASE6_PRESET:-0}" = 1 ]; then echo "  would put branding_check, firstrun_check and the firstrun_* wizard preset into the preset disk"
+  else echo "  would NOT send the phase-6 preset keys (PHASE6_PRESET=1 enables them once the guest reader accepts them)"; fi
   echo "  would write $OUT/{preset.conf,preset.img,vars.fd} (vars copied from $vars)"
   case $CASE in erase|luks) ;; *)
     echo "  would add a Windows Boot Manager Boot#### entry to $OUT/vars.fd (virt-fw-vars --inplace) and dump it to $OUT/nvram-before.json"
@@ -104,8 +106,13 @@ luks_pw=$(python3 -I -c 'import secrets; print(secrets.token_urlsafe(12))')
 # preset the unattended wizard applies on the installed system, read back in ZEEOS_FIRSTRUN_OK (phase-6.md).
 FIRSTRUN_LAYOUT=${FIRSTRUN_LAYOUT:-hybrid}; FIRSTRUN_THEME=${FIRSTRUN_THEME:-dark}; FIRSTRUN_ACCENT=${FIRSTRUN_ACCENT:-#3584e4}
 printf 'case=%s\nuser=zee\npassword=%s\nluks_passphrase=%s\nconsole=%s\n' "$CASE" "$pw" "$luks_pw" "$console" > "$OUT/preset.conf"
-printf 'branding_check=1\nfirstrun_check=1\nfirstrun_layout=%s\nfirstrun_theme=%s\nfirstrun_accent=%s\n' \
-  "$FIRSTRUN_LAYOUT" "$FIRSTRUN_THEME" "$FIRSTRUN_ACCENT" >> "$OUT/preset.conf"
+# PHASE6_PRESET=1 adds those keys. Off by default: installer/autoinstall/zeeos-autoinstall rejects keys outside
+# case,user,password,luks_passphrase,console (PresetError), so sending them before the guest reader supports them
+# would fail every install case. Without them the guest never announces the checks and they stay "none".
+if [ "${PHASE6_PRESET:-0}" = 1 ]; then
+  printf 'branding_check=1\nfirstrun_check=1\nfirstrun_layout=%s\nfirstrun_theme=%s\nfirstrun_accent=%s\n' \
+    "$FIRSTRUN_LAYOUT" "$FIRSTRUN_THEME" "$FIRSTRUN_ACCENT" >> "$OUT/preset.conf"
+fi
 cp "$OUT/preset.conf" "$OUT/preset.img"; python3 -I -c 'import os,sys; os.truncate(sys.argv[1], 1 << 20)' "$OUT/preset.img"
 
 # 3. Checksums before.
