@@ -51,9 +51,9 @@ Do these in Windows, while it is running normally.
       restarted.
 5. **Make room.** Open Disk Management, right-click the Windows volume, and choose Shrink Volume.
    This step is mandatory if the drive uses BitLocker, even when suspended: Linux tools cannot
-   shrink an encrypted volume, and the interactive installer will not stop you from trying. Leave at least 22 GiB of free space. The layout in `installer/calamares/modules/partition.conf`
-   needs a 2 GiB `/boot` and a root partition of at least 20 GiB, and the existing EFI partition is
-   reused.
+   shrink an encrypted volume, and the interactive installer will not stop you from trying. Leave at
+   least 22 GiB of free space. The layout in `installer/calamares/modules/partition.conf` needs a
+   2 GiB `/boot` and a root partition of at least 20 GiB, and the existing EFI partition is reused.
 6. **Shut down fully** again.
 
 ## 3. Install
