@@ -31,7 +31,17 @@ from pathlib import Path
 PRESET_DEV = "/dev/disk/by-id/virtio-ZEEOS-AUTOINSTALL"
 PRESET_MAX = 1 << 20
 CASES = ("erase", "luks", "alongside", "refuse-bitlocker", "refuse-hibernated")
-KEYS = ("case", "user", "password", "luks_passphrase", "console")
+KEYS = ("case", "user", "password", "luks_passphrase", "console",
+        # Phase 6 test-preset keys (#338), sent by vm/install-test.sh with PHASE6_PRESET=1. Each is a value
+        # from a fixed set; zee-autopreset turns them into files on the installed system, never commands.
+        "branding_check", "firstrun_check", "firstrun_layout", "firstrun_theme", "firstrun_accent")
+# Exact values per Phase 6 key (docs/phases/phase-6.md marker protocol: ZEEOS_FIRSTRUN_OK layout= theme= accent=).
+FLAGS = ("branding_check", "firstrun_check")  # only "1"; absent means off
+FIRSTRUN_LAYOUTS = ("hybrid", "windows", "mac")
+FIRSTRUN_THEMES = ("light", "dark", "auto")
+# Lowercase only: the harness compares the readback `accent=` byte for byte with what it sent.
+ACCENT_RE = re.compile(r"#[0-9a-f]{6}")
+FIRSTRUN_KEYS = ("firstrun_layout", "firstrun_theme", "firstrun_accent")
 SHARE = Path("/usr/share/zeeos/autoinstall")
 MODULES = Path("/usr/lib/calamares/modules")
 # `calamares -c DIR` overrides the whole application-data dir, and Calamares 3.3.14 then requires
@@ -78,6 +88,22 @@ def parse_preset(raw: bytes) -> dict[str, str]:
         raise PresetError(f"console {out['console']!r} is not like 'tty0 ttyS0,115200'")
     if out["case"] == "luks" and not out.get("luks_passphrase"):
         raise PresetError("case luks needs luks_passphrase")
+    for key in FLAGS:
+        if key in out and out[key] != "1":
+            raise PresetError(f"{key} {out[key]!r} must be 1 (leave the key out to turn it off)")
+    if "firstrun_layout" in out and out["firstrun_layout"] not in FIRSTRUN_LAYOUTS:
+        raise PresetError(f"firstrun_layout {out['firstrun_layout']!r} is not one of {', '.join(FIRSTRUN_LAYOUTS)}")
+    if "firstrun_theme" in out and out["firstrun_theme"] not in FIRSTRUN_THEMES:
+        raise PresetError(f"firstrun_theme {out['firstrun_theme']!r} is not one of {', '.join(FIRSTRUN_THEMES)}")
+    if "firstrun_accent" in out and not ACCENT_RE.fullmatch(out["firstrun_accent"]):
+        raise PresetError(f"firstrun_accent {out['firstrun_accent']!r} is not like #3584e4 (lowercase #rrggbb)")
+    # The wizard preset is all or nothing, and only meaningful with the first-run check that applies it.
+    given = [k for k in FIRSTRUN_KEYS if k in out]
+    if "firstrun_check" in out and len(given) != len(FIRSTRUN_KEYS):
+        missing = ", ".join(k for k in FIRSTRUN_KEYS if k not in out)
+        raise PresetError(f"firstrun_check=1 needs {missing}")
+    if given and "firstrun_check" not in out:
+        raise PresetError(f"{given[0]} needs firstrun_check=1")
     return out
 
 
@@ -262,6 +288,11 @@ def main(argv: list[str]) -> int:
         print(f"dry run: case={case} user={preset['user']} console={preset.get('console', '-')}; "
               f"would run calamares -c {RUN}/calamares "
               f"with {SHARE}/settings.conf and power off")
+        if any(k in preset for k in FLAGS):
+            print(f"dry run: test preset branding_check={preset.get('branding_check', '-')} "
+                  f"firstrun_check={preset.get('firstrun_check', '-')} "
+                  f"layout={preset.get('firstrun_layout', '-')} theme={preset.get('firstrun_theme', '-')} "
+                  f"accent={preset.get('firstrun_accent', '-')}")
         for p in probs:
             print(f"dry run: setup problem: {p}")
         return 0
