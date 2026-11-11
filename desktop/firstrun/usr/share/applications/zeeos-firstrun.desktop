@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Desktop Entry]
+Type=Application
+Name=ZeeOS Setup
+GenericName=First-run wizard
+Comment=Choose layout mode, theme, accent colour and privacy settings
+Exec=zee-firstrun
+Icon=preferences-desktop-theme-global
+Categories=Qt;KDE;Settings;DesktopSettings;
+Keywords=setup;wizard;first run;layout;theme;accent;privacy;
