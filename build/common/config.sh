@@ -63,5 +63,16 @@ rm -rf /usr/share/sddm/themes/01-breeze-fedora
 if compgen -G '/usr/share/sddm/themes/*fedora*' >/dev/null; then
   echo "Fedora-named SDDM theme still present" >&2; exit 1
 fi
+# P6-4 (ADR-0014 Decision 6): ZeeOS Plymouth and SDDM themes, only when build-iso.sh copied them in.
+# The initramfs is rebuilt by the dracut runs that follow (kiwi for live and oem, Calamares for installs).
+if [[ -f /usr/share/plymouth/themes/zeeos/zeeos.plymouth ]]; then
+  plymouth-set-default-theme zeeos
+  [[ "$(plymouth-set-default-theme)" == zeeos ]] || { echo "plymouth theme zeeos not selected" >&2; exit 1; }
+fi
+if [[ -f /usr/share/sddm/themes/zeeos/metadata.desktop ]]; then
+  install -d /etc/sddm.conf.d
+  # Sorts after desktop/live's 20-zeeos-theme.conf (Current=breeze), so this one wins.
+  printf '[Theme]\nCurrent=zeeos\n' >/etc/sddm.conf.d/30-zeeos-theme.conf
+fi
 rm -f /etc/machine-id
 touch /etc/machine-id
