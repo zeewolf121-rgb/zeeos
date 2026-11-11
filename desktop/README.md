@@ -44,6 +44,27 @@ Root-tree overlay for the live session, to be copied into the image by `build/` 
 - Both units are pulled in by `Wants=` in `zeeos-desktop-ready.service`, so `build/` needs no change.
 - Dark GTK3 is set by the script (`adw-gtk3-dark` in the user's `settings.ini`) until kde-gtk-config lands (#118).
 - `DRY_RUN=1` prints without touching the serial tty. Not run in a guest yet; the boot-test CI run is the evidence.
+- Memory (#344): sampled `MEM_SETTLE` s (default 60, env-overridable, 0 = immediately) after desktop-ready, so the light
+  check and `ZEEOS_THEME_OK` come that much later (the unit's `TimeoutStartSec` is 1000; the harness waits 600 s per
+  marker, so `vm/` needs no change). Format: `ZEEOS_MEM total_kb= available_kb= used_kb=` (unchanged, harnesses parse
+  these by name) then appended `shmem_kb= cached_kb= slab_kb= anon_kb=` (Shmem, Cached, Slab, AnonPages from
+  `/proc/meminfo`), then ten `ZEEOS_MEM_TOP rank=<n> rss_kb=<kb> name=<comm>` lines (top RSS; spaces in comm become `_`).
+  `ZEEOS_MEM_TOP` never matches `^ZEEOS_MEM ` (note the space). Self-test: `bash desktop/theme-check-selftest.sh`.
+
+## Idle-RAM trims (issue #344, refs #330)
+
+- `etc/xdg/baloofilerc`: `Indexing-Enabled=false`. baloo (kf6-baloo, a hard dependency of plasma-desktop) indexes the
+  home directory on first login; ZeeOS has no feature that needs file search indexing. Users can re-enable it in
+  System Settings.
+- Autostart audit of the package set (`build/arch/*/packages.lock`, identical on both arches apart from bootloader and
+  oem-repart packages). The lock has no file lists and there is no rpm database offline, so this is by package, from
+  upstream packaging, not from a booted image. Disabled by overlay: none beyond baloo above (baloo_file still starts
+  but exits at once with indexing off). Considered and kept: `xdg-user-dirs-update` (one-shot, creates the home
+  folders), `polkit-kde-authentication-agent-1` (needed for privileged prompts), kwalletd (PAM/wallet), Plasma's own
+  session entries (`org.kde.plasmashell`, `gmenudbusmenuproxy` for the Mac-mode global menu, `xembedsniproxy` for
+  Xwayland tray icons), `geoclue2` (demand-started, no idle cost). Not installed, so nothing to disable: Discover,
+  kdeconnect, akonadi, PackageKit daemon, ModemManager, cups, bluez. A per-process view comes from the new
+  `ZEEOS_MEM_TOP` lines in the next boot-test serial log; further trims should follow that data.
 
 ## Layout check (issue #134, P3-6)
 
@@ -113,3 +134,19 @@ Root-tree overlay for the live session, to be copied into the image by `build/` 
 
 Needs from image-builder: packages (`plasma-desktop`, `sddm`, `kwin`), a `liveuser` account, `graphical.target` as default,
 `systemctl enable sddm zeeos-desktop-ready`, and this overlay installed. Not yet wired, so no boot evidence exists yet.
+
+## Branding check (issue #331, P6-7)
+
+- `usr/libexec/zeeos-branding-check` and `zeeos-branding-check.service` (enabled by the
+  `multi-user.target.wants` symlink, so no `config.sh` step): print `ZEEOS_BRANDING_CHECK`, then
+  `ZEEOS_BRANDING_OK plymouth=zeeos sddm=zeeos os=ZeeOS logo=<present|missing>` or one
+  `ZEEOS_BRANDING_FAIL <item>: <reason>` per wrong item (`plymouth`, `sddm`, `os-release`), per the marker protocol
+  in docs/phases/phase-6.md and ADR-0014. Sources: `plymouth-set-default-theme` (else `plymouthd.conf` `Theme=`), the
+  merged SDDM `Current=`, `NAME=` and `LOGO=` of `/etc/os-release` plus `hicolor/scalable/apps/<LOGO>.svg`. The logo is
+  only recorded. `ROOT=`/`DRY_RUN=1` run it against a fake tree.
+- Live boots: always (`ConditionKernelCommandLine=rd.live.image`). Installed and oem systems: only with a test preset,
+  whose drop-in at `etc/systemd/system/zeeos-branding-check.service.d/50-zeeos-test-preset.conf` sets
+  `ConditionKernelCommandLine=` (same as `zeeos-hardening-check`; the zee-autopreset change is a follow-up, installer).
+- Expect `ZEEOS_BRANDING_FAIL` until P6-4/P6-6 land the ZeeOS os-release, Plymouth theme and SDDM theme (the current
+  `20-zeeos-theme.conf` still names Breeze).
+- Self-test: `bash desktop/branding-check-selftest.sh` (fake `/etc`, `/usr`, stub `plymouth-set-default-theme`).
