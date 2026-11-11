@@ -1,0 +1,182 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# zee-firstrun: ZeeOS first-run wizard driver (ADR-0014, P6-5). Bash only; the UI is plain QML run by `qml`.
+#   zee-firstrun               show the wizard (ignores the done flag)
+#   zee-firstrun --autostart   show it only if: no [FirstRun] Done=true, not a live session, Wayland
+#   zee-firstrun --preset FILE apply FILE without UI (test mode), print ZEEOS_FIRSTRUN_* markers
+# The UI only writes a preset file; this driver applies it through apply_preset, the same path --preset uses.
+# Preset: key=value lines, parsed with a whitelist, never sourced: layout=windows|mac|hybrid,
+# theme=light|dark|auto, accent=#rrggbb, privacy=default|strict, and skip=true (the UI's Skip: applies nothing).
+# Rootless: writes only the user's ~/.config (through kwriteconfig6, zee-layout, plasma-apply-colorscheme).
+# Not an installer-disk tool: it never touches disks, the ESP or NVRAM.
+set -u
+
+STATE_FILE=zeeosrc            # ~/.config/zeeosrc, group [FirstRun]: Done, Version
+VERSION=1
+LIGHT_SCHEME=ZeeOSLight
+DARK_SCHEME=ZeeOSDark
+DEFAULT_ACCENT='#3d7ae0'
+QML_DIR=${ZEEOS_FIRSTRUN_QML_DIR:-/usr/share/zeeos/firstrun}
+CMDLINE=${ZEEOS_FIRSTRUN_CMDLINE:-/proc/cmdline}   # overridable for the self-test
+QML=${ZEEOS_FIRSTRUN_QML:-qml}
+
+die() { echo "zee-firstrun: $*" >&2; exit 1; }
+usage() { sed -n '3,6p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+
+# fail <step> <reason>: in preset mode this is the harness-visible marker.
+MARKERS=0
+fail() {
+    if [ "$MARKERS" = 1 ]; then echo "ZEEOS_FIRSTRUN_FAIL $1: $2"; fi
+    echo "zee-firstrun: $1: $2" >&2
+    exit 1
+}
+
+# cfg <file> <group> <key> <value> [type]: one kwriteconfig6 write.
+cfg() {
+    if [ -n "${5:-}" ]; then
+        kwriteconfig6 --file "$1" --group "$2" --key "$3" --type "$5" "$4"
+    else
+        kwriteconfig6 --file "$1" --group "$2" --key "$3" "$4"
+    fi
+}
+rcfg() { kreadconfig6 --file "$1" --group "$2" --key "$3" --default "${4:-}"; }
+
+# ---- privacy keys (Decision 3): KUserFeedback level, Night Light mode (Times = fixed times, no geoclue),
+# activity history (what-to-remember: 0 all apps, 2 none), KRunner history. ----
+SCORING=Plugin-org.kde.ActivityManager.Resources.Scoring
+privacy_apply() {   # <default|strict>
+    cfg PlasmaUserFeedback Global FeedbackLevel 0 || return 1
+    cfg kwinrc NightColor Mode Times || return 1
+    if [ "$1" = strict ]; then
+        cfg kactivitymanagerd-pluginsrc "$SCORING" what-to-remember 2 || return 1
+        cfg krunnerrc General historyBehavior Disabled || return 1
+    else
+        cfg kactivitymanagerd-pluginsrc "$SCORING" what-to-remember 0 || return 1
+        cfg krunnerrc General historyBehavior CompletionSuggestion || return 1
+    fi
+}
+# privacy_read: name the preset the stored keys match (default, strict, else custom).
+privacy_read() {
+    local fb nc rem hist
+    fb=$(rcfg PlasmaUserFeedback Global FeedbackLevel 0)
+    nc=$(rcfg kwinrc NightColor Mode Constant)
+    rem=$(rcfg kactivitymanagerd-pluginsrc "$SCORING" what-to-remember 0)
+    hist=$(rcfg krunnerrc General historyBehavior CompletionSuggestion)
+    if [ "$fb" = 0 ] && [ "$nc" = Times ] && [ "$rem" = 0 ] && [ "$hist" = CompletionSuggestion ]; then echo default
+    elif [ "$fb" = 0 ] && [ "$nc" = Times ] && [ "$rem" = 2 ] && [ "$hist" = Disabled ]; then echo strict
+    else echo custom; fi
+}
+
+# ---- preset parsing: whitelist, no sourcing ----
+P_LAYOUT=; P_THEME=; P_ACCENT=; P_PRIVACY=; P_SKIP=0
+parse_preset() {   # <file>
+    local line key val cr=$'\r'
+    [ -r "$1" ] || fail preset "cannot read $1"
+    while IFS= read -r line || [ -n "$line" ]; do
+        line=${line%"$cr"}
+        case "$line" in '' | '#'*) continue ;; esac
+        case "$line" in *=*) ;; *) fail preset "bad line: $line" ;; esac
+        key=${line%%=*}; val=${line#*=}
+        case "$key" in
+            layout) case "$val" in windows | mac | hybrid) P_LAYOUT=$val ;; *) fail preset "bad layout: $val" ;; esac ;;
+            theme) case "$val" in light | dark | auto) P_THEME=$val ;; *) fail preset "bad theme: $val" ;; esac ;;
+            accent) [[ "$val" =~ ^#[0-9a-fA-F]{6}$ ]] || fail preset "bad accent: $val"
+                    P_ACCENT=$(tr 'A-F' 'a-f' <<<"$val") ;;
+            privacy) case "$val" in default | strict) P_PRIVACY=$val ;; *) fail preset "bad privacy: $val" ;; esac ;;
+            skip) case "$val" in true) P_SKIP=1 ;; false) P_SKIP=0 ;; *) fail preset "bad skip: $val" ;; esac ;;
+            *) fail preset "unknown key: $key" ;;
+        esac
+    done < "$1"
+    if [ "$P_SKIP" = 0 ]; then
+        P_LAYOUT=${P_LAYOUT:-hybrid}; P_THEME=${P_THEME:-light}; P_ACCENT=${P_ACCENT:-$DEFAULT_ACCENT}
+        P_PRIVACY=${P_PRIVACY:-default}
+    fi
+}
+
+mark_done() {
+    cfg "$STATE_FILE" FirstRun Done true bool || return 1
+    cfg "$STATE_FILE" FirstRun Version "$VERSION"
+}
+
+# ---- apply: shared by the UI path and --preset ----
+READ_SKIPPED=0
+apply_preset() {   # <file>
+    parse_preset "$1"
+    if [ "$P_SKIP" = 1 ]; then   # Skip applies nothing but ends the wizard.
+        mark_done || fail done-flag "cannot write $STATE_FILE"
+        READ_SKIPPED=1
+        return 0
+    fi
+    zee-layout set "$P_LAYOUT" || fail layout "zee-layout set $P_LAYOUT failed"
+    # Scheme first, accent after: applying a scheme resets the accent.
+    case "$P_THEME" in
+        light) cfg kdeglobals KDE AutomaticLookAndFeel false bool || fail theme "kwriteconfig6 failed"
+               plasma-apply-colorscheme "$LIGHT_SCHEME" || fail theme "plasma-apply-colorscheme $LIGHT_SCHEME failed" ;;
+        dark) cfg kdeglobals KDE AutomaticLookAndFeel false bool || fail theme "kwriteconfig6 failed"
+              plasma-apply-colorscheme "$DARK_SCHEME" || fail theme "plasma-apply-colorscheme $DARK_SCHEME failed" ;;
+        # Plasma's own day/night switch (6.5+) between DefaultLightLookAndFeel and DefaultDarkLookAndFeel
+        # (set in etc/xdg/kdeglobals). Fixed times: privacy_apply sets NightColor Mode=Times.
+        auto) cfg kdeglobals KDE AutomaticLookAndFeel true bool || fail theme "kwriteconfig6 failed" ;;
+    esac
+    plasma-apply-colorscheme --accent-color "$P_ACCENT" || fail accent "plasma-apply-colorscheme --accent-color $P_ACCENT failed"
+    privacy_apply "$P_PRIVACY" || fail privacy "kwriteconfig6 failed"
+    mark_done || fail done-flag "cannot write $STATE_FILE"
+}
+
+# readback: the values the markers report, read from the stores (not from the preset).
+readback() {
+    local rgb auto scheme
+    READ_LAYOUT=$(zee-layout get) || fail readback "zee-layout get failed"
+    auto=$(rcfg kdeglobals KDE AutomaticLookAndFeel false)
+    scheme=$(rcfg kdeglobals General ColorScheme "")
+    if [ "$auto" = true ]; then READ_THEME=auto
+    elif [ "$scheme" = "$DARK_SCHEME" ]; then READ_THEME=dark
+    elif [ "$scheme" = "$LIGHT_SCHEME" ]; then READ_THEME=light
+    else fail readback "unexpected ColorScheme '$scheme'"; fi
+    rgb=$(rcfg kdeglobals General AccentColor "")
+    if [[ "$rgb" =~ ^([0-9]+),([0-9]+),([0-9]+)$ ]]; then
+        READ_ACCENT=$(printf '#%02x%02x%02x' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}")
+    else fail readback "unexpected AccentColor '$rgb'"; fi
+    READ_PRIVACY=$(privacy_read)
+    [ "$(rcfg "$STATE_FILE" FirstRun Done false)" = true ] || fail readback "done flag not set"
+}
+
+cmd_preset() {
+    MARKERS=1
+    echo ZEEOS_FIRSTRUN_CHECK
+    apply_preset "$1"
+    if [ "$READ_SKIPPED" = 1 ]; then echo "ZEEOS_FIRSTRUN_OK skipped=true"; return 0; fi
+    readback
+    # The marker reports what the stores hold; a mismatch with the request is a failure.
+    [ "$READ_LAYOUT" = "$P_LAYOUT" ] || fail layout "wanted $P_LAYOUT, read $READ_LAYOUT"
+    [ "$READ_THEME" = "$P_THEME" ] || fail theme "wanted $P_THEME, read $READ_THEME"
+    [ "$READ_ACCENT" = "$P_ACCENT" ] || fail accent "wanted $P_ACCENT, read $READ_ACCENT"
+    [ "$READ_PRIVACY" = "$P_PRIVACY" ] || fail privacy "wanted $P_PRIVACY, read $READ_PRIVACY"
+    echo "ZEEOS_FIRSTRUN_OK layout=$READ_LAYOUT theme=$READ_THEME accent=$READ_ACCENT privacy=$READ_PRIVACY"
+}
+
+autostart_wanted() {
+    if [ "$(rcfg "$STATE_FILE" FirstRun Done false)" = true ]; then return 1; fi
+    if [ -r "$CMDLINE" ] && grep -qw rd.live.image "$CMDLINE"; then return 1; fi
+    [ -n "${WAYLAND_DISPLAY:-}" ] || return 1
+    return 0
+}
+
+cmd_ui() {
+    local out rc=0
+    out=$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/zeeos-firstrun.XXXXXX") || die "mktemp failed"
+    # shellcheck disable=SC2064
+    trap "rm -f '$out'" EXIT
+    # Plain QML can't run processes: it writes the preset to $out over file XHR, then quits.
+    QML_XHR_ALLOW_FILE_WRITE=1 "$QML" "$QML_DIR/Main.qml" -- "file://$out" || rc=$?
+    # Window closed without Finish or Skip: leave the flag unset so the wizard returns next login.
+    if [ ! -s "$out" ]; then echo "zee-firstrun: closed without finishing (rc=$rc)" >&2; return 0; fi
+    apply_preset "$out"
+}
+
+case "${1:-}" in
+    --preset) [ $# = 2 ] || usage; cmd_preset "$2" ;;
+    --autostart) [ $# = 1 ] || usage; autostart_wanted || exit 0; cmd_ui ;;
+    '') cmd_ui ;;
+    *) usage ;;
+esac
