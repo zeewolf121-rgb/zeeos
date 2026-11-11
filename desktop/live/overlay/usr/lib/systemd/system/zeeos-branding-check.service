@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Branding marker protocol (docs/phases/phase-6.md). Runs on every live boot. An installed or oem system gets it
+# only from a test preset, whose drop-in sets `ConditionKernelCommandLine=` (empty resets the condition), like
+# zeeos-hardening-check. Enabled by the multi-user.target.wants symlink next to this file.
+[Unit]
+Description=ZeeOS branding check (ZEEOS_BRANDING_* markers on the serial console)
+After=multi-user.target display-manager.service
+ConditionKernelCommandLine=rd.live.image
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/libexec/zeeos-branding-check announce
+ExecStart=/usr/libexec/zeeos-branding-check
+TimeoutStartSec=120
+
+[Install]
+WantedBy=multi-user.target
