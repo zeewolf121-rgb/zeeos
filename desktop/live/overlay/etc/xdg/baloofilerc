@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# No file indexing by default (#344): baloo cost RAM and CPU at idle on a fresh home. Users can re-enable it
+# in System Settings > Search.
+[Basic Settings]
+Indexing-Enabled=false

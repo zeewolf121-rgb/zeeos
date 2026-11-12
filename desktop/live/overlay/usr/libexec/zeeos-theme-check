@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Guest theme check (P2-4, marker protocol in docs/phases/phase-2.md). Modes:
 #   announce  print ZEEOS_THEME_CHECK (runs before zeeos-desktop-ready)
-#   check     (default) print ZEEOS_MEM, verify the light theme (ZEEOS_THEME_OK), wait, switch
+#   check     (default) print ZEEOS_MEM (+ ZEEOS_MEM_TOP) after MEM_SETTLE s, verify the light theme (ZEEOS_THEME_OK), wait, switch
 #             to dark, read back and print ZEEOS_DARK_READY. Any failure prints ZEEOS_THEME_FAIL.
 # Root system unit: it needs the serial tty. It reaches the live session through its runtime dir.
 set -u
@@ -15,6 +15,10 @@ MEMINFO=${MEMINFO:-/proc/meminfo}
 CMDLINE=${CMDLINE:-/proc/cmdline}
 PORTAL_WAIT=${PORTAL_WAIT:-60}
 SHELL_WAIT=${SHELL_WAIT:-60}
+# MEM_SETTLE: seconds after desktop-ready before the memory sample (#344). Plasma is still warming caches
+# at the first instant; 0 samples immediately.
+MEM_SETTLE=${MEM_SETTLE:-60}
+[[ $MEM_SETTLE =~ ^[0-9]+$ ]] || MEM_SETTLE=60
 
 # Serial ttys with a real UART behind them (see zeeos-desktop-ready).
 ttys=()
@@ -53,7 +57,7 @@ as_user() {
 # dark_delay: seconds to wait after ZEEOS_THEME_OK, from zeeos.dark_delay=<s> (default 150).
 dark_delay=150
 read -ra words <"$CMDLINE" 2>/dev/null || words=()
-for w in "${words[@]}"; do
+for w in "${words[@]+"${words[@]}"}"; do
     case $w in zeeos.dark_delay=*) dark_delay=${w#*=} ;; esac
 done
 [[ $dark_delay =~ ^[0-9]+$ ]] || dark_delay=150
@@ -94,12 +98,25 @@ wait_portal() {
     echo "$p"
 }
 
-# Memory at desktop-ready (used = total - available).
-total=0 avail=0
+# Memory after a settle delay (used = total - available). The first six fields and their order are the
+# protocol (docs/phases/phase-2.md; vm/ parses them by name); the breakdown fields are appended (#344).
+# ZEEOS_MEM_TOP lines start with "ZEEOS_MEM_", never "ZEEOS_MEM ", so '^ZEEOS_MEM ' matches only the summary.
+[ "$DRY_RUN" = 1 ] || sleep "$MEM_SETTLE"
+total=0 avail=0 shmem=0 cached=0 slab=0 anon=0
 while read -r k v _; do
-    case $k in MemTotal:) total=$v ;; MemAvailable:) avail=$v ;; esac
+    case $k in
+        MemTotal:) total=$v ;; MemAvailable:) avail=$v ;; Shmem:) shmem=$v ;;
+        Cached:) cached=$v ;; Slab:) slab=$v ;; AnonPages:) anon=$v ;;
+    esac
 done <"$MEMINFO"
-emit "ZEEOS_MEM total_kb=$total available_kb=$avail used_kb=$((total - avail))"
+emit "ZEEOS_MEM total_kb=$total available_kb=$avail used_kb=$((total - avail)) shmem_kb=$shmem cached_kb=$cached slab_kb=$slab anon_kb=$anon"
+# Top 10 processes by RSS; spaces in a command name become underscores so each line stays key=value.
+rank=0
+while read -r rss name; do
+    [[ $rss =~ ^[0-9]+$ ]] || continue
+    rank=$((rank + 1))
+    emit "ZEEOS_MEM_TOP rank=$rank rss_kb=$rss name=${name// /_}"
+done < <(ps -eo rss=,comm= --sort=-rss 2>/dev/null | head -n 10)
 
 # Light check.
 scheme=$(plasma_scheme) gtk=$(gtk_theme) portal=$(wait_portal prefer-light)
