@@ -74,7 +74,7 @@ The Codex lane (P6-2 → P6-3) runs one issue at a time. P6-8 and P6-9 may run i
   - Phase 5 exit check 2 (`install-test` case (a) `autoupdate=on`) and exit check 4 (`v0.5.0-rc.N`). If check 4 never ran, the first `v1.0.0-rc.1` run doubles as it.
   - Owner confirmation of the `zeeos-<ver>-aarch64.utm.zip` asset name (phase-5.md).
 - **P6-R (owner):** when checks 1–5 are green and nightly-health is green, push `v1.0.0-rc.N` on reviewed `main` and run `release.yml` (exit check 6). Fixes found by the gate go into `rc.N+1`.
-- **P6-G (owner):** open **Manual gate: v1.0.0-rc.N** with the P6-10 checklist, labels `manual-gate` and `decision`; run it (real Windows 11 PC with Secure Boot on and BitLocker suspended: dual boot works and Windows Update still works; UTM on Apple Silicon: ISO install and the bundle; VirtualBox/VMware on Windows: x86_64 install; Rufus and Etcher USB boots); record the evidence; close it.
+- **P6-G (owner):** open **Manual gate: v1.0.0-rc.N** with the P6-10 checklist, labels `manual-gate` and `decision`; run it (real Windows 11 PC with Secure Boot on and BitLocker fully decrypted before install (suspended is refused in v1.0, #356; ADR-0015): dual boot works and Windows Update still works; UTM on Apple Silicon: ISO install and the bundle; VirtualBox/VMware on Windows: x86_64 install; Rufus and Etcher USB boots); record the evidence; close it.
 - **P6-T (owner):** tag `v1.0.0` (a final tag is a hard stop for autopilot, `release.yml` guard), run `release.yml`, publish. Phase 7 opens only after this (AUTOPILOT §8).
 - **Milestone:** `Phase 6: Polish + v1.0` exists (#10 already sits in it); this plan's issues go into it.
 

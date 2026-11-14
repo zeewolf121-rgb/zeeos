@@ -38,7 +38,7 @@ passed.
 
 ## Known gaps to test, not to assume
 
-These are open at the time of writing (2026-11-12). Re-check each one against the rc you are testing.
+These are open at the time of writing (2026-11-12; BitLocker items updated 2026-11-14 for #356). Re-check each one against the rc you are testing.
 
 - **The interactive installer's safety modules are pending.** On `main`, the shipped
   `installer/calamares/settings.conf` runs neither `zee-preflight` (BitLocker, Fast Startup and
@@ -46,24 +46,26 @@ These are open at the time of writing (2026-11-12). Re-check each one against th
   CI sequence runs them. #343 tracks this. PR #346 wires both into the interactive sequence, and
   PR #349 (#348) builds the `zee-summary` plugin into the image. Row P-3 records whether the rc
   contains them. If it doesn't, every refusal row and the backup-box row is `FAIL`, not `SKIP`.
-- **BitLocker refusal is broad.** `zee-preflight` refuses any device it touches that is
-  `bitlocker` **or** `bitlocker-suspended` (`BLOCKING` in
-  `installer/modules/zee-preflight/preflight.py`). The refusal does not depend on the mode, so it
-  also refuses:
-  - erasing a whole BitLocker disk, which loses nothing that the user didn't already choose to
-    erase;
+- **v1.0 ships the strict BitLocker preflight (owner decision 2026-11-12, #356, ADR-0015).**
+  `zee-preflight` refuses any device it touches that is `bitlocker` **or** `bitlocker-suspended`
+  (`BLOCKING` in `installer/modules/zee-preflight/preflight.py`), whatever the install mode. So
+  v1.0 also refuses:
+  - erasing a whole BitLocker disk;
   - installing alongside a **suspended** BitLocker volume into free space that Windows' own Disk
     Management made.
 
-  The second case is exactly the scenario in MISSION §14 ("BitLocker suspended: dual boot works")
-  and in `docs/user/windows-pc.md` section 2. Once #346 is in the rc, expect that scenario to be
-  refused. Rows W2-1…W2-5 test every variant. If W2-2 is refused, the gate needs an owner decision:
-  accept "decrypt fully, then install" for v1.0 (row W1) and fix the guide, or hold v1.0 for
-  mode-aware preflight.
+  Both refusals are the expected v1.0 behaviour, not gaps. The supported dual-boot path is "turn
+  BitLocker off and wait for `Fully Decrypted`, then install" (row W1, MISSION §14,
+  `docs/user/windows-pc.md`). A mode-aware preflight comes after v1.0 (#356).
+- **The installer's BitLocker fix steps may still say "suspend".** On `main`, the `FIX_STEPS`
+  text in `preflight.py` (shown for both `bitlocker` and `bitlocker-suspended`) tells the user to
+  suspend BitLocker and install into the free space. Under the strict rule that path is refused
+  again. W2-1 and W2-2 need the refusal to show the **decrypt** steps. If the rc still shows the
+  suspend steps, those rows are `FAIL`.
 - **The set of touched disks is unverified on multi-disk machines.** The #346 known issues say
   that preflight may run before Calamares fills the partition plan in globalstorage. If it does,
   every disk counts as touched, so BitLocker on disk 1 also refuses an erase install on disk 2.
-  Row W2-5 tests this.
+  Row W2-5 tests this, and its result answers the open "touched" question in #356.
 - **Under UTM, Secure Boot is off by design.** UTM's default aarch64 firmware has no enrolled keys
   (`vm/README.md`). The signed chain on aarch64 is proven only by the AAVMF CI cells.
 
@@ -156,10 +158,10 @@ For every refused row: after the refusal, reboot to Windows and check that it st
 | ID | Step | Expected | Evidence | Coverage | Gate | Result |
 |---|---|---|---|---|---|---|
 | W2-1 | BitLocker **on** (protection active), free space made in Windows, *Install alongside* | Refused before any write; the message names the device and gives the fix steps | Photo of the refusal; Windows boots afterwards | CI (install-test refuse-bitlocker, unattended) | required | |
-| W2-2 | BitLocker **suspended** (`manage-bde -status` shows "Protection Off", still encrypted), free space made in Windows, *Install alongside*: the MISSION §14 scenario and `windows-pc.md` section 2 | **Known conflict:** current preflight refuses it (`bitlocker-suspended` is blocking). Record what happens. If it is refused, it is not a FAIL of the installer; it needs the owner decision described in the known gaps above. If it installs, also repeat W1-4…W1-9 and check whether Windows asks for the recovery key | Photo; `manage-bde -status C:` excerpt | manual only | decision | |
-| W2-3 | Whole disk is BitLocker (no data you need), *Erase disk* | **Known gap:** currently refused even though the whole disk is being erased (preflight is not mode-aware). Record it. PASS here means "refused, nothing written" or "erased only the selected disk"; anything else is FAIL | Photo | manual only | required | |
+| W2-2 | BitLocker **suspended** (`manage-bde -status` shows "Protection Off", still encrypted), free space made in Windows, *Install alongside*: the MISSION §14 scenario and `windows-pc.md` section 2 | Refused in v1.0 (bitlocker-suspended is blocking; strict preflight per #356). PASS = refused before any write, with decrypt steps shown. An install that proceeds is FAIL. | Photo of the refusal; `manage-bde -status C:` excerpt; Windows boots afterwards | manual only | required | |
+| W2-3 | Whole disk is BitLocker (no data you need), *Erase disk* | Refused in v1.0 (a BitLocker disk is refused even on erase). PASS = refused before any write. An erase that writes to any disk is FAIL. | Photo of the refusal; Windows boots afterwards | manual only | required | |
 | W2-4 | Fast Startup **on**, shut down normally (so Windows hibernates), *Install alongside* | Refused (`ntfs-hibernated`), with steps to turn off Fast Startup | Photo | CI (install-test refuse-hibernated) | required | |
-| W2-5 | Two disks: Windows + BitLocker on disk 1, empty disk 2, *Erase disk* on disk 2 | Should install to disk 2 only and leave disk 1 alone. Unverified: it may be refused because every disk counts as touched (#346 known issues). Record it. A write to disk 1 is FAIL | Photo; `bcdedit /enum firmware` afterwards | manual only | required (no write to disk 1) | |
+| W2-5 | Two disks: Windows + BitLocker on disk 1, empty disk 2, *Erase disk* on disk 2 | Under the strict rule, disk 1 counts as touched only if the plan reaches it. `preflight.touched` counts every device on each disk that globalstorage `partitions` names (new partitions map to their disk by name), so a plan on disk 2 only leaves disk 1 out: **install to disk 2 only, disk 1 untouched**. If the plan is empty when the first exec job runs, an entry has no device, or an entry maps to no known disk, every disk except the ZEEOS-AUTOINSTALL preset counts, so disk 1's BitLocker volume **refuses the install before any write**. A plan that uses anything on disk 1 (for example its existing ESP) also counts disk 1 and is refused. Which of the two happens is unverified (#346 known issues, #356). PASS = either outcome; record which one. Any write to disk 1 is FAIL | Photo; which outcome; `manage-bde -status` and `bcdedit /enum firmware` in Windows afterwards | manual only | required (no write to disk 1) | |
 | W2-6 | Dirty NTFS, if you can reproduce it (for example, pull power during a Windows write) | Refused (`ntfs-dirty`), with `chkdsk /f` steps | Photo | CI (unit tests only) | optional | |
 
 ### X. x86_64 erase, LUKS and Secure Boot states
@@ -207,7 +209,7 @@ Record the Mac model, macOS version and UTM version.
 ### Sign-off
 
 - [ ] Every **required** row is PASS, and every SKIP/BLOCKED row has a reason and an issue link
-- [ ] W2-2 decision recorded (ship with "decrypt fully" guidance, or hold for mode-aware preflight)
+- [ ] W2-5 outcome recorded on #356 (installed to disk 2 only, or refused because every disk counted as touched)
 - [ ] Best-effort and optional results copied into the release notes
 - [ ] Owner closes this issue, then tags `v1.0.0` (phase-6.md P6-T)
 <!-- END MANUAL GATE -->
@@ -221,4 +223,4 @@ Record the Mac model, macOS version and UTM version.
 - User guides that this checklist mirrors: [docs/user/README.md](../user/README.md),
   `windows-pc.md`, `usb-media.md`, `apple-silicon-utm.md`, `virtual-machines.md`, `intel-mac.md`
 - ADR-0003 (installer), ADR-0004 (boot chain), ADR-0007 (release signing), ADR-0014 (first-run wizard
-  and OS identity)
+  and OS identity), ADR-0015 (strict BitLocker preflight for v1.0, #356)
