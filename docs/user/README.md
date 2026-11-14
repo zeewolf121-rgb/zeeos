@@ -10,8 +10,10 @@ Anything marked **upcoming** is planned for Phase 6 and is not in the images yet
   the partition table. The installer's own backup confirmation is not in the interactive
   install yet (see the known issues in each guide), so the backup is your job.
 - **Windows PCs:** BitLocker and Fast Startup can make a Windows partition unsafe to resize.
-  The interactive installer does not check for them yet. Follow the Windows guide's steps
-  before you start the installer.
+  Fully decrypt BitLocker before you install alongside Windows. Suspending it is not enough. In
+  v1.0 the installer refuses a disk that still has a BitLocker volume, suspended or not, and also
+  refuses erasing such a disk. The interactive installer does not run that check yet (#346), so
+  follow the Windows guide's steps by hand before you start the installer.
 - **Verify the download** before you write it to a USB drive or open it in a VM. See
   [verify-download.md](verify-download.md).
 
