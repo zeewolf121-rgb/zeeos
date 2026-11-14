@@ -17,7 +17,8 @@ Intel Mac notes in MISSION §4 (Option-key boot, T2 Macs best effort) are target
   macOS. Use a Mac whose internal disk you can erase, or a disk you have dedicated to this test.
   Erasing removes macOS and all data on the selected disk.
 - **BitLocker and Fast Startup do not apply to macOS,** but if the Mac also has a Windows partition
-  (Boot Camp), the Windows steps in [windows-pc.md](windows-pc.md) apply to that partition too.
+  (Boot Camp), the Windows steps in [windows-pc.md](windows-pc.md) apply to that partition too,
+  including fully decrypting BitLocker before you install. Suspending it is not enough.
   Those steps are not tested on a Mac.
 - **Verify the ISO first.** See [verify-download.md](verify-download.md).
 
