@@ -142,7 +142,7 @@ Each phase closes with an integration checkpoint: merge, full suite, phase repor
 7. Stretch: Apple Silicon bare-metal feasibility report.
 
 ## 14. MANUAL GATE (before every release)
-- Real Windows 11 PC, Secure Boot on, BitLocker suspended: dual boot works and Windows Update still works.
+- Real Windows 11 PC, Secure Boot on, BitLocker fully decrypted before install (suspended is refused in v1.0, #356): dual boot works and Windows Update still works.
 - UTM on Apple Silicon: ISO install + UTM bundle.
 - VirtualBox/VMware on Windows: x86_64 install.
 - USB via Rufus and Etcher: boots.
