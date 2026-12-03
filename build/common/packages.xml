@@ -62,6 +62,26 @@
        system-logos instead; a hard dependency on these names now fails the build loudly. -->
   <!-- plasma-lookandfeel-fedora stays: plasma-workspace requires it at the exact version (run
        39059081199). It's only a dependency; P2-2 makes ZeeOS the default via /etc/xdg. -->
+  <!-- Everyday apps (owner request, 2026-12-03): the image had no terminal, file manager, browser or
+       way to install software. Names checked against Fedora 44 with mdapi.fedoraproject.org on 2026-12-03.
+       Flathub is added at runtime by zeeos-flathub.service (desktop overlay), not at build time. -->
+  <package name="konsole"/>                             <!-- terminal -->
+  <package name="dolphin"/>                             <!-- file manager -->
+  <package name="firefox"/>                             <!-- web browser -->
+  <package name="plasma-discover"/>                     <!-- app store -->
+  <package name="plasma-discover-flatpak"/>             <!-- Discover: Flatpak apps (Flathub) -->
+  <package name="plasma-discover-packagekit"/>          <!-- Discover: Fedora RPMs and system updates -->
+  <package name="plasma-discover-notifier"/>            <!-- update notifications in the panel -->
+  <package name="flatpak"/>
+  <package name="kwrite"/>                              <!-- text editor -->
+  <package name="ark"/>                                 <!-- archives -->
+  <package name="okular"/>                              <!-- PDF / document viewer -->
+  <package name="gwenview"/>                            <!-- image viewer -->
+  <package name="spectacle"/>                           <!-- screenshots -->
+  <package name="kcalc"/>                               <!-- calculator -->
+  <package name="plasma-systemmonitor"/>                <!-- system monitor -->
+  <package name="kinfocenter"/>                         <!-- system information -->
+  <package name="plasma-nm"/>                           <!-- network applet (Wi-Fi, VPN) -->
   <ignore name="fedora-logos"/>
   <ignore name="fedora-logos-classic"/>
 </packages>
