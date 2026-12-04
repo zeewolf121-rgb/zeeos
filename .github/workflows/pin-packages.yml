@@ -6,7 +6,8 @@
 # public once. GITHUB_TOKEN pushes trigger no CI, so the commit job reopens the PR with the owner
 # token (the PR's required checks then run on the new head, #233), or dispatches them without a PR.
 # Dispatch with publish_tools=true to also publish and pin the build/tools image (#221), and with
-# build_rpms=true to rebuild the ADR-0011 RPMs natively first so the closure carries them.
+# build_rpms=true to rebuild the ADR-0011 RPMs natively first so the closure carries them. The daily
+# schedule always rebuilds them: resolve.sh fails closed on a ZeeOS rebuild that has no zeeos.lock (#351).
 name: pin-packages
 on:
   workflow_dispatch:
@@ -77,6 +78,15 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: ${{ inputs.branch || 'main' }}
+      - name: Free runner disk (the ISO build needs the space, #351)
+        run: |
+          df -h / /mnt 2>/dev/null || df -h /
+          # Preinstalled toolchains this job never uses; the build container is built or pulled afterwards.
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL \
+            /usr/local/share/powershell /usr/local/julia* /usr/share/swift 2>/dev/null || true
+          sudo docker image prune -af >/dev/null 2>&1 || true
+          sudo apt-get clean >/dev/null 2>&1 || true
+          df -h / /mnt 2>/dev/null || df -h /
       - name: Log in to GHCR
         env:
           TOKEN: ${{ github.token }}
@@ -94,7 +104,7 @@ jobs:
       # leaves out/<arch>/zeeos + zeeos.lock, which resolve.sh stages as the closure's zeeos/ repo.
       # Without it, resolve.sh fails closed if a rebuilt package would resolve as Fedora's stock RPM.
       - name: Rebuild the ZeeOS RPMs
-        if: inputs.build_rpms == true
+        if: (inputs.build_rpms == true || github.event_name == 'schedule')
         run: make rpms ARCH=${{ matrix.arch }}
       - name: Resolve, fetch and publish
         env:
@@ -112,7 +122,7 @@ jobs:
           retention-days: 7
       # The rebuilt RPMs as build evidence, also when no package in packages.xml uses them yet.
       - uses: actions/upload-artifact@v6
-        if: inputs.build_rpms == true
+        if: (inputs.build_rpms == true || github.event_name == 'schedule')
         with:
           name: zeeos-rpms-${{ matrix.arch }}
           path: |
