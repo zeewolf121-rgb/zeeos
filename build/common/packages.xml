@@ -65,9 +65,9 @@
   <!-- Everyday apps (owner request, 2026-12-03): the image had no terminal, file manager, browser or
        way to install software. Names checked against Fedora 44 with mdapi.fedoraproject.org on 2026-12-03.
        Flathub is added at runtime by zeeos-flathub.service (desktop overlay), not at build time.
-       No plasma-discover-packagekit: PackageKit needs a newer libdnf5 than the lock holds (pin-packages
-       run 47160498734), and system updates already come from dnf5-automatic (ADR-0012); RPMs install
-       with dnf in Konsole. -->
+       No plasma-discover-packagekit: system updates come from dnf5-automatic (ADR-0012), and a second
+       updater (PackageKit) would race it for the RPM database. Discover manages Flatpaks only;
+       RPMs install with dnf in Konsole. -->
   <package name="konsole"/>                             <!-- terminal -->
   <package name="dolphin"/>                             <!-- file manager -->
   <package name="firefox"/>                             <!-- web browser -->
