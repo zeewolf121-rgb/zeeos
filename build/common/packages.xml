@@ -67,7 +67,8 @@
        Flathub is added at runtime by zeeos-flathub.service (desktop overlay), not at build time.
        No plasma-discover-packagekit: system updates come from dnf5-automatic (ADR-0012), and a second
        updater (PackageKit) would race it for the RPM database. Discover manages Flatpaks only;
-       RPMs install with dnf in Konsole. -->
+       RPMs install with dnf in Konsole.
+       No kinfocenter: it is the suspected source of xdpyinfo (X11-only, hard rule 3). Re-pin the locks. -->
   <package name="konsole"/>                             <!-- terminal -->
   <package name="dolphin"/>                             <!-- file manager -->
   <package name="firefox"/>                             <!-- web browser -->
@@ -82,7 +83,6 @@
   <package name="spectacle"/>                           <!-- screenshots -->
   <package name="kcalc"/>                               <!-- calculator -->
   <package name="plasma-systemmonitor"/>                <!-- system monitor -->
-  <package name="kinfocenter"/>                         <!-- system information -->
   <package name="plasma-nm"/>                           <!-- network applet (Wi-Fi, VPN) -->
   <ignore name="fedora-logos"/>
   <ignore name="fedora-logos-classic"/>
