@@ -4,6 +4,8 @@
 # build time, so the image build stays offline and reproducible (CLAUDE.md rule 5).
 # --if-not-exists makes it a no-op after the first success, and a user who removes Flathub keeps
 # it removed: the stamp file stops later runs.
+# Type=exec, not oneshot: multi-user.target is ordered after every unit it wants, so a oneshot
+# that keeps failing and restarting offline would hold back multi-user and graphical boot.
 [Unit]
 Description=Add the Flathub remote for Flatpak
 Wants=network-online.target
@@ -14,10 +16,8 @@ StartLimitIntervalSec=30min
 StartLimitBurst=5
 
 [Service]
-Type=oneshot
-ExecStart=/usr/bin/flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-ExecStartPost=/usr/bin/mkdir -p /var/lib/zeeos
-ExecStartPost=/usr/bin/touch /var/lib/zeeos/flathub-added
+Type=exec
+ExecStart=/bin/sh -c '/usr/bin/flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo && /usr/bin/mkdir -p /var/lib/zeeos && /usr/bin/touch /var/lib/zeeos/flathub-added'
 Restart=on-failure
 RestartSec=2min
 
