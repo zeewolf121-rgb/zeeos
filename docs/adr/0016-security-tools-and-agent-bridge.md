@@ -108,7 +108,9 @@ Today the image has none of this: no Podman, Distrobox, nmap or Wireshark (check
 - **Kali updates:** they don't come from dnf5-automatic. The guide tells users to run `distrobox upgrade kali`, and `zeeos-security status` shows how long ago the box was last upgraded.
 - **Rootful box:**
   - A compromised Kali tool runs as root in a container that shares the host network.
-  - SELinux still confines the container process (`container_t`).
+  - **SELinux does not confine the box.** `distrobox create --root` adds `--privileged` and `--security-opt label=disable`, which turns off Podman's label separation. The host stays enforcing, but the box runs unconfined and has no `container_t` isolation. A host-enforcing check does not detect this.
+  - **Decision: this is accepted for v1.0.** The box is a trusted-user tool environment, not a sandbox. The box has full root over the shared network and the shared `$HOME`. The only containment is the ordinary container namespaces, not SELinux.
+  - The build PR must not claim SELinux confinement for the box. `zeeos-security status` reports "unconfined rootful container", and the guide states it.
   - The guide says to use the box only for security work and not to mount sensitive host paths into it.
 - **Firewall:** tools that need inbound connections (listeners, reverse shells, Responder) need a firewalld port opened by hand. ADR-0012's default doesn't change. The guide shows `firewall-cmd --add-port` with `--timeout`.
 - **Wayland:** some Kali GUI tools are X11-only, for example parts of the Java stack. They run through Xwayland inside the Plasma Wayland session, and no X11 session is added.
@@ -127,6 +129,6 @@ Today the image has none of this: no Podman, Distrobox, nmap or Wireshark (check
 ## What would flip this decision
 
 - **Kali stops publishing an arm64 `kali-rolling` image** → aarch64 falls back to the Fedora set only, or to Option 1b.
-- **Rootful Distrobox can't run under SELinux enforcing without a policy change** → stop and write a new ADR. Don't set the container to permissive.
+- **The owner requires SELinux-confined execution for the Kali box** → stop and write a new ADR for a different container configuration (for example a hand-built Podman unit with a custom policy). Don't set SELinux to permissive on the host.
 - **The image grows past its size budget** → move Wireshark out of the ISO and into `--fedora-extras`.
 - **A widely used MCP client ships under an OSI license and the owner wants it preinstalled** → amend point 3 to preinstall that client, still with no keys.
