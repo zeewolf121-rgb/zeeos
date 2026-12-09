@@ -75,12 +75,17 @@ Today the image has none of this: no Podman, Distrobox, nmap or Wireshark (check
    - **Tools it exposes:**
      - A typed `nmap` scan, with parsed XML results.
      - `tcpdump`/`tshark` capture to a file, with a time and size cap.
-     - `kali_exec`: runs one command in the `kali` box. Shell metacharacters are refused, and the command is passed as an argument vector.
+     - `kali_run`: runs one tool from a closed allowlist in the `kali` box. There is no generic exec tool.
+       - Each allowlisted tool has a typed argument schema: named options with typed values and a target field. Anything not in the schema is rejected (fail closed), and the command is passed as an argument vector.
+       - Interpreters, shells and script runners (`python*`, `perl`, `ruby`, `bash`, `sh`, `env`, `xargs`, and tools with an exec or script option such as `nmap --script` or `msfconsole -x`) are not on the allowlist. Their effects can't be checked from argv.
+       - The target field is the only source of network targets and is checked against the scope. Options that take hosts, files or scripts are not exposed.
+       - The allowlist is a reviewed file in the package and is not editable through MCP.
      - `list_scope`.
    - **Scope enforcement (required, not optional):**
      - Every network-touching call is checked against `~/.config/zeeos/security/scope.toml`, a list of allowed hosts and CIDRs that the user edits.
      - If there's no scope file, or the target is outside it, the call is refused.
      - The server never edits the scope file.
+   - **Limit of these controls:** Distrobox shares `$HOME` with the box, and the box is rootful. These checks govern what an agent can ask the MCP server to do. They are not a boundary against code that already runs in the box or on the host, for example a script the user wrote or ran by hand. The MCP server therefore never offers a way to run such code. Keeping `scope.toml` and `audit.jsonl` out of reach of box processes (for example a root-owned path outside the shared home) is a requirement for the build PR.
    - **Audit log:**
      - Every call goes to the append-only `~/.local/state/zeeos/security/audit.jsonl`: timestamp, tool, argv, target, exit code, and the SHA-256 of the output.
      - The server has no tool to delete or rotate it.
