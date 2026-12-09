@@ -16,5 +16,6 @@
 | [0013](0013-bounded-autonomous-development.md) | Bounded Codex-led autonomous development | Accepted |
 | [0014](0014-first-run-wizard-and-os-identity.md) | First-run wizard (QML on the `qml` runtime, per-user first login) and OS identity (`zeeos-release`) | Proposed |
 | [0015](0015-strict-bitlocker-preflight-v1.md) | Strict BitLocker preflight for v1.0: any touched BitLocker volume, active or suspended, refuses (supersedes one clause of ADR-0003, #356) | Proposed |
+| [0016](0016-security-tools-and-agent-bridge.md) | Security tooling: Kali via Distrobox, native Fedora tools, scoped AI agent bridge (`zeeos-sec-mcp`) | Proposed |
 
 New ADRs: copy `template.md`, use the next number, and open a PR labeled `decision`. An ADR becomes **Accepted** when its PR merges after an independent model reviews the exact head, with all review threads resolved and existing required GitHub approvals/checks satisfied; no separate owner approval is needed. The owner can still reject one by closing the PR or superseding the ADR.
