@@ -22,6 +22,8 @@ systemctl enable firewalld.service dnf5-automatic.timer
 # unit's ConditionKernelCommandLine=rd.live.image keeps it off the installed system (a test preset's
 # drop-in clears the condition there).
 systemctl enable zeeos-hardening-check.service
+# Flathub for Discover/flatpak (desktop overlay): added once the network is up, live and installed.
+systemctl enable zeeos-flathub.service
 
 if (( oem )); then
   # Installed-system disk (UTM): no live user, no autologin, no default password. The first user is

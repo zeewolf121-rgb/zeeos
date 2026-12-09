@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Adds the Flathub remote system-wide so Discover and `flatpak install` find apps. Runs at boot once
+# the network is up, in the live session and on installed systems. It is done at runtime, not at
+# build time, so the image build stays offline and reproducible (CLAUDE.md rule 5).
+# --if-not-exists makes it a no-op after the first success, and a user who removes Flathub keeps
+# it removed: the stamp file stops later runs.
+[Unit]
+Description=Add the Flathub remote for Flatpak
+Wants=network-online.target
+After=network-online.target
+ConditionPathExists=!/var/lib/zeeos/flathub-added
+# Offline boot: up to 5 tries in 30 minutes, then give up until the next boot.
+StartLimitIntervalSec=30min
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+ExecStartPost=/usr/bin/mkdir -p /var/lib/zeeos
+ExecStartPost=/usr/bin/touch /var/lib/zeeos/flathub-added
+Restart=on-failure
+RestartSec=2min
+
+[Install]
+WantedBy=multi-user.target
