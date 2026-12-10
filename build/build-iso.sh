@@ -42,6 +42,26 @@ mkdir -p "$desc/root/usr/share/aurorae/themes"
 for theme in "$root"/branding/aurorae/*/metadata.json; do
   cp -a "$(dirname "$theme")" "$desc/root/usr/share/aurorae/themes/"
 done
+# Phase 6 branding (P6-4, asset paths fixed in docs/phases/phase-6.md). Each source is owned by another
+# agent and skipped while absent (P6-2/P6-3/P6-5 add them); config.sh only activates what was copied.
+# branding/logo/: zeeos-logo*.svg -> pixmaps, zeeos.svg -> the hicolor scalable apps icon (LOGO=zeeos).
+if compgen -G "$root/branding/logo/zeeos*.svg" >/dev/null; then
+  mkdir -p "$desc/root/usr/share/pixmaps" "$desc/root/usr/share/icons/hicolor/scalable/apps"
+  for f in "$root"/branding/logo/zeeos-logo*.svg; do
+    [[ ! -f "$f" ]] || cp -a "$f" "$desc/root/usr/share/pixmaps/"
+  done
+  if [[ -f "$root/branding/logo/zeeos.svg" ]]; then
+    cp -a "$root/branding/logo/zeeos.svg" "$desc/root/usr/share/icons/hicolor/scalable/apps/zeeos.svg"
+  fi
+fi
+# Plymouth and SDDM themes: the whole directory (REUSE .license files are not shipped).
+for t in plymouth/zeeos:usr/share/plymouth/themes sddm/zeeos:usr/share/sddm/themes; do
+  if [[ -d "$root/branding/${t%%:*}" ]]; then
+    mkdir -p "$desc/root/${t##*:}"
+    cp -a "$root/branding/${t%%:*}" "$desc/root/${t##*:}/"
+    find "$desc/root/${t##*:}/zeeos" -name '*.license' -delete
+  fi
+done
 # Calamares installer config and zee-* modules (owned by installer-engineer); skipped while absent.
 # The oem disk has no installer.
 if [[ "$profile" == live ]]; then "$root/build/stage-installer.sh" "$root" "$desc/root"; fi
