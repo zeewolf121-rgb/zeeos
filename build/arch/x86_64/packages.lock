@@ -3,8 +3,8 @@
 # Columns: name epoch:version-release.arch sha256 source-rpm-name [origin: zeeos-rebuild | zeeos-rebuild-src]
 # release=44
 # arch=x86_64
-# resolved=2026-12-09T17:36:34Z
-# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-x86_64@sha256:f7c29874a659242049048a9212ea34a431479727453e0c5af02cce33cfd7eade
+# resolved=2026-12-10T19:10:25Z
+# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-x86_64@sha256:695a781113b7fc5ade515754730696efacdd12ffb4cba85a0f90247c7accee71
 7zip 0:26.06-1.fc44.x86_64 aa14b4673af6ebde638e372747fb7874f0c161fa1e9a71f481502a3bbd2e3123 7zip
 LibRaw 0:0.22.3-1.fc44.x86_64 2cff60fdf2a9ccb9ca0b5cab971927887beb199f23533908d5b1a82eb94083cc LibRaw
 ModemManager-glib 0:1.24.2-3.fc44.x86_64 7b0dbb4b78031a2434480c1b391711e578579b616c184095e2dc2d032f22261b ModemManager
@@ -60,9 +60,9 @@ bzip2-libs 0:1.0.8-23.fc44.x86_64 ead652ccea75f1345305c82e97759a360da5e4f46b2f18
 ca-certificates 0:2026.2.92_v9.0.319-2.fc44.noarch ce1202707eb5df4bb506202c94f4fdc948a51ab044e7f7ead3ddd5e54dd8bde5 ca-certificates
 cairo 0:1.18.6-1.fc44.x86_64 769182b915461b81160b9c2f67565b1c85c4fb00bfafa8ca21c0cc710b8717e5 cairo
 cairo-gobject 0:1.18.6-1.fc44.x86_64 070da44fde8d004f2c2a9150f5bec4fa5d46a8c75b887288dd3c83a804a8dd3c cairo
-calamares 0:3.3.14-5.zeeos1.fc44.src 445c8c8584e8c1fca827f94bd30b02a14d72b9bb07b3500c06b09bf85f5dbd12 calamares zeeos-rebuild-src
-calamares 0:3.3.14-5.zeeos1.fc44.x86_64 3e4ee2a13eb4ba99cdcc6c2cdea63ec7800bfff5f1035e8561b605a3014ac8f1 calamares zeeos-rebuild
-calamares-libs 0:3.3.14-5.zeeos1.fc44.x86_64 4183c22be1d9ca8e30075f88fed655c2e2ada587cc7426bc0248eed17fb7d6ea calamares zeeos-rebuild
+calamares 0:3.3.14-5.zeeos1.fc44.src 6f6b065f7cde03856f57ad108127f016983e225f2c279248c7b284a83dd9d302 calamares zeeos-rebuild-src
+calamares 0:3.3.14-5.zeeos1.fc44.x86_64 5907cd70c6764bfee606005614abd36f82b71a4659b11e1e198b846730c1f231 calamares zeeos-rebuild
+calamares-libs 0:3.3.14-5.zeeos1.fc44.x86_64 61e32a02ab7a211dfebd72be34b98b8413467ded09c2ed856eb8c753e3743f17 calamares zeeos-rebuild
 cdparanoia-libs 0:10.2-50.fc44.x86_64 31932adbec0ff45b5863dcf6b55f410b25e0f22a85eb9e8de3d197cc9aa8e58a cdparanoia
 cfitsio 0:4.6.3-2.fc44.x86_64 16bcedf9132f8117262a7e35d350d3fc6be93008b196616ce7381c7897320061 cfitsio
 checkpolicy 0:3.11-1.fc44.x86_64 6c9aa9a31fe1d8250869f67bbae171463b1b063ec43c59e19e1ff992ab844b2a checkpolicy
@@ -81,7 +81,7 @@ cryptsetup 0:2.8.9-1.fc44.x86_64 3f546e3564207779697a34c8c66bde3ba76366627214fb4
 cryptsetup-libs 0:2.8.9-1.fc44.x86_64 acbeaaa61e46e73827bcbec62ad119c817b497206436010d5359f532c2ec0c88 cryptsetup
 cups-filesystem 1:2.4.20-1.fc44.noarch 50979e15300b7f81fc2dabeb565118e740308816c84230755713287ca407f92a cups
 cups-libs 1:2.4.20-1.fc44.x86_64 b7a174f5ae6477705aa62838dc2f4af2511411fba73a9cf26380a7fcce773da4 cups
-curl 0:8.18.0-16.fc44.x86_64 1d0177c83a4d0e59ca479050b57a459564db51f021b5d1a3c113921341a08d7e curl
+curl 0:8.18.0-17.fc44.x86_64 c6cb9dcecc878523112ef8320961fe556cd4bf97ab976b4e7c7103c5db45e29b curl
 cxx-rust-cssparser 0:1.1.0-1.fc44.x86_64 7a2e92d7f5cc1c9e8c71d57edd37edff9ac8a2c2a4bad612fa2f0077de24bc9d cxx-rust-cssparser
 cyrus-sasl-lib 0:2.1.28-35.fc44.x86_64 0175ce156be22a2d129754c74ad0089d02a94a5255cec33320b51c2cc884c47e cyrus-sasl
 dbus 1:1.16.4-2.fc44.x86_64 2c81462cf5f9987ce7cee561ded4717055185db51fd13007b4f546d62ca2204a dbus
@@ -113,8 +113,8 @@ dosfstools 0:4.2-18.fc44.x86_64 11a1ddea2c27bcd9c764f086a1b8fed459a39d9a56be5db1
 double-conversion 0:3.4.0-3.fc44.x86_64 f10c2f74d71838faba7e0c66d80d6bf9a9f195f36fd4163d7ce8a248b9a782df double-conversion
 dracut 0:108-8.fc44.x86_64 ad9eae8e9b9def66d685623440e867d7a067fc8f3ae2680f42a25c090d79d73e dracut
 dracut-config-generic 0:108-8.fc44.x86_64 8b2ec1009cc72cc47fd1d1b63f5656ff1ee69c4b06c819a2cd47279349d375c6 dracut
-dracut-kiwi-lib 0:11.1.16-1.fc44.noarch 7af4040356bf78d8c83f3902cb15cd24ca0b9d798a68923a967dc6cc24df32b3 kiwi
-dracut-kiwi-live 0:11.1.16-1.fc44.noarch ecbc7141e18c3785071d9d3dfaa8ec787ae217215edd82bad6aacbcf08121cb2 kiwi
+dracut-kiwi-lib 0:11.1.31-1.fc44.noarch a5dd14c80bb77fcb4db38b254bd1abc08f33b26d133d1113cc2c355ce81ba311 kiwi
+dracut-kiwi-live 0:11.1.31-1.fc44.noarch fc83770a6e19d0576ec90d40e7480f7245e21d502cf797b4a306e5b444c05612 kiwi
 dracut-live 0:108-8.fc44.x86_64 9005c1cdbb1fbb635b0fa1f96ddbf715f856ac3d283ec63745e12e569672e85f dracut
 dracut-network 0:108-8.fc44.x86_64 aedc586721af186216204cff5423a10ab91ae586d945e7be5c0a75841a8954b8 dracut
 duktape 0:2.7.0-11.fc44.x86_64 90b487eae6fbf2636b575eedda6c752b58bd5e4b6b24c7dabcb8d74c6319a1f3 duktape
@@ -143,7 +143,7 @@ file 0:5.48-2.fc44.x86_64 c45a9e754d5ea48773b83ea84dcb8c00a26278accda9b748e25364
 file-libs 0:5.48-2.fc44.x86_64 0093af5322316bd5150444fb19d69f7ba95e4d38846eac04259cd4092dab12a8 file
 filesystem 0:3.18-52.fc44.x86_64 7abc643d653bf2773c38e183e0e33489cab4880c8a540b315fcd7fff09c6c52c filesystem
 findutils 1:4.10.0-7.fc44.x86_64 b1f9fe72be7a0cf0fb53ec00ef9e6b8ccc9987cb5f55e9de02bbc67f9cf3b5cf findutils
-firefox 0:161.0-1.fc44.x86_64 a57940ee23041c86b63092629aac7ceb0b32ad89a04db2862c1302148ede7bd4 firefox
+firefox 0:162.0-1.fc44.x86_64 719980a15734ae43a0b43f5555bdef287d829088ec65163770032e727cd234e7 firefox
 firewalld 0:2.4.4-1.fc44.noarch 6e317405736500e1fdebbfa406d5d7f1424ab5f86c716971737787a48ffbc818 firewalld
 firewalld-filesystem 0:2.4.4-1.fc44.noarch b1764f5942cff4dc23f76f1aa98d813fef9b23ba67824684822fc0c42694f25e firewalld
 flac-libs 0:1.5.0-8.fc44.x86_64 2b3b670cadeb5ae63319bd9841f561c48f8d3e6918425ad6c9b9c7ca97020c39 flac
@@ -441,7 +441,7 @@ libcbor 0:0.13.0-2.fc44.x86_64 e5ed0379715086b19c4cf34ba02b5df1543e0648fe8bb1e0b
 libchromaprint 0:1.6.0-4.fc44.x86_64 4efd9190419a97b1964df80f4359e3db77e47c6d7c405e9ac39969907011d834 chromaprint
 libcloudproviders 0:0.4.1-1.fc44.x86_64 4c50e11807b0e4712fd349cd9646275e23655ad423db73fa5ad2aa6ac9135b1f libcloudproviders
 libcom_err 0:1.47.3-4.fc44.x86_64 c163f4fce53aa42e032c04299cecf9cc57e69437515a095e667b5a91b7859878 e2fsprogs
-libcurl 0:8.18.0-16.fc44.x86_64 789f817c59ddd078a68dd3d2bbbc53a45602fc883fd057023d5b3277a1246bf8 curl
+libcurl 0:8.18.0-17.fc44.x86_64 3164ec128417a46c8d1f48d624fc7416ebf76b247887e577642b24c10e90bb22 curl
 libdaemon 0:0.14-33.fc44.x86_64 d4409dd10aabb1ec3e00fd9c53103a67833555c5cb42108ea9d9af38d70c5b57 libdaemon
 libdatrie 0:0.2.14-2.fc44.x86_64 17ceac9d344c0b9b38551cd4c2b109ae446308f5b7b4ca56d5bc55a10ff58985 libdatrie
 libdav1d 0:1.5.5-1.fc44.x86_64 7a8ac47eb6f0eb407a9e78aa642041ee9533fc1a45f5af0b16968d7762b56810 dav1d
@@ -867,8 +867,8 @@ samba-common 2:4.24.9-1.fc44.noarch be37704d6eaac2cf33f03415079b3d1b6c6ba2f69191
 samba-core-libs 2:4.24.9-1.fc44.x86_64 c70a5e19a88bd95d224908418aa12a11656a3a0e2c9b17fe21718a26e2ede740 samba
 samba-ndr-libs 2:4.24.9-1.fc44.x86_64 37d65cad324033f79ed8d334064640e1b77b64414dad4c7a6357a04405c7a21a samba
 sdbus-cpp 0:2.2.1-2.fc44.x86_64 01f5e6a6178dbd94b402799e027c0dcbcd28e0cc2e33b7ea1cb42053b284986b sdbus-cpp
-sddm 0:0.21.0-13.zeeos1.fc44.src 9908536144ff76f6a712efd6672d469323bcf60c23fc73700b3b73357e75f0f4 sddm zeeos-rebuild-src
-sddm 0:0.21.0-13.zeeos1.fc44.x86_64 0416d30d15ba348b554290807177c5669d05b76fcd1468286d9c6360e8742e9d sddm zeeos-rebuild
+sddm 0:0.21.0-13.zeeos1.fc44.src e82c0047f7ec994395a02d8e556e2175c442ad061a5b3ccdb0236ac44e4a44b8 sddm zeeos-rebuild-src
+sddm 0:0.21.0-13.zeeos1.fc44.x86_64 c7a9fe63c21cb1cac55a55932647820153fecf7c2999a7e8f73abf0eec2a0993 sddm zeeos-rebuild
 sddm-breeze 0:6.8.4-1.fc44.noarch 45859d9b32fcd12f05488dfa2a18a1318da1ff1756466cd64ceefafff6817ca8 plasma-desktop
 sddm-wayland-plasma 0:6.8.4-1.fc44.noarch 083ac1c3aefec496aa3199901cf8267d8930e0743e63210c8a3451d106de0b93 plasma-workspace
 sdl2-compat 0:2.32.74-1.fc44.x86_64 d3fc0a7c5d76c56d6c37e222ad3ce8ca4b3e466a53796ae0360074e4c0e1c622 sdl2-compat
