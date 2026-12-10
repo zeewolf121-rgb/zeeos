@@ -106,6 +106,35 @@ run installed-sb-marker-mismatch erase "$tmp/blank" serial-install-done.log seri
   'guest reports ZEEOS_SECUREBOOT off, want on' 'secureboot_guest_installed" value="off"'
 [ -s "$tmp/out-refuse-ok/checksums-partitions-before.json" ] || fail "no partition checksums"
 
+# Phase-6 marker protocol on the installed boot (and the live install boot). No announce = nothing new is checked.
+PHASE6_PRESET=1 run p6-ok erase "$tmp/blank" serial-install-done.log serial-installed-p6-ok.log pass \
+  'failures="0"' 'skipped="0"' 'branding" value="ok"' 'firstrun" value="ok"' 'idle_ram_mb" value="976"' 'branding_logo" value="present"' \
+  'name="install.x86_64.erase.branding-installed"' 'name="install.x86_64.erase.firstrun-installed"' \
+  'name="install.x86_64.erase.idle-ram-installed"'
+grep -q '^branding_check=1$' "$tmp/out-p6-ok/preset.conf" && grep -q '^firstrun_check=1$' "$tmp/out-p6-ok/preset.conf" \
+  && grep -q '^firstrun_layout=hybrid$' "$tmp/out-p6-ok/preset.conf" && grep -q '^firstrun_accent=#3584e4$' "$tmp/out-p6-ok/preset.conf" \
+  || fail "preset lacks the check units / wizard preset"
+run p6-none erase "$tmp/blank" serial-install-done.log serial-installed-ok.log pass \
+  'failures="0"' 'branding" value="none"' 'firstrun" value="none"' 'idle_ram_mb" value="n/a"'
+# Default preset: only the keys installer/autoinstall/zeeos-autoinstall accepts (its parse_preset rejects the rest).
+if grep -qv -e '^case=' -e '^user=' -e '^password=' -e '^luks_passphrase=' -e '^console=' "$tmp/out-p6-none/preset.conf"; then
+  fail "default preset.conf carries keys the guest reader rejects"; fi
+grep -q 'branding-\|firstrun-\|idle-ram' "$tmp/out-erase-ok/junit.xml" && fail "no announce still produced a phase-6 testcase"
+run p6-branding-fail erase "$tmp/blank" serial-install-done.log serial-installed-branding-fail.log fail \
+  'branding" value="fail"' 'os-release: NAME is Fedora Linux, want ZeeOS' 'firstrun" value="ok"'
+run p6-firstrun-fail erase "$tmp/blank" serial-install-done.log serial-installed-firstrun-fail.log fail \
+  'firstrun" value="fail"' 'zee-layout get says windows'
+run p6-firstrun-wrong-preset erase "$tmp/blank" serial-install-done.log serial-installed-firstrun-wrong.log fail \
+  'firstrun" value="fail"' 'missing layout=hybrid'
+run p6-firstrun-missing erase "$tmp/blank" serial-install-done.log serial-installed-firstrun-missing.log fail \
+  'firstrun" value="timeout"' 'no ZEEOS_FIRSTRUN_OK'
+FIRSTRUN_LAYOUT=windows run p6-firstrun-custom-preset erase "$tmp/blank" serial-install-done.log serial-installed-firstrun-wrong.log pass \
+  'failures="0"' 'firstrun" value="ok"'
+run p6-ram-over erase "$tmp/blank" serial-install-done.log serial-installed-ram-over.log fail \
+  'idle_ram_mb" value="1269"' 'name="install.x86_64.erase.idle-ram-installed"><failure' 'limit 1200 MB'
+run p6-branding-install-fail erase "$tmp/blank" serial-install-branding-fail.log serial-installed-ok.log fail \
+  'name="install.x86_64.erase.branding-install"' 'sddm: Current= is breeze' 'branding_install" value="fail"'
+
 # Alongside: the post-install GPT is checked, not just bytes at the seed's offsets. Shrinking Windows
 # and adding ZeeOS is allowed; deleting, retyping, moving or growing a retained partition, an
 # invalid or inconsistent GPT, and a truncated disk are not.

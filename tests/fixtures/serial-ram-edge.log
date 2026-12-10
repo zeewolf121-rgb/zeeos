@@ -1,0 +1,3 @@
+secureboot: Secure boot disabled
+ZEEOS_DESKTOP_READY
+ZEEOS_MEM total_kb=4000000 available_kb=2800000 used_kb=1228800

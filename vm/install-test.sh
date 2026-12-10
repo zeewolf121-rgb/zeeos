@@ -7,6 +7,10 @@
 #      INSTALL_TIMEOUT (s, default 3600)  BOOT_TIMEOUT (s, default 900)
 #      UNLOCK_TIMEOUT (s, default BOOT_TIMEOUT): the luks case waits this long for the passphrase prompt
 #      THEME_TIMEOUT (s, default 600): how long the installed boot waits for ZEEOS_HARDENING_OK after its announce
+#      THEME_TIMEOUT also bounds the wait for ZEEOS_BRANDING_OK / ZEEOS_FIRSTRUN_OK after their announces (phase-6 markers)
+#      PHASE6_PRESET=1 (default off) sends branding_check/firstrun_* in preset.conf; needs a guest reader that accepts them
+#      FIRSTRUN_LAYOUT/FIRSTRUN_THEME/FIRSTRUN_ACCENT (hybrid/dark/#3584e4): the wizard preset written into preset.conf;
+#      the installed system's ZEEOS_FIRSTRUN_OK must report exactly these. MAX_IDLE_MB (1200): idle-RAM limit (ZEEOS_MEM)
 #      VIRT_FW_VARS=<command> overrides virt-fw-vars (python virt-firmware 26.9), which alongside/refuse-* need
 #      SEED_DIR=<dir with disk.img + seed.json> skips seeding (tests/install-selftest.sh)
 #      QEMU_BIN / FW_CODE / FW_VARS override the emulator and firmware, as in vm/boot-test.sh
@@ -73,6 +77,8 @@ if [ "${DRY_RUN:-0}" = 1 ]; then
   if [ -n "${SEED_DIR:-}" ]; then echo "  would copy $SEED_DIR/{disk.img,seed.json} to $OUT/"
   else python3 -I "$here/install-seed.py" --dry-run "$CASE" "$OUT"; fi
   echo "  would remove $OUT/{serial-*.log,checksums-*.json,junit.xml}"
+  if [ "${PHASE6_PRESET:-0}" = 1 ]; then echo "  would put branding_check, firstrun_check and the firstrun_* wizard preset into the preset disk"
+  else echo "  would NOT send the phase-6 preset keys (PHASE6_PRESET=1 enables them once the guest reader accepts them)"; fi
   echo "  would write $OUT/{preset.conf,preset.img,vars.fd} (vars copied from $vars)"
   case $CASE in erase|luks) ;; *)
     echo "  would add a Windows Boot Manager Boot#### entry to $OUT/vars.fd (virt-fw-vars --inplace) and dump it to $OUT/nvram-before.json"
@@ -96,7 +102,17 @@ has_parts=$(python3 -I -c 'import json,sys; s=json.load(open(sys.argv[1])); prin
 pw=$(python3 -I -c 'import secrets; print(secrets.token_urlsafe(12))')
 luks_pw=$(python3 -I -c 'import secrets; print(secrets.token_urlsafe(12))')
 # console=: the installed system's kernel log and LUKS prompt reach serial-installed.log (#250).
+# branding_check/firstrun_check: install the guest check units (test presets only, Phase 4 rule); firstrun_*: the wizard
+# preset the unattended wizard applies on the installed system, read back in ZEEOS_FIRSTRUN_OK (phase-6.md).
+FIRSTRUN_LAYOUT=${FIRSTRUN_LAYOUT:-hybrid}; FIRSTRUN_THEME=${FIRSTRUN_THEME:-dark}; FIRSTRUN_ACCENT=${FIRSTRUN_ACCENT:-#3584e4}
 printf 'case=%s\nuser=zee\npassword=%s\nluks_passphrase=%s\nconsole=%s\n' "$CASE" "$pw" "$luks_pw" "$console" > "$OUT/preset.conf"
+# PHASE6_PRESET=1 adds those keys. Off by default: installer/autoinstall/zeeos-autoinstall rejects keys outside
+# case,user,password,luks_passphrase,console (PresetError), so sending them before the guest reader supports them
+# would fail every install case. Without them the guest never announces the checks and they stay "none".
+if [ "${PHASE6_PRESET:-0}" = 1 ]; then
+  printf 'branding_check=1\nfirstrun_check=1\nfirstrun_layout=%s\nfirstrun_theme=%s\nfirstrun_accent=%s\n' \
+    "$FIRSTRUN_LAYOUT" "$FIRSTRUN_THEME" "$FIRSTRUN_ACCENT" >> "$OUT/preset.conf"
+fi
 cp "$OUT/preset.conf" "$OUT/preset.img"; python3 -I -c 'import os,sys; os.truncate(sys.argv[1], 1 << 20)' "$OUT/preset.img"
 
 # 3. Checksums before.
@@ -183,6 +199,24 @@ check_hardening() { # name serial-log waited(0|1); sets hard_last
     *) record "$1" "$(hardening_msg "$hard_last" "$2")";;
   esac
 }
+# check_marker NAME PREFIX LOG WAITED [EXPECT...]; sets mk_last (ok|fail|timeout|unchecked|none). Phase-6 markers.
+mk_last=none
+check_marker() {
+  local name=$1 p=$2 log=$3 w=$4; shift 4
+  mk_last=$(marker_state "$p" "$log" "$w" ${1+"$@"})
+  case $mk_last in
+    none) ;;
+    ok) record "$name" ok;;
+    unchecked) record "$name" "skipped:the boot failed before the ${p} check could be waited for";;
+    *) record "$name" "$(marker_msg "$p" "$mk_last" "$log" ${1+"$@"})";;
+  esac
+}
+ram_last=none; ram_mb=
+check_ram() { # name log: the report-only ZEEOS_MEM is a failure at or above MAX_IDLE_MB
+  ram_last=$(mem_state "$2"); ram_mb=$(idle_ram_mb "$2")
+  case $ram_last in none) ;; ok) record "$1" ok;; *) record "$1" "$(mem_msg "$2")";; esac
+}
+brand_install=none; brand_installed=none; first_installed=none; logo=n/a
 hard_install=none; hard_installed=none; sbg_install=unreported; sbg_installed=unreported
 
 start=$SECONDS
@@ -210,6 +244,7 @@ check_sb secureboot-install "$OUT/serial-install.log"
 sbg_install=$(sb_guest "$OUT/serial-install.log"); check_sb_marker secureboot-marker-install "$OUT/serial-install.log"
 hw=0; [ "${results[0]}" != ok ] || hw=1
 check_hardening hardening-install "$OUT/serial-install.log" "$hw"; hard_install=$hard_last
+check_marker branding-install BRANDING "$OUT/serial-install.log" "$hw" "${BRANDING_EXPECT[@]}"; brand_install=$mk_last
 # NVRAM after the install, read from the stopped VM's VARS copy (the installed boot comes later, so firmware
 # noise from it can't mask what the installer did). Windows Boot Manager must survive; alongside puts ZeeOS
 # first in BootOrder; refuse leaves the old entries alone (rules: vm/install-nvram.py).
@@ -258,10 +293,23 @@ for l in open(sys.argv[1]):
   if [ "$rc" = 0 ] && grep -aq '^ZEEOS_HARDENING_CHECK' "$slog"; then
     hw=1; hardening_wait "$slog" "${THEME_TIMEOUT:-600}" "$qpid" || true
   fi
+  # Phase-6: branding and first-run verdicts, only when announced; the same wait as hardening.
+  bw=0; fw=0
+  if [ "$rc" = 0 ] && grep -aq '^ZEEOS_BRANDING_CHECK' "$slog"; then
+    bw=1; marker_wait BRANDING "$slog" "${THEME_TIMEOUT:-600}" "$qpid" || true
+  fi
+  if [ "$rc" = 0 ] && grep -aq '^ZEEOS_FIRSTRUN_CHECK' "$slog"; then
+    fw=1; marker_wait FIRSTRUN "$slog" "${THEME_TIMEOUT:-600}" "$qpid" || true
+  fi
   stop
   check_sb secureboot-installed "$slog"
   sbg_installed=$(sb_guest "$slog"); check_sb_marker secureboot-marker-installed "$slog"
   check_hardening hardening-installed "$slog" "$hw"; hard_installed=$hard_last
+  check_marker branding-installed BRANDING "$slog" "$bw" "${BRANDING_EXPECT[@]}"; brand_installed=$mk_last
+  logo=$(branding_logo "$slog")
+  check_marker firstrun-installed FIRSTRUN "$slog" "$fw" "layout=$FIRSTRUN_LAYOUT" "theme=$FIRSTRUN_THEME" "accent=$FIRSTRUN_ACCENT"
+  first_installed=$mk_last
+  check_ram idle-ram-installed "$slog"
   bm=$(grep -aom1 '^ZEEOS_BOOTMENU .*' "$slog" | tr -d '\r' || true)
   want_win=0; [ "$CASE" = alongside ] && want_win=1
   if [[ "$bm" == *"zeeos=1"* && "$bm" == *"windows=$want_win"* ]]; then record bootmenu ok
@@ -308,6 +356,9 @@ xml() { sed -e 's/&/\&amp;/g' -e 's/"/\&quot;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/
   # secureboot above is what was requested; secureboot_guest_* is what each boot reported (or unreported).
   printf '<property name="secureboot_guest_install" value="%s"/><property name="secureboot_guest_installed" value="%s"/>' "$sbg_install" "$sbg_installed"
   printf '<property name="hardening" value="%s"/>' "$(hardening_worst "$hard_install" "$hard_installed")"
+  printf '<property name="branding" value="%s"/><property name="branding_install" value="%s"/>' "$brand_installed" "$brand_install"
+  printf '<property name="branding_logo" value="%s"/><property name="firstrun" value="%s"/>' "$logo" "$first_installed"
+  printf '<property name="idle_ram_mb" value="%s"/>' "${ram_mb:-n/a}"
   [ -z "$fwvars_ver" ] || printf '<property name="virt_firmware" value="%s"/>' "$fwvars_ver"
   echo '</properties>'
   for i in "${!checks[@]}"; do
