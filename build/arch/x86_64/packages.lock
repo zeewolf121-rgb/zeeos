@@ -3,8 +3,8 @@
 # Columns: name epoch:version-release.arch sha256 source-rpm-name [origin: zeeos-rebuild | zeeos-rebuild-src]
 # release=44
 # arch=x86_64
-# resolved=2026-12-09T06:29:53Z
-# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-x86_64@sha256:9722254d2eadbbfa6028ef0c110df889e4d920bc63cb62059d55c6146f5b1d1e
+# resolved=2026-12-09T17:36:34Z
+# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-x86_64@sha256:f7c29874a659242049048a9212ea34a431479727453e0c5af02cce33cfd7eade
 7zip 0:26.06-1.fc44.x86_64 aa14b4673af6ebde638e372747fb7874f0c161fa1e9a71f481502a3bbd2e3123 7zip
 LibRaw 0:0.22.3-1.fc44.x86_64 2cff60fdf2a9ccb9ca0b5cab971927887beb199f23533908d5b1a82eb94083cc LibRaw
 ModemManager-glib 0:1.24.2-3.fc44.x86_64 7b0dbb4b78031a2434480c1b391711e578579b616c184095e2dc2d032f22261b ModemManager
@@ -60,9 +60,9 @@ bzip2-libs 0:1.0.8-23.fc44.x86_64 ead652ccea75f1345305c82e97759a360da5e4f46b2f18
 ca-certificates 0:2026.2.92_v9.0.319-2.fc44.noarch ce1202707eb5df4bb506202c94f4fdc948a51ab044e7f7ead3ddd5e54dd8bde5 ca-certificates
 cairo 0:1.18.6-1.fc44.x86_64 769182b915461b81160b9c2f67565b1c85c4fb00bfafa8ca21c0cc710b8717e5 cairo
 cairo-gobject 0:1.18.6-1.fc44.x86_64 070da44fde8d004f2c2a9150f5bec4fa5d46a8c75b887288dd3c83a804a8dd3c cairo
-calamares 0:3.3.14-5.zeeos1.fc44.src f44e403cea70ac5f55c22182af8b2fc08a4dd4d47c87d7e23facf0e81eb11a92 calamares zeeos-rebuild-src
-calamares 0:3.3.14-5.zeeos1.fc44.x86_64 9874d1ff4838cc54bacdf40a37629de73dbdf43c90cc3215ab7d2f15e08dd972 calamares zeeos-rebuild
-calamares-libs 0:3.3.14-5.zeeos1.fc44.x86_64 89a30428ed7df693739dffa7ae56d1da57c12add32c0ed497cfebe567b5fac40 calamares zeeos-rebuild
+calamares 0:3.3.14-5.zeeos1.fc44.src 445c8c8584e8c1fca827f94bd30b02a14d72b9bb07b3500c06b09bf85f5dbd12 calamares zeeos-rebuild-src
+calamares 0:3.3.14-5.zeeos1.fc44.x86_64 3e4ee2a13eb4ba99cdcc6c2cdea63ec7800bfff5f1035e8561b605a3014ac8f1 calamares zeeos-rebuild
+calamares-libs 0:3.3.14-5.zeeos1.fc44.x86_64 4183c22be1d9ca8e30075f88fed655c2e2ada587cc7426bc0248eed17fb7d6ea calamares zeeos-rebuild
 cdparanoia-libs 0:10.2-50.fc44.x86_64 31932adbec0ff45b5863dcf6b55f410b25e0f22a85eb9e8de3d197cc9aa8e58a cdparanoia
 cfitsio 0:4.6.3-2.fc44.x86_64 16bcedf9132f8117262a7e35d350d3fc6be93008b196616ce7381c7897320061 cfitsio
 checkpolicy 0:3.11-1.fc44.x86_64 6c9aa9a31fe1d8250869f67bbae171463b1b063ec43c59e19e1ff992ab844b2a checkpolicy
@@ -867,8 +867,8 @@ samba-common 2:4.24.9-1.fc44.noarch be37704d6eaac2cf33f03415079b3d1b6c6ba2f69191
 samba-core-libs 2:4.24.9-1.fc44.x86_64 c70a5e19a88bd95d224908418aa12a11656a3a0e2c9b17fe21718a26e2ede740 samba
 samba-ndr-libs 2:4.24.9-1.fc44.x86_64 37d65cad324033f79ed8d334064640e1b77b64414dad4c7a6357a04405c7a21a samba
 sdbus-cpp 0:2.2.1-2.fc44.x86_64 01f5e6a6178dbd94b402799e027c0dcbcd28e0cc2e33b7ea1cb42053b284986b sdbus-cpp
-sddm 0:0.21.0-13.zeeos1.fc44.src 130419c83f5f42d8270a2a6b627c310f4157b679277842d390b98f7c0a8a270d sddm zeeos-rebuild-src
-sddm 0:0.21.0-13.zeeos1.fc44.x86_64 dc1a66684fc49a85a5207eacbd3fdfdbd14617f73e96fcc81d0bf81898c81d2b sddm zeeos-rebuild
+sddm 0:0.21.0-13.zeeos1.fc44.src 9908536144ff76f6a712efd6672d469323bcf60c23fc73700b3b73357e75f0f4 sddm zeeos-rebuild-src
+sddm 0:0.21.0-13.zeeos1.fc44.x86_64 0416d30d15ba348b554290807177c5669d05b76fcd1468286d9c6360e8742e9d sddm zeeos-rebuild
 sddm-breeze 0:6.8.4-1.fc44.noarch 45859d9b32fcd12f05488dfa2a18a1318da1ff1756466cd64ceefafff6817ca8 plasma-desktop
 sddm-wayland-plasma 0:6.8.4-1.fc44.noarch 083ac1c3aefec496aa3199901cf8267d8930e0743e63210c8a3451d106de0b93 plasma-workspace
 sdl2-compat 0:2.32.74-1.fc44.x86_64 d3fc0a7c5d76c56d6c37e222ad3ce8ca4b3e466a53796ae0360074e4c0e1c622 sdl2-compat
