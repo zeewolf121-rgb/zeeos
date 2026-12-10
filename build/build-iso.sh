@@ -134,6 +134,13 @@ if [[ "$ktarget" != "$out/image" ]]; then
   find "$ktarget" -maxdepth 1 -type f -exec cp --sparse=always {} "$out/image/" \;
   rm -rf "$ktarget"
 fi
+# #348: a module named in either Calamares sequence must exist in the image, and a qtplugin needs its .so
+# (kiwi leaves the finished root tree at <target>/build/image-root). Fails closed if the tree is gone.
+if [[ "$profile" == live ]]; then
+  imgroot="$(find "$out/image" -maxdepth 3 -type d -name image-root | head -1)"
+  [[ -n "$imgroot" ]] || { echo "no image-root under $out/image: cannot check the Calamares modules" >&2; exit 1; }
+  "$root/build/check-calamares-modules.sh" "$imgroot" || { echo "Calamares modules named in settings.conf are missing from the image" >&2; exit 1; }
+fi
 pk="$(find "$out/image" -name '*.packages' | head -1)"
 [[ -n "$pk" ]] && sort "$pk" >"$out/packages.list"
 # P2-1: Fedora branding must not ship in the image.

@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# A ZeeOS-authored RPM built from this repository (#348), not a rebuild of a Fedora SRPM: it has a
+# <name>.spec and no source.lock. build/rpms/build.sh tars SOURCE_DIR deterministically as Source0.
+# AFTER names the package whose RPMs must be built first and are installed as BuildRequires
+# (calamares-devel must be the ZeeOS rebuild, never Fedora's).
+SOURCE_DIR=installer/modules/zee-summary
+SOURCE_TARBALL=zee-summary.tar.gz
+AFTER=calamares
