@@ -35,6 +35,6 @@ python3 -m unittest discover -s installer/modules/zee-preflight/tests
 The `RealNtfs` tests build volumes with `mkntfs` and `ntfscp`, the same way `vm/install-seed.py`
 does, and skip when ntfs-3g/ntfsprogs are missing.
 
-Not here yet: the warning view with Re-scan, the same warning in manual partitioning, and
-`zee-preflight` in the interactive exec sequence (`installer/calamares/settings.conf` only has a
-slot comment so far).
+The interactive sequence (`installer/calamares/settings.conf`) runs it as the first exec job, before
+`partition` (#343). Not here yet: the warning view with Re-scan and the same warning in manual
+partitioning, so an interactive user sees the refusal only after Install, before any disk write.

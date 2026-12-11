@@ -30,6 +30,8 @@ FORBIDDEN = {"bootloader", "grubcfg", "luksbootkeyfile"}
 
 # What each exec step writes, by install mode. Steps not listed write no disk.
 DISK_OPS = {
+    "zee-preflight": {"*": ["read-only: probe every disk for BitLocker, hibernated (Fast Startup) or dirty NTFS;"
+                            " refuse the install before any disk write"]},
     "partition": {
         "erase": ["wipe the partition table of the chosen disk, new GPT",
                   "create ESP (FAT32, 600 MiB), /boot (ext4, 2 GiB), / (btrfs, rest)",
@@ -111,15 +113,20 @@ def check(calamares: Path) -> tuple[dict, list[str]]:
         if "@" in step and not conf.is_file():
             raise PlanError(f"{step}: missing config {conf}")
 
-    # The page right before the first exec block is the confirmation page. zee-summary (P4-6) adds
-    # the mandatory backup checkbox (ADR-0003). The stock summary stays until the image builds the
-    # zee-summary plugin; then this check requires zee-summary.
+    # The page right before the first exec block is the confirmation page: zee-summary (P4-6, #343)
+    # with the mandatory backup checkbox (ADR-0003). The stock summary can't hold Install back.
     blocks = settings.get("sequence", [])
     first_exec = next((i for i, b in enumerate(blocks) if "exec" in b), None)
     before = [m for b in blocks[:first_exec] for m in b.get("show", [])]
-    pages = [m for m in shown if m in ("summary", "zee-summary")]
-    if len(pages) != 1 or not before or before[-1] != pages[0]:
-        raise PlanError("exactly one of summary / zee-summary, as the last page before the install")
+    if "summary" in shown:
+        raise PlanError("stock summary has no backup checkbox: use zee-summary (ADR-0003)")
+    if shown.count("zee-summary") != 1 or not before or before[-1] != "zee-summary":
+        raise PlanError("exactly one zee-summary, as the last page before the install")
+    # zee-preflight (P4-3/P4-4) is a job module: exec only, and first, before anything writes.
+    if "zee-preflight" in shown:
+        raise PlanError("zee-preflight is a job module and can't be in a show block")
+    if not steps or steps[0] != "zee-preflight" or steps.count("zee-preflight") != 1:
+        raise PlanError("zee-preflight must be the first exec job, before partition (BitLocker/NTFS block)")
 
     def pos(prefix: str) -> int:
         hits = [i for i, s in enumerate(steps) if s == prefix or s.startswith(prefix + "@")]
