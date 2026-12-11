@@ -21,6 +21,11 @@ ai = importlib.util.module_from_spec(spec)
 loader.exec_module(ai)
 
 GOOD = b"case=erase\nuser=zee\npassword=pw1\nluks_passphrase=lp\n"
+# Byte-exact copy of what vm/install-test.sh writes with PHASE6_PRESET=1 (#330/#336), defaults included.
+PHASE6 = (b"case=erase\nuser=zee\npassword=pw1\nluks_passphrase=lp\nconsole=tty0 ttyS0,115200\n"
+          b"branding_check=1\nfirstrun_check=1\nfirstrun_layout=hybrid\nfirstrun_theme=dark\n"
+          b"firstrun_accent=#3584e4\n")
+FIRSTRUN = b"firstrun_check=1\nfirstrun_layout=hybrid\nfirstrun_theme=dark\nfirstrun_accent=#3584e4\n"
 
 
 class WriteAll(unittest.TestCase):
@@ -121,6 +126,58 @@ class Preset(unittest.TestCase):
             with self.subTest(c):
                 self.assertEqual(ai.parse_preset(GOOD + f"console={c}\n".encode())["console"], c)
 
+    def test_phase6_harness_preset(self):
+        p = ai.parse_preset(PHASE6 + b"\0" * 4096)
+        self.assertEqual({k: p[k] for k in ai.KEYS[5:]}, {
+            "branding_check": "1", "firstrun_check": "1", "firstrun_layout": "hybrid",
+            "firstrun_theme": "dark", "firstrun_accent": "#3584e4"})
+        self.assertEqual(p["console"], "tty0 ttyS0,115200")
+
+    def test_phase6_keys_optional(self):
+        p = ai.parse_preset(GOOD)
+        for k in ai.KEYS[5:]:
+            self.assertNotIn(k, p)
+        self.assertEqual(ai.parse_preset(GOOD + b"branding_check=1\n")["branding_check"], "1")
+
+    def test_phase6_all_values(self):
+        for layout in ("hybrid", "windows", "mac"):
+            for theme in ("light", "dark", "auto"):
+                raw = GOOD + (f"firstrun_check=1\nfirstrun_layout={layout}\nfirstrun_theme={theme}\n"
+                              "firstrun_accent=#00ff7a\n").encode()
+                with self.subTest(layout=layout, theme=theme):
+                    p = ai.parse_preset(raw)
+                    self.assertEqual((p["firstrun_layout"], p["firstrun_theme"]), (layout, theme))
+
+    def test_phase6_rejects(self):
+        fr = FIRSTRUN.replace
+        bad = {
+            "branding_check=0": GOOD + b"branding_check=0\n",
+            "branding_check=yes": GOOD + b"branding_check=yes\n",
+            "branding_check empty": GOOD + b"branding_check=\n",
+            "branding_check given twice": GOOD + b"branding_check=1\nbranding_check=1\n",
+            "firstrun_check=true": GOOD + fr(b"firstrun_check=1", b"firstrun_check=true"),
+            "layout unknown": GOOD + fr(b"=hybrid", b"=gnome"),
+            "layout wrong case": GOOD + fr(b"=hybrid", b"=Hybrid"),
+            "layout with trailing space": GOOD + fr(b"=hybrid", b"=hybrid "),
+            "theme unknown": GOOD + fr(b"=dark", b"=black"),
+            "accent uppercase": GOOD + fr(b"#3584e4", b"#3584E4"),
+            "accent short": GOOD + fr(b"#3584e4", b"#358"),
+            "accent no hash": GOOD + fr(b"#3584e4", b"3584e4"),
+            "accent too long": GOOD + fr(b"#3584e4", b"#3584e4ff"),
+            "accent not hex": GOOD + fr(b"#3584e4", b"#3584g4"),
+            "accent shell metacharacters": GOOD + fr(b"#3584e4", b"#3584e4;reboot"),
+            "accent empty": GOOD + fr(b"#3584e4", b""),
+            "firstrun_check without the wizard preset": GOOD + b"firstrun_check=1\n",
+            "firstrun_check without accent": GOOD + fr(b"firstrun_accent=#3584e4\n", b""),
+            "wizard preset without firstrun_check": GOOD + fr(b"firstrun_check=1\n", b""),
+            "layout alone": GOOD + b"firstrun_layout=hybrid\n",
+            "unknown phase-6-looking key": GOOD + b"firstrun_privacy=strict\n",
+            "oem case (no reader on the oem disk)": b"case=oem\nuser=zee\npassword=x\nbranding_check=1\n",
+        }
+        for why, raw in bad.items():
+            with self.subTest(why), self.assertRaises(ai.PresetError):
+                ai.parse_preset(raw)
+
     def test_marker_case(self):
         self.assertEqual(ai.marker_case("refuse-bitlocker"), "refuse")
         self.assertEqual(ai.marker_case("luks"), "luks")
@@ -175,6 +232,24 @@ class DryRun(unittest.TestCase):
         r = self.run_runner(GOOD + b"console=tty0 ttyS0,115200\n")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("console=tty0 ttyS0,115200;", r.stdout)
+
+    def test_phase6_preset_in_plan(self):
+        r = self.run_runner(PHASE6 + b"\0" * 100)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("ZEEOS_INSTALL_START case=erase", r.stdout)
+        self.assertIn("console=tty0 ttyS0,115200;", r.stdout)
+        self.assertIn("dry run: test preset branding_check=1 firstrun_check=1 layout=hybrid theme=dark "
+                      "accent=#3584e4", r.stdout)
+        self.assertNotIn("pw1", r.stdout)
+
+    def test_no_phase6_line_without_keys(self):
+        r = self.run_runner(GOOD)
+        self.assertNotIn("test preset", r.stdout)
+
+    def test_bad_phase6_value_fails_with_marker(self):
+        r = self.run_runner(PHASE6.replace(b"=dark", b"=black"))
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("ZEEOS_INSTALL_FAIL preset: firstrun_theme 'black'", r.stdout)
 
     def test_missing_preflight_reported(self):
         if (ai.MODULES / "zee-preflight" / "module.desc").is_file():
