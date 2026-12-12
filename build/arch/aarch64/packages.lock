@@ -3,8 +3,8 @@
 # Columns: name epoch:version-release.arch sha256 source-rpm-name [origin: zeeos-rebuild | zeeos-rebuild-src]
 # release=44
 # arch=aarch64
-# resolved=2026-12-10T19:04:55Z
-# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-aarch64@sha256:4d19067ea67440a0df863fde392db93ed8666f1b00a44661ffff8b0ee5ecaa8e
+# resolved=2026-12-12T19:07:42Z
+# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-aarch64@sha256:833129fb9c2dcfdc71c3d39be51de2592c3e71dbd8aa55b7c62f70c4ca2f2b48
 # oem-only=dracut-kiwi-oem-repart 0:11.1.31-1.fc44.noarch
 # oem-only=plasma-setup 0:6.8.4-1.fc44.aarch64
 7zip 0:26.06-1.fc44.aarch64 8339b8df9b79c3215391b7e13c6e2242b81c815b479923d22f84dd2d45cd382c 7zip
@@ -62,9 +62,9 @@ bzip2-libs 0:1.0.8-23.fc44.aarch64 6871bba7501f21e96ce6b4baf39ca9eaa457e74336f32
 ca-certificates 0:2026.2.92_v9.0.319-2.fc44.noarch ce1202707eb5df4bb506202c94f4fdc948a51ab044e7f7ead3ddd5e54dd8bde5 ca-certificates
 cairo 0:1.18.6-1.fc44.aarch64 466633fe2f7b75546071380cca5d2f16d10125ef80026621be3ec438ae30e84e cairo
 cairo-gobject 0:1.18.6-1.fc44.aarch64 85800ee3b84520056c789fdae41b6ef0afe30a2bffdbd5430c3a592a738a768b cairo
-calamares 0:3.3.14-5.zeeos1.fc44.aarch64 2f4883d7e44849851b3055928d96042d3963130dc70bdad9acf021bec18e5422 calamares zeeos-rebuild
-calamares 0:3.3.14-5.zeeos1.fc44.src 18e9c98881659c9452269659c52fcebd6d0d30eeecc55894193b60db0215118d calamares zeeos-rebuild-src
-calamares-libs 0:3.3.14-5.zeeos1.fc44.aarch64 60eb3cce44fc82d0c698ded83fc05e1117666240743604c51b89d3c963e1b9de calamares zeeos-rebuild
+calamares 0:3.3.14-5.zeeos1.fc44.aarch64 eed988df22aeef61d728da6c3b0fc41525de05732b7dfd8ca4a356c8e6d97e8e calamares zeeos-rebuild
+calamares 0:3.3.14-5.zeeos1.fc44.src bab465e83e906a3c13e6939e6fd9430da77151f0d391d4849efd4f95f1cda75a calamares zeeos-rebuild-src
+calamares-libs 0:3.3.14-5.zeeos1.fc44.aarch64 6f962ed71b4d6dbdaf85cfd32d6c75d32acdecbad15993120aeec1b7f1c9c99d calamares zeeos-rebuild
 cdparanoia-libs 0:10.2-50.fc44.aarch64 b9438205664c985df6d80f8076dad618666cd5ae051353ccd40d91d1bb720f4a cdparanoia
 cfitsio 0:4.6.3-2.fc44.aarch64 50e26e01bce7779a5bb2365644fee7874b05a05f3489475709daf1df291e2ac2 cfitsio
 checkpolicy 0:3.11-1.fc44.aarch64 a60f9e54867c836ee5a00bb62c514fb191999e1b7b649f375149809a4a8a4768 checkpolicy
@@ -237,7 +237,7 @@ highway 0:1.3.0-2.fc44.aarch64 383321c1565a3026a3026d5f016e7c337d8b31cdf76faf2e4
 hunspell 0:1.7.6-1.fc44.aarch64 bb2a0f8b8c9cd9c3e6507375567cc177292ea9dc9a5c4fdecfec9d6c8de1917e hunspell
 hunspell-en-US 0:0.20260225-2.fc44.noarch 4550a998ede3ef78144e8e1d3637f113203f9c090f126c0124cc61c225db416c hunspell-en
 hunspell-filesystem 0:1.7.6-1.fc44.aarch64 e1850b9fab31c0ad7f49637a8d13254292b553fa7b1aac9091f2820910f9e332 hunspell
-hwdata 0:0.413-1.fc44.noarch 8b991a4613a643298f3671f5287f6542af1db62a1707ff1160938a9dfb5bf554 hwdata
+hwdata 0:0.414-1.fc44.noarch 45549f37f03678736ced417ac790fc2ffa9d6a666e1466e34da8d03dd62c3669 hwdata
 i2c-tools 0:4.4-4.fc44.aarch64 969e75e49dc8de8446519d0a62a0364e40cc040d48c39bcae523f5e6c91b5106 i2c-tools
 ibus-libs 0:1.5.34-4.fc44.aarch64 592833ebeeb9cdac693bbc7d38c800af530037625644c2c9f64e9115c2d376cd ibus
 iio-sensor-proxy 0:3.8-2.fc44.aarch64 3bae4f89c9ed5831c98d29122c4608eb5a8703338255fef4e3acec4059306d38 iio-sensor-proxy
@@ -424,11 +424,11 @@ libass 0:0.17.4-2.fc44.aarch64 1a163a59388ee7ebfc3bbca7c468bea08b62a4f7a576fc6bc
 libassuan 0:2.5.7-5.fc44.aarch64 763bb7169196b4ef0129aa6412aba18cc762e3221e44d7f2a2c6f9dd71c826b4 libassuan
 libasyncns 0:0.8-34.fc44.aarch64 7c98e682ce40780f4b43c7895a7277279109ba34c27e7c66141f467b1408f704 libasyncns
 libattr 0:2.6.0-1.fc44.aarch64 a4248affeb49f54aed6f80e3af8059e7f4344217dfc652d46de4a73adc837889 attr
-libavcodec-free 0:8.1.3-3.fc44.aarch64 356aea397d6d2878e41d402e551555efa6f8e2f95075c43d334af20d49d7253e ffmpeg
-libavfilter-free 0:8.1.3-3.fc44.aarch64 30b303a1055825d3ba00ea6f12299fb37e7ede64a94a3060c9620aff7c80459b ffmpeg
-libavformat-free 0:8.1.3-3.fc44.aarch64 9773440cb3f409a97f0eaf9116a4ff305d132b5b30d7d1cf1e99d65ca15de5d3 ffmpeg
+libavcodec-free 0:8.1.4-1.fc44.aarch64 bb1d0ca1b3227612733775074bb95420a34eb20f5e0809b453ea175127210ec0 ffmpeg
+libavfilter-free 0:8.1.4-1.fc44.aarch64 a1cce578915e6d11a8f36729e070eb01afee9f49458e743b0e1e0f592328b51f ffmpeg
+libavformat-free 0:8.1.4-1.fc44.aarch64 1092b76c2a4b91a3748da6b82864db757143dbbe6818a62c364711549be8d712 ffmpeg
 libavif 0:1.3.0-4.fc44.aarch64 1a8df462db60a8dcebede622fdd4d6c01776bf67c7ad04dc66e35511cbb714c0 libavif
-libavutil-free 0:8.1.3-3.fc44.aarch64 998172769ef2ecdcf7b0e197635a5942c5dbbcfa22cee8b7ad5361c254fed8a6 ffmpeg
+libavutil-free 0:8.1.4-1.fc44.aarch64 15e49c32c37a808fc328eeb44f6b8743dc15c8791cdfa708a2a5ed6c4ac5f912 ffmpeg
 libb2 0:0.98.1-15.fc44.aarch64 acb62ea10dc1c4c23e9a8830d4b1b6d5d19e4157ad387eb7a0ce4dd6b4985e95 libb2
 libblkid 0:2.41.6-1.fc44.aarch64 3df8f03d7c38ce51f56a304d5992c6201c82ef2f9f485837c51525ec5e3984e8 util-linux
 libbluray 0:1.4.0-3.fc44.aarch64 4317d0ed5dc68f5eebd2cf087d8019787c58e5cb98227f34280d1b6517db1396 libbluray
@@ -569,8 +569,8 @@ libssh 0:0.12.2-1.fc44.aarch64 41d92bbc100fa26e39c31d8e4ff45a7656cbf86082caa9b9c
 libssh-config 0:0.12.2-1.fc44.noarch 1230cf27692948004c2b6ebc8904b2a28aa9735c827049d54985ce4cdc8fd595 libssh
 libstdc++ 0:16.2.1-3.fc44.aarch64 17d6b195e036bb23929dd684b75b2b26bc2ea0bbaa5799e8fab631bde2bd63b7 gcc
 libstemmer 0:3.0.1-11.fc44.aarch64 155c6e73be0d451ce178fea3ccec99a8c9f1a5897b160a025df876600d6eba5b snowball
-libswresample-free 0:8.1.3-3.fc44.aarch64 dbdf2ddc16c0b25060667c0fe0cc4b82320cc0990fe379dcc3dcd7b7d2fce6be ffmpeg
-libswscale-free 0:8.1.3-3.fc44.aarch64 51ffd04eb70b43736658827984b123a22bb20e9acad9f7917c3b48ea18aeb6b7 ffmpeg
+libswresample-free 0:8.1.4-1.fc44.aarch64 66dc429edf2a8abef49cc4d3b0b668faad75ba2d149e3c4a8029f74171b8d7ac ffmpeg
+libswscale-free 0:8.1.4-1.fc44.aarch64 73c56893c6153d2a4130d84a4420f314fa0424006646de00780ab6b81a0c0aa0 ffmpeg
 libtalloc 0:2.5.0-1.fc44.aarch64 b2040e818e994a83c7eaf864b312e6cf930ff16ecfe3a58b31a44ec4dbcfa8cf libtalloc
 libtasn1 0:4.21.0-1.fc44.aarch64 df1a1d55c3a3c54e121e8012656e37644f23f6e5f92c7aae3ef67106caadd509 libtasn1
 libtdb 0:1.4.15-1.fc44.aarch64 c643aaa706606f00ba7f154eb64b71d816986ab8e047c454efd9748d91b40773 libtdb
@@ -829,30 +829,30 @@ qcoro-qt6 0:0.12.0-6.fc44.aarch64 f3ce7c9727b8479beb66f81724f6d0646bcbe281e76400
 qemu-guest-agent 2:10.2.2-1.fc44.aarch64 e26147b14ab45f2adbc84a5d9af1b302026ba9c2d851e5fe7f22ce6040827ad6 qemu
 qqc2-breeze-style 0:6.8.4-1.fc44.aarch64 8d903d16d713c7f6e637f375751f292b2ba9761bdebaf39db9e992722876e643 qqc2-breeze-style
 qrencode-libs 0:4.1.1-12.fc44.aarch64 5b41a3c89514e2325bd1a6b1abc041035ce78a07a941f263b4ccec602c52b046 qrencode
-qt6-filesystem 0:6.11.2-1.fc44.aarch64 c617b557117ca4003be362ffe17bc0d3bfc1f0145f940365fb1b411d661dca1b qt6
-qt6-qt5compat 0:6.11.2-1.fc44.aarch64 61dc35b5812715c1bf925eda4ffb7198b7496c7bb5a536127bfaec9a4a495575 qt6-qt5compat
-qt6-qtbase 0:6.11.2-4.fc44.aarch64 cd2948665e8ff46cdefd72f8af0a6fee355a08d3b98b2523b4bdb21cc3994a42 qt6-qtbase
-qt6-qtbase-common 0:6.11.2-4.fc44.noarch 97e2382bbbcfabda06ed834cc1609a971c52b2f1fa1a6d6a91feb1b60261a717 qt6-qtbase
-qt6-qtbase-gui 0:6.11.2-4.fc44.aarch64 a6b698008f77ea48b4e308efca6eb3772c1b7ac1f4758c240e0815a3e4e7d999 qt6-qtbase
-qt6-qtdeclarative 0:6.11.2-3.fc44.aarch64 b4ee00d99d2e48e341010f74cfe24fd026c386403dbac69f9649a4ab61c6339f qt6-qtdeclarative
-qt6-qtlocation 0:6.11.2-1.fc44.aarch64 34c34bb4bf82c0a35b91065dfaa585ae1eda2e6612a22c503a7c1b4c14a35380 qt6-qtlocation
-qt6-qtmultimedia 0:6.11.2-1.fc44.aarch64 7c18aaf3c7082aace1adceeec6d75d1cf651088b652dd4c4f56f49c106bf882e qt6-qtmultimedia
-qt6-qtpdf 0:6.11.2-2.fc44.aarch64 b61311bd169c378dc16d589b31d6ac9938623b85b73cab6aa8ef463357e14b2d qt6-qtwebengine
-qt6-qtpositioning 0:6.11.2-1.fc44.aarch64 fadf8ff6a37041e49ee03446bfb228d60c7e6b0a5d6a49a60df30ccb6ae0379d qt6-qtpositioning
-qt6-qtquick3d 0:6.11.2-1.fc44.aarch64 d085fdddf9be7476ce009436756f580abd20c757dd2fe51f0441ae9097300e31 qt6-qtquick3d
-qt6-qtquicktimeline 0:6.11.2-1.fc44.aarch64 8cd2428e5ea69a7fdf1d598352d657fcd333dd402c4af905f7fd8ba644a14ddb qt6-qtquicktimeline
-qt6-qtserialport 0:6.11.2-1.fc44.aarch64 41c24227bc5511e6cab1c739a7ceca582519d40193d4f634939a3a144bab186c qt6-qtserialport
-qt6-qtshadertools 0:6.11.2-1.fc44.aarch64 d8a36f52d362d9782d3aa349b062c5e1ab1a7859fdf17ec6caff4f8ac2f3a36e qt6-qtshadertools
-qt6-qtspeech 0:6.11.2-1.fc44.aarch64 467e9d729111e5f25f4abfb5699413dae3da4c698b009c88ac3008e37bd56d8a qt6-qtspeech
-qt6-qtsvg 0:6.11.2-1.fc44.aarch64 1d91182cc1eddb7d0339f9e1dd6b00278a73f933c1e8235f2e3a1b42641f4b5a qt6-qtsvg
-qt6-qttools 0:6.11.2-1.fc44.aarch64 41aa0fc35f99fe2f279fe84388eef37a4ae94397421546ebbc764943cadf44be qt6-qttools
-qt6-qttools-common 0:6.11.2-1.fc44.noarch 440366c3deb48db3da551a2ea3eb8d7330aaac32edd47e81afa70b65bad394fc qt6-qttools
-qt6-qtvirtualkeyboard 0:6.11.2-1.fc44.aarch64 6ee2dde364e9b2debd0f7f77296a239c4ee011bbaf7f365fb84de7d252374181 qt6-qtvirtualkeyboard
-qt6-qtwayland 0:6.11.2-1.fc44.aarch64 7259740ca6ba54c75461c541aa280a7a62211926d1ae3dc0d83429628df44f2c qt6-qtwayland
-qt6-qtwebchannel 0:6.11.2-1.fc44.aarch64 541f09b77f2b33c2739a8e774222f87195318498eacf994608ae276bb7d599da qt6-qtwebchannel
-qt6-qtwebengine 0:6.11.2-2.fc44.aarch64 fb51a9177c27576d43cc2ae09e01463225d87fbb78dc298ee63e7381eca199a5 qt6-qtwebengine
-qt6-qtwebsockets 0:6.11.2-1.fc44.aarch64 b4f5ef917d6d549bb9b90848378d2ece3f86d69f014d6a6aaea3565e30107c3f qt6-qtwebsockets
-qt6-qtwebview 0:6.11.2-1.fc44.aarch64 a5a3fab903f1cccc8461a39895a4a4e3b6cc55280907131cb957df8e3a5e6157 qt6-qtwebview
+qt6-filesystem 0:6.11.3-1.fc44.aarch64 3bf395bf751b5b0966a10c3715bd3ba5b179b7d23176ac23aa148726ee52186d qt6
+qt6-qt5compat 0:6.11.3-1.fc44.aarch64 10b28731241bbe4e3956983adda4b7d8acb63819b3df9f4c9895ee4fac4e9974 qt6-qt5compat
+qt6-qtbase 0:6.11.3-1.fc44.aarch64 92b25e2bd02be8d459715a0a47a1d174d26aab7e161dee2f12bcc7f387171c86 qt6-qtbase
+qt6-qtbase-common 0:6.11.3-1.fc44.noarch fc1952ce0c32b9e4e5712d4de929072cdcfe3f5a63f00035b081042d6760324b qt6-qtbase
+qt6-qtbase-gui 0:6.11.3-1.fc44.aarch64 a059786138bd146068b2b7bbbf866002f1b3b88edb580d25f88ed893607a0e05 qt6-qtbase
+qt6-qtdeclarative 0:6.11.3-1.fc44.aarch64 0d6417eda60d94cba546978b7134bdbbe162c1d18707d2b8397529b3b56cd121 qt6-qtdeclarative
+qt6-qtlocation 0:6.11.3-1.fc44.aarch64 b5ea727ddfd6fb2f6d78d4ab54154c12e66813ef9f34f687b46425f3a7a93750 qt6-qtlocation
+qt6-qtmultimedia 0:6.11.3-1.fc44.aarch64 936523ee0b7b8b3d2e8f51c0b345d73c2330a1ad00d7f2169dc4c73dacab9e13 qt6-qtmultimedia
+qt6-qtpdf 0:6.11.3-1.fc44.aarch64 442dfe0adb7935edc7e4b13cb2db0d951460fe8816520567cc3061f88b1e7ed8 qt6-qtwebengine
+qt6-qtpositioning 0:6.11.3-1.fc44.aarch64 03a2de159175af56dcf52ca462904180983f7633b68a16831c7cc9b4f069a744 qt6-qtpositioning
+qt6-qtquick3d 0:6.11.3-1.fc44.aarch64 5dda8f7ee3e3ca18e7ddf48004ea0130f587332f8bee90ee9de3f81997a1b2de qt6-qtquick3d
+qt6-qtquicktimeline 0:6.11.3-1.fc44.aarch64 0230e217fde2a2dc8615c2b656e53afbdd23aa6ceb111e9254f7d4683260a844 qt6-qtquicktimeline
+qt6-qtserialport 0:6.11.3-1.fc44.aarch64 738de3f6913b79de6d0c1fa1e173564d10903a85aa6dd0fbde88a0a8af4c281c qt6-qtserialport
+qt6-qtshadertools 0:6.11.3-1.fc44.aarch64 ba46a55eb0044cb7dadae00d7a4860f7c9ac5d36801dbd57c220f3c7c3beba8d qt6-qtshadertools
+qt6-qtspeech 0:6.11.3-1.fc44.aarch64 fdde4bf80bb68282e66c5bb832cff6d568f5b9ee29022cfbccb194e126c0297c qt6-qtspeech
+qt6-qtsvg 0:6.11.3-1.fc44.aarch64 b32ccf25fb35dc4d7174fea69fecbe61260bce35ac486048eea112b65dac436d qt6-qtsvg
+qt6-qttools 0:6.11.3-1.fc44.aarch64 990f4eced4629714251863a0ab239bbc990d13f2d03f092ad75b30e83384fcb4 qt6-qttools
+qt6-qttools-common 0:6.11.3-1.fc44.noarch 8794403fe6f614131704673bc14e30a819330788f56764bbd940ce807ed9e8ba qt6-qttools
+qt6-qtvirtualkeyboard 0:6.11.3-1.fc44.aarch64 df63f4aa9eb595c07e9e867ccf8e2402a3f6f3d7193a18bc755eef0febfc2a37 qt6-qtvirtualkeyboard
+qt6-qtwayland 0:6.11.3-1.fc44.aarch64 4d107b33bab559439d17cad39e09083d11b95bdf644c2f5adb7ef131e9a79a75 qt6-qtwayland
+qt6-qtwebchannel 0:6.11.3-1.fc44.aarch64 2998263443cafa4596a3ba046e908213bd72973b185e522932e40583a13bcc6d qt6-qtwebchannel
+qt6-qtwebengine 0:6.11.3-1.fc44.aarch64 3c5a27375c1519da8e4fe0b95534cc5503934004e0c0364e520b0a1dcdebb8fe qt6-qtwebengine
+qt6-qtwebsockets 0:6.11.3-1.fc44.aarch64 31f7f12098255adf26f3bff00b78156be1b359c50f8ac15d2cc63e6611cfb1ab qt6-qtwebsockets
+qt6-qtwebview 0:6.11.3-1.fc44.aarch64 e214e1061a6d280ff1c75a9f847f000b91a7721596173828ec726d4e1891c821 qt6-qtwebview
 qtkeychain-qt6 0:0.16.0-1.fc44.aarch64 4578c26645c62c6ea42af633459b190cd56c2b50b254fe085f23c3c68b50545e qtkeychain
 rav1e-libs 0:0.8.1-3.fc44.aarch64 036f643d0dc3121e5e79c8f89e13416cb36a9d1ebb9186f7f00051999ec1f173 rust-rav1e
 rdma-core-common 0:61.1^20260812git975bdaf-1.fc44.noarch b4a3a6a82dcb1586ed0cac82e5e6f87184c6f198f233a2f7e55836beff8e703f rdma-core
@@ -870,8 +870,8 @@ samba-common 2:4.24.9-1.fc44.noarch be37704d6eaac2cf33f03415079b3d1b6c6ba2f69191
 samba-core-libs 2:4.24.9-1.fc44.aarch64 0fd17ea29e3256ce31b885c198116fae0ee97baf8207256009332379a10f069c samba
 samba-ndr-libs 2:4.24.9-1.fc44.aarch64 81e93f6d4f245dcf14685f206d8961de7addeee390d595e28eae493d93b5e064 samba
 sdbus-cpp 0:2.2.1-2.fc44.aarch64 d2cf0958195f61cd9a75c4aefbe6f667d4bd9e45da5ef2bf8d7c6c2da6c1c1ee sdbus-cpp
-sddm 0:0.21.0-13.zeeos1.fc44.aarch64 9990fbde331586d234fae1845e7982ec4294a0ddf4fb423ed60f39956806119a sddm zeeos-rebuild
-sddm 0:0.21.0-13.zeeos1.fc44.src bf0a01a495a673c1b6e180dbd282270797ee72c848ec21be5d8222963d81a1a4 sddm zeeos-rebuild-src
+sddm 0:0.21.0-13.zeeos1.fc44.aarch64 314608ab89132145a63abf02ea25f204cb8ad075a0fd90c48621117fb2580501 sddm zeeos-rebuild
+sddm 0:0.21.0-13.zeeos1.fc44.src c2cd319d0d4ed5e367a2448cab734f6543c50d621eb3d57b8812a62449da026e sddm zeeos-rebuild-src
 sddm-breeze 0:6.8.4-1.fc44.noarch 45859d9b32fcd12f05488dfa2a18a1318da1ff1756466cd64ceefafff6817ca8 plasma-desktop
 sddm-wayland-plasma 0:6.8.4-1.fc44.noarch 083ac1c3aefec496aa3199901cf8267d8930e0743e63210c8a3451d106de0b93 plasma-workspace
 sdl2-compat 0:2.32.74-1.fc44.aarch64 108880687764492ec4d4276d42e1359113d13e4d70051df510d96cf88f4c2244 sdl2-compat
