@@ -3,8 +3,8 @@
 # Columns: name epoch:version-release.arch sha256 source-rpm-name [origin: zeeos-rebuild | zeeos-rebuild-src]
 # release=44
 # arch=x86_64
-# resolved=2026-12-12T19:10:14Z
-# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-x86_64@sha256:5f0940b4b51591d90ddb2af6123376b735f1537365a3d06d0da810c3a2d0e6ac
+# resolved=2026-12-13T18:40:38Z
+# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-x86_64@sha256:de2298ec7b8471e0fe3e0a9a9e37e832088a26c67372668cc201b5b613c5af3d
 7zip 0:26.06-1.fc44.x86_64 aa14b4673af6ebde638e372747fb7874f0c161fa1e9a71f481502a3bbd2e3123 7zip
 LibRaw 0:0.22.3-1.fc44.x86_64 2cff60fdf2a9ccb9ca0b5cab971927887beb199f23533908d5b1a82eb94083cc LibRaw
 ModemManager-glib 0:1.24.2-3.fc44.x86_64 7b0dbb4b78031a2434480c1b391711e578579b616c184095e2dc2d032f22261b ModemManager
@@ -60,9 +60,9 @@ bzip2-libs 0:1.0.8-23.fc44.x86_64 ead652ccea75f1345305c82e97759a360da5e4f46b2f18
 ca-certificates 0:2026.2.92_v9.0.319-2.fc44.noarch ce1202707eb5df4bb506202c94f4fdc948a51ab044e7f7ead3ddd5e54dd8bde5 ca-certificates
 cairo 0:1.18.6-1.fc44.x86_64 769182b915461b81160b9c2f67565b1c85c4fb00bfafa8ca21c0cc710b8717e5 cairo
 cairo-gobject 0:1.18.6-1.fc44.x86_64 070da44fde8d004f2c2a9150f5bec4fa5d46a8c75b887288dd3c83a804a8dd3c cairo
-calamares 0:3.3.14-5.zeeos1.fc44.src 8bfc9a0fcb47e0f3c40d5553640b12b9e16980fdb858105a90c35d7ec72012ab calamares zeeos-rebuild-src
-calamares 0:3.3.14-5.zeeos1.fc44.x86_64 453a1eaf7c93558f3bba72be1e768a05f9b59962351acbb58311ae128f1811eb calamares zeeos-rebuild
-calamares-libs 0:3.3.14-5.zeeos1.fc44.x86_64 696af9ec661c9bf2d8253da7f3ed37c1df219dbad43417d92d4bac41bc424c81 calamares zeeos-rebuild
+calamares 0:3.3.14-5.zeeos1.fc44.src 71e4f7cacc860791edea4f01c909facc660d0934a2c482fa606f37471120206d calamares zeeos-rebuild-src
+calamares 0:3.3.14-5.zeeos1.fc44.x86_64 926f5db7dddae4d945ad2708dfed2f50ff7f2563ca801a3e5d85b45782c82e47 calamares zeeos-rebuild
+calamares-libs 0:3.3.14-5.zeeos1.fc44.x86_64 70825ddf785ffb36ca66667c1dd589aba37fafa6b7a7e9cc350c54ca99b48643 calamares zeeos-rebuild
 cdparanoia-libs 0:10.2-50.fc44.x86_64 31932adbec0ff45b5863dcf6b55f410b25e0f22a85eb9e8de3d197cc9aa8e58a cdparanoia
 cfitsio 0:4.6.3-2.fc44.x86_64 16bcedf9132f8117262a7e35d350d3fc6be93008b196616ce7381c7897320061 cfitsio
 checkpolicy 0:3.11-1.fc44.x86_64 6c9aa9a31fe1d8250869f67bbae171463b1b063ec43c59e19e1ff992ab844b2a checkpolicy
@@ -84,11 +84,11 @@ cups-libs 1:2.4.20-1.fc44.x86_64 b7a174f5ae6477705aa62838dc2f4af2511411fba73a9cf
 curl 0:8.18.0-17.fc44.x86_64 c6cb9dcecc878523112ef8320961fe556cd4bf97ab976b4e7c7103c5db45e29b curl
 cxx-rust-cssparser 0:1.1.0-1.fc44.x86_64 7a2e92d7f5cc1c9e8c71d57edd37edff9ac8a2c2a4bad612fa2f0077de24bc9d cxx-rust-cssparser
 cyrus-sasl-lib 0:2.1.28-35.fc44.x86_64 0175ce156be22a2d129754c74ad0089d02a94a5255cec33320b51c2cc884c47e cyrus-sasl
-dbus 1:1.16.4-2.fc44.x86_64 2c81462cf5f9987ce7cee561ded4717055185db51fd13007b4f546d62ca2204a dbus
+dbus 1:1.16.6-1.fc44.x86_64 faac0b91df4962b8badb82ea3cb55e5ac33ab0b4fe249646cb56e57d674107e7 dbus
 dbus-broker 0:37-8.fc44.x86_64 9cdd6cc622610ca0c3b9c72242e1787811524f506b77fb00e0367baec660e179 dbus-broker
-dbus-common 1:1.16.4-2.fc44.noarch 0a40e2344842c7367b698f4fea1a912dca67b1ba5f89ce8710b27c3e1f3e06d6 dbus
-dbus-libs 1:1.16.4-2.fc44.x86_64 fca89fc8a284945edf908eb8859580758dd9fadb072676d4515def13058c3816 dbus
-dbus-tools 1:1.16.4-2.fc44.x86_64 6239f7e455c2d9811ea421a1a0ab9f7f136b2090fde6076a1a77015c8f7d9153 dbus
+dbus-common 1:1.16.6-1.fc44.noarch 147499ce62f10272b19a9533abf2eec9db7e79cedb15ceb1f478b9985ae77a2f dbus
+dbus-libs 1:1.16.6-1.fc44.x86_64 d56a2e8aea52c247af267b9bb9c4c0523048cfe6f6f969bce10e8a8109baa3a9 dbus
+dbus-tools 1:1.16.6-1.fc44.x86_64 9c9005af9d6f1bc9624d60c750c76e6fb24380833036a7bc667b8d5bedf399c7 dbus
 dconf 0:0.49.0-5.fc44.x86_64 018f6fac7f46d9a81d8bbafc25b69e5dec5664a901612f19bd48628eea77a3a6 dconf
 ddcutil 0:3.0.2-1.fc44.x86_64 3fb1c5ffe9003e01f1e02c2599b10282e904a22e5fc1ce2cbd2a80f545b82d78 ddcutil
 default-fonts-core-sans 0:4.3-1.fc44.noarch ef62e81c9f1c6169e2fbd49b21858aed159198e26d80ff5e62ec72577c8a58e0 langpacks
@@ -447,7 +447,7 @@ libdatrie 0:0.2.14-2.fc44.x86_64 17ceac9d344c0b9b38551cd4c2b109ae446308f5b7b4ca5
 libdav1d 0:1.5.5-1.fc44.x86_64 7a8ac47eb6f0eb407a9e78aa642041ee9533fc1a45f5af0b16968d7762b56810 dav1d
 libddcutil 0:3.0.2-1.fc44.x86_64 9fffff48b7d5e931f8920ffd38e54b71681d602ba311ad331bba6028badfa0bb ddcutil
 libdecor 0:0.2.5-2.fc44.x86_64 c73dadc5aeaed8390e09666e911d465eba1a0605acbed46c1a438b44214ddfc4 libdecor
-libdeflate 0:1.26-1.fc44.x86_64 31c50e0b8461fb19520b85564163cb96dce37de1126c700a8161be98f21f9624 libdeflate
+libdeflate 0:1.27-1.fc44.x86_64 1d66e2ea38dc9d32de250d0df65e365be7f90ae72ad3643c18ebd432c6f1e997 libdeflate
 libdisplay-info 0:0.3.0-1.fc44.x86_64 375a094eefecdff511111b40bbe4a776218af02051957e82c5a233de6cd30d49 libdisplay-info
 libdmtx 0:0.7.8-3.fc44.x86_64 83983720364a47a247f7f81432bc15cc6de6839644d4b78e8c4c0d159f2f41a7 libdmtx
 libdnf5 0:5.4.9.0-1.fc44.x86_64 db802294d01b10782d24493baf63f4aae1717c91c05b4a6335ba75b064943b25 dnf5
@@ -867,8 +867,8 @@ samba-common 2:4.24.9-1.fc44.noarch be37704d6eaac2cf33f03415079b3d1b6c6ba2f69191
 samba-core-libs 2:4.24.9-1.fc44.x86_64 c70a5e19a88bd95d224908418aa12a11656a3a0e2c9b17fe21718a26e2ede740 samba
 samba-ndr-libs 2:4.24.9-1.fc44.x86_64 37d65cad324033f79ed8d334064640e1b77b64414dad4c7a6357a04405c7a21a samba
 sdbus-cpp 0:2.2.1-2.fc44.x86_64 01f5e6a6178dbd94b402799e027c0dcbcd28e0cc2e33b7ea1cb42053b284986b sdbus-cpp
-sddm 0:0.21.0-13.zeeos1.fc44.src 75bb27f3e5e5f99a2f3e64da7fb9f947f6d5e76937d55659e42715aea424817a sddm zeeos-rebuild-src
-sddm 0:0.21.0-13.zeeos1.fc44.x86_64 8b8e2ea88aa190be0e2bf0641750393c5ed2dc59a826cb52a49f81c8eaf79053 sddm zeeos-rebuild
+sddm 0:0.21.0-13.zeeos1.fc44.src 5f0b8929cd3bf5ef0b05e909a581f0263f8cb2e2f01a548101cbd75430f1e587 sddm zeeos-rebuild-src
+sddm 0:0.21.0-13.zeeos1.fc44.x86_64 e5972ef47d92df841e46987f555d0339436615055a99c3f6afce725038607873 sddm zeeos-rebuild
 sddm-breeze 0:6.8.4-1.fc44.noarch 45859d9b32fcd12f05488dfa2a18a1318da1ff1756466cd64ceefafff6817ca8 plasma-desktop
 sddm-wayland-plasma 0:6.8.4-1.fc44.noarch 083ac1c3aefec496aa3199901cf8267d8930e0743e63210c8a3451d106de0b93 plasma-workspace
 sdl2-compat 0:2.32.74-1.fc44.x86_64 d3fc0a7c5d76c56d6c37e222ad3ce8ca4b3e466a53796ae0360074e4c0e1c622 sdl2-compat
@@ -908,9 +908,9 @@ systemd-standalone-sysusers 0:259.10-1.fc44.x86_64 2787de743c342e79984b4c2680b3a
 systemd-udev 0:259.10-1.fc44.x86_64 16c06e9a6b99228056a9b79d6babf7a07b41cbe5194ae1eb1e0968b0e119fcc4 systemd
 taglib 0:2.3-2.fc44.x86_64 dd859b7bf9ae3539804d791e45904890f1c3604c51f3a92ff9b971dd978b8284 taglib
 tar 2:1.35-9.fc44.x86_64 d1d18fd2dcac33b12bc6c02d9bdf4472cc8abb951a392c57507c53aee4da3d28 tar
-tesseract-common 0:5.5.4-1.fc44.noarch b7b8d11ebedb6113528feeb6248de077aaac573cad2d87ab4b09315825343e39 tesseract
+tesseract-common 0:5.5.5-1.fc44.noarch 305e04ee090157b449b4b6ef611161ecd956e701cbe5cd6423fd5d1ae9f9a2c8 tesseract
 tesseract-langpack-eng 0:4.1.0-12.fc44.noarch 7402c225bff8833d406326bd8d27a7d4bb7b6520a0848ac11a3bbc449ec269f9 tesseract-tessdata
-tesseract-libs 0:5.5.4-1.fc44.x86_64 456380e6f815a42c6f07a7f567291702cf3c717aad03953907ee018ee53e0607 tesseract
+tesseract-libs 0:5.5.5-1.fc44.x86_64 71a4068cb02efc20cf7d8642447b593bf42a19b476cc9b87cc156c031afb719a tesseract
 tesseract-tessdata-doc 0:4.1.0-12.fc44.noarch 1236b14e784923d1f51602f3b6976753368b4069a64a6c46b77930ba42c8fa76 tesseract-tessdata
 tpm2-tss 0:4.1.7-1.fc44.x86_64 085ed243e7648cde3354c37ebf418ab18ddf98addbd2b4d53fa2b020742c2a4c tpm2-tss
 tslib 0:1.24-2.fc44.x86_64 58e91e2432f762b5b87890709b7b054099f3b46e3303c44fb6cf70ee1ef91b55 tslib
