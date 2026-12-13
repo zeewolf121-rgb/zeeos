@@ -32,6 +32,7 @@ rpms-source-lock:
 	ZEEOS_RPMS_ONLY=$(RPM) ZEEOS_ENTRY=build/rpms/lock-source.sh build/container/run.sh $(ARCH)
 test-build:
 	bash build/tests/zeeos-closure-test.sh
+	bash build/tests/calamares-modules-guard-test.sh
 reproducible:
 	build/check-reproducible.sh $(ARCH)
 boot-test:
@@ -44,6 +45,7 @@ lint:
 	scripts/sync-agent-docs.sh --check
 	scripts/autopilot/selftest.sh
 	bash build/tests/zeeos-closure-test.sh
+	bash build/tests/calamares-modules-guard-test.sh
 	@for d in installer/modules/*/tests installer/tools/tests; do \
 	  if [ -d "$$d" ]; then python3 -m unittest discover -s "$$d" || exit 1; fi; \
 	done

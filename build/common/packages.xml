@@ -91,6 +91,8 @@
      (profile "oem", P5-5) leaves them out. Each arch config defines the profile; "live" is the default. -->
 <packages type="image" profiles="live">
   <package name="calamares"/>
+  <!-- zee-summary viewmodule (.so + module.desc), built by `make rpms` from installer/modules/zee-summary (#348). -->
+  <package name="zeeos-calamares-zee-summary"/>
   <package name="os-prober"/>
   <package name="ntfs-3g"/>
   <package name="ntfsprogs"/>

@@ -23,6 +23,32 @@ rpms_load_source() {
   [[ "$SRPM" =~ ^[A-Za-z0-9._+-]+\.src\.rpm$ ]] || { echo "$f: bad SRPM name '$SRPM'" >&2; return 1; }
 }
 
+# A ZeeOS-authored package built from this repo (#348): build/rpms/<name>/<name>.spec plus
+# local-source.lock, and no source.lock (that marks a rebuild of a Fedora SRPM).
+rpms_is_local() { [[ -f "$RPMS_DIR/$1/$1.spec" && -f "$RPMS_DIR/$1/local-source.lock" && ! -f "$RPMS_DIR/$1/source.lock" ]]; }
+
+# Load build/rpms/<name>/local-source.lock into SOURCE_DIR, SOURCE_TARBALL, AFTER (plain KEY=value lines).
+rpms_load_local() {
+  local f="$RPMS_DIR/$1/local-source.lock" k v
+  # shellcheck disable=SC2034  # read by build.sh
+  SOURCE_DIR='' SOURCE_TARBALL='' AFTER=''
+  [[ -f "$f" ]] || { echo "no $f" >&2; return 1; }
+  while IFS='=' read -r k v; do
+    case "$k" in SOURCE_DIR|SOURCE_TARBALL|AFTER) printf -v "$k" '%s' "$v" ;; esac
+  done < <(grep -E '^[A-Z_0-9]+=' "$f")
+  [[ "$SOURCE_DIR" =~ ^[A-Za-z0-9._/-]+$ && "$SOURCE_TARBALL" =~ ^[A-Za-z0-9._-]+\.tar\.gz$ ]] \
+    || { echo "$f: bad SOURCE_DIR/SOURCE_TARBALL" >&2; return 1; }
+  [[ -d "$PIN_ROOT/$SOURCE_DIR" ]] || { echo "$f: $SOURCE_DIR does not exist" >&2; return 1; }
+}
+
+# rpms_make_tarball <dir-relative-to-repo> <out.tar.gz> <epoch>: byte-reproducible tar of one directory
+# (sorted names, fixed mtime and owner, no gzip timestamp). The directory name is the top-level entry.
+rpms_make_tarball() {
+  local rel="$1" out="$2" epoch="$3"
+  tar --sort=name --mtime="@$epoch" --owner=0 --group=0 --numeric-owner --exclude=__pycache__ \
+    -C "$PIN_ROOT/$(dirname "$rel")" -cf - "$(basename "$rel")" | gzip -n -9 >"$out"
+}
+
 # Download $SRPM into <dir>/$SRPM from the Fedora mirrors, then Koji's signed copy.
 # Prints the sha256 of the file it kept. Verification against the lock is the caller's job.
 rpms_download_srpm() {
