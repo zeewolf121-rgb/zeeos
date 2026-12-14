@@ -50,18 +50,33 @@ HIBERFIL = "hiberfil.sys"
 PRESET_SERIAL = "ZEEOS-AUTOINSTALL"
 TOOL_TIMEOUT = 120  # seconds for one ntfsls/ntfscat run
 
-FIX_STEPS = """\
-{path} is encrypted with BitLocker ({kind}). ZeeOS will not resize it: Linux tools
-cannot shrink an encrypted Windows volume without destroying it.
+# ADR-0015 (#356): v1.0 refuses any BitLocker volume on a touched disk, active or suspended.
+# The only way forward is to decrypt it fully in Windows.
+_BITLOCKER_HEAD = """\
+{path} is encrypted with BitLocker ({kind}). ZeeOS 1.0 will not install on a disk with a
+BitLocker volume: Linux tools cannot shrink an encrypted Windows volume without destroying it.
+"""
+
+_SUSPENDED_NOTE = """\
+BitLocker on this volume is suspended, but suspending is not enough in ZeeOS 1.0: the data is
+still encrypted. Turn BitLocker off and let Windows decrypt the volume completely.
+"""
+
+_DECRYPT_STEPS = """\
 In Windows:
   1. Save your BitLocker recovery key: Settings > Privacy & security > Device encryption
      (or Control Panel > BitLocker Drive Encryption > Back up your recovery key).
      Keep it off this computer, on paper or another device.
-  2. Suspend BitLocker: Control Panel > BitLocker Drive Encryption > Suspend protection.
-     This keeps Windows from asking for the recovery key after ZeeOS adds its boot menu.
-  3. Make room for ZeeOS: Disk Management > right-click the volume > Shrink Volume.
-  4. Restart into this installer and press Re-scan. Install ZeeOS into the free space.
+  2. Turn BitLocker off: Settings > Privacy & security > Device encryption > Off
+     (or Control Panel > BitLocker Drive Encryption > Turn off BitLocker), or open Command
+     Prompt as administrator and run  manage-bde -off C:  (the letter of this volume).
+  3. Wait until decryption has finished: run  manage-bde -status C:  until it shows
+     "Conversion Status: Fully Decrypted". This can take hours; keep the computer on and plugged in.
+  4. Restart into this installer and press Re-scan (or start the installer again).
 """
+
+FIX_STEPS = _BITLOCKER_HEAD + _DECRYPT_STEPS
+SUSPENDED_STEPS = _BITLOCKER_HEAD + _SUSPENDED_NOTE + _DECRYPT_STEPS
 
 HIBERNATED_STEPS = """\
 {path} is a hibernated Windows volume (Fast Startup or hibernation). ZeeOS will not resize it:
@@ -88,7 +103,7 @@ UNREADABLE_STEPS = """\
 Resizing it is blocked until it can be read.
 """
 
-STEPS = {BITLOCKER: FIX_STEPS, SUSPENDED: FIX_STEPS, HIBERNATED: HIBERNATED_STEPS,
+STEPS = {BITLOCKER: FIX_STEPS, SUSPENDED: SUSPENDED_STEPS, HIBERNATED: HIBERNATED_STEPS,
          DIRTY: DIRTY_STEPS}
 
 

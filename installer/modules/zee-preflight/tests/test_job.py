@@ -63,6 +63,7 @@ class Job(unittest.TestCase):
         fail = (self.tmp / "run" / "fail").read_text()
         self.assertEqual(fail, f"preflight: refusing to resize or install: {win} is bitlocker\n")
         self.assertIn("recovery key", details)
+        self.assertIn("Fully Decrypted", details)
         self.assertTrue(gs["zeePreflight"]["resizeBlocked"])
         self.assertTrue(any("PLAN read-only" in line for line in gs["_log"]))
 

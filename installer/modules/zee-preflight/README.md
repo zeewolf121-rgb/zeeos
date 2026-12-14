@@ -14,7 +14,8 @@ Read-only checks that stop an install from touching a Windows volume that isn't 
   - Otherwise `ntfs`, `exfat` or `other`. A device or volume it can't read is `unreadable`
     (fail closed), and so is a missing tool or one that prints diagnostics on stderr even when it
     exits 0 (ntfsls does not propagate a failed index-block read).
-  Each blocking kind comes with fix steps (save the recovery key and suspend BitLocker; turn off
+  Each blocking kind comes with fix steps (save the recovery key, turn BitLocker off and wait for
+  `manage-bde -status` to show Fully Decrypted, since suspending is not enough in v1.0; turn off
   Fast Startup and shut down fully; `chkdsk /f`).
 - `main.py` is the Calamares job. It goes in `exec` before any disk job, and it is first in the
   unattended sequence. Touched devices (`preflight.touched`): with a partition plan in globalstorage,
