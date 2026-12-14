@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=ZeeOS
+Description=ZeeOS boot splash: logo and a progress bar on the ZeeOS night blue
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/zeeos
+ScriptFile=/usr/share/plymouth/themes/zeeos/zeeos.script

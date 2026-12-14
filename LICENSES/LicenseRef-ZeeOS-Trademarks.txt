@@ -1,0 +1,9 @@
+ZeeOS name and logo: all rights reserved.
+
+The "ZeeOS" name and the ZeeOS logo files (branding/logo/ and the images derived from them,
+such as branding/plymouth/zeeos/logo.png) are not licensed under any of the open licenses that
+cover the rest of this repository. You may not use them to name or brand a fork, a derivative
+distribution or a product in a way that suggests it is, or is endorsed by, the ZeeOS project.
+
+The policy, including what is allowed without asking (accurate references to ZeeOS, unmodified
+redistribution of official images), is in TRADEMARKS.md. See also docs/adr/0006-licensing.md.

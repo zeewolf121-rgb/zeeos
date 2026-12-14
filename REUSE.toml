@@ -10,6 +10,18 @@ path = ["Makefile", "scripts/**", ".github/**/*.yml", ".github/CODEOWNERS"]
 SPDX-FileCopyrightText = "2026 ZeeOS contributors"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
+# ZeeOS logo (rendered by branding/logo/render.py): name and logo are all rights reserved (ADR-0006).
+[[annotations]]
+path = ["branding/logo/*.svg", "branding/logo/*.png", "branding/plymouth/zeeos/logo.png"]
+SPDX-FileCopyrightText = "2026 ZeeOS contributors"
+SPDX-License-Identifier = "LicenseRef-ZeeOS-Trademarks"
+
+# Original Plymouth theme: script, descriptor and the generic bar and entry images.
+[[annotations]]
+path = ["branding/plymouth/zeeos/zeeos.plymouth", "branding/plymouth/zeeos/zeeos.script", "branding/plymouth/zeeos/bar-*.png", "branding/plymouth/zeeos/entry.png"]
+SPDX-FileCopyrightText = "2026 ZeeOS contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
 # Original ZeeOS artwork (rendered by branding/wallpapers/src/render.py).
 [[annotations]]
 path = ["branding/wallpapers/*/metadata.json", "branding/wallpapers/*/contents/**", "branding/wallpapers/preview.jpg"]
