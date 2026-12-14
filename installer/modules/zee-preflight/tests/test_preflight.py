@@ -247,6 +247,43 @@ class Scan(Base):
         self.assertIn("chkdsk /f", text)
 
 
+class BitLockerSteps(unittest.TestCase):
+    """ADR-0015 (#356, #360): v1.0 refuses active and suspended BitLocker alike; the fix is to
+    decrypt the volume fully, never to suspend it and install alongside."""
+    DECRYPT = ("recovery key", "manage-bde -off C:", "manage-bde -status C:",
+               "Conversion Status: Fully Decrypted", "Re-scan")
+    OLD = ("Suspend protection", "Suspend BitLocker", "free space", "Shrink Volume")
+    NOTE = "suspending is not enough in ZeeOS 1.0"
+
+    def test_both_kinds_still_block(self):
+        self.assertIn(preflight.BITLOCKER, preflight.BLOCKING)
+        self.assertIn(preflight.SUSPENDED, preflight.BLOCKING)
+
+    def test_active_bitlocker_says_decrypt(self):
+        text = preflight.fix_steps("/dev/vda3", preflight.BITLOCKER)
+        self.assertTrue(text.startswith("/dev/vda3 is encrypted with BitLocker (bitlocker)."))
+        for s in self.DECRYPT:
+            self.assertIn(s, text)
+        for s in self.OLD + (self.NOTE,):
+            self.assertNotIn(s, text)
+
+    def test_suspended_bitlocker_says_suspending_is_not_enough(self):
+        text = preflight.fix_steps("/dev/vda3", preflight.SUSPENDED)
+        self.assertIn("(bitlocker-suspended)", text)
+        self.assertIn(self.NOTE, text)
+        for s in self.DECRYPT:
+            self.assertIn(s, text)
+        for s in self.OLD:
+            self.assertNotIn(s, text)
+
+    def test_refusal_carries_decrypt_steps(self):
+        found = {"/dev/vda3": preflight.SUSPENDED}
+        reason, steps = preflight.refusal(found, {}, ["/dev/vda3"])
+        self.assertEqual(reason, "refusing to resize or install: /dev/vda3 is bitlocker-suspended")
+        self.assertIn("Fully Decrypted", steps)
+        self.assertIn(self.NOTE, steps)
+
+
 DEVICES = preflight.lsblk_devices({"blockdevices": [
     {"path": "/dev/vda", "type": "disk", "pkname": None, "serial": None},
     {"path": "/dev/vda1", "type": "part", "pkname": "/dev/vda", "serial": None},

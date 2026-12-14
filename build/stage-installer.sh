@@ -39,6 +39,13 @@ fi
 mods=0
 for m in "$repo"/installer/modules/zee-*/; do
   name="$(basename "$m")"
+  # A module with a CMakeLists.txt is compiled: the zeeos-calamares-<name> RPM (build/rpms, #348) owns
+  # /usr/lib/calamares/modules/<name>/ with module.desc and the .so. Do not shadow it with the sources.
+  if [[ -f "$m/CMakeLists.txt" ]]; then
+    echo "stage-installer: module $name is compiled (CMakeLists.txt): installed by its RPM, not staged"
+    mods=$((mods + 1))
+    continue
+  fi
   install -d -m 0755 "$dest/usr/lib/calamares/modules"
   rm -rf "${dest:?}/usr/lib/calamares/modules/$name"
   cp -a "${m%/}" "$dest/usr/lib/calamares/modules/$name"

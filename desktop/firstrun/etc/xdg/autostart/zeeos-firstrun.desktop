@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Desktop Entry]
+Type=Application
+Name=ZeeOS Setup (first run)
+Comment=Runs once per user at the first graphical login (ADR-0014)
+Exec=zee-firstrun --autostart
+Icon=preferences-desktop-theme-global
+Terminal=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-phase=2

@@ -35,6 +35,11 @@
   <!-- From boot-test diagnostics (run 39016137155): pam_systemd.so missing (no logind session /
        XDG_RUNTIME_DIR), session exit 127 (startplasma-wayland / dbus-run-session), no DRM, no theme. -->
   <package name="systemd-pam"/>
+  <!-- Plymouth for the ZeeOS boot theme (#376): -scripts ships plymouth-set-default-theme, the theme uses ModuleName=script and Image.Text (label plugin). -->
+  <package name="plymouth"/>
+  <package name="plymouth-scripts"/>
+  <package name="plymouth-plugin-script"/>
+  <package name="plymouth-plugin-label"/>
   <package name="plasma-workspace"/>
   <package name="dbus-tools"/>
   <package name="mesa-dri-drivers"/>
@@ -91,6 +96,8 @@
      (profile "oem", P5-5) leaves them out. Each arch config defines the profile; "live" is the default. -->
 <packages type="image" profiles="live">
   <package name="calamares"/>
+  <!-- zee-summary viewmodule (.so + module.desc), built by `make rpms` from installer/modules/zee-summary (#348). -->
+  <package name="zeeos-calamares-zee-summary"/>
   <package name="os-prober"/>
   <package name="ntfs-3g"/>
   <package name="ntfsprogs"/>
