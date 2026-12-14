@@ -22,6 +22,12 @@ path = ["branding/aurorae/ZeeOS-*/**", "branding/aurorae/preview.png", "branding
 SPDX-FileCopyrightText = "2026 ZeeOS contributors"
 SPDX-License-Identifier = "CC-BY-SA-4.0"
 
+# Original ZeeOS SDDM theme (Main.qml and preview.py carry their own SPDX headers).
+[[annotations]]
+path = ["branding/sddm/zeeos/metadata.desktop", "branding/sddm/zeeos/theme.conf", "branding/sddm/zeeos/preview.png", "branding/sddm/README.md"]
+SPDX-FileCopyrightText = "2026 ZeeOS contributors"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
+
 # Boot-test screenshot baselines (P3-11, #136): screenshots of the ZeeOS desktop, whose wallpaper is
 # the artwork above. The build/** entry below adds its notice too (aggregate).
 [[annotations]]
