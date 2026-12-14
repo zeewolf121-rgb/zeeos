@@ -13,11 +13,12 @@ bin=$tmp/bin; mkdir -p "$bin"
 # Fake config store: $CFG/<file>/<group>/<key> holds the value. Fakes log every call to $CFG/calls.
 cat > "$bin/kwriteconfig6" <<'EOF'
 #!/bin/bash
-f=; g=; k=; v=
+f=; g=; k=; v=; n=0
 while [ $# -gt 0 ]; do
-    case $1 in --file) f=$2; shift 2;; --group) g=$2; shift 2;; --key) k=$2; shift 2;; --type) shift 2;; *) v=$1; shift;; esac
+    case $1 in --file) f=$2; shift 2;; --group) g=$2; shift 2;; --key) k=$2; shift 2;; --type) shift 2;; --notify) n=1; shift;; *) v=$1; shift;; esac
 done
 [ -z "${FAKE_FAIL_WRITE:-}" ] || [ "$k" != "$FAKE_FAIL_WRITE" ] || exit 1
+[ "$n" = 1 ] || echo "$f/$g/$k" >> "$CFG/nonotify"
 mkdir -p "$CFG/$f/$g"; printf '%s' "$v" > "$CFG/$f/$g/$k"; echo "kwriteconfig6 $f/$g/$k=$v" >> "$CFG/calls"
 EOF
 cat > "$bin/kreadconfig6" <<'EOF'
@@ -76,6 +77,19 @@ expect_fail() {
     ! grep -q '^ZEEOS_FIRSTRUN_OK' <<<"$out" || fail "OK line present: $out"
 }
 
+# sched_check: the real 6.8.4 keys. kwin Mode must be one of its kcfg choices (never Times); the fixed
+# location-free schedule lives in knighttimerc (Source=Times plus Times group).
+sched_check() {
+    local m; m=$(cfgv kwinrc/NightColor/Mode)
+    case $m in Constant | DarkLight) ;; *) fail "kwinrc NightColor/Mode '$m' is not a 6.8.4 choice" ;; esac
+    [ "$m" = DarkLight ] || fail "Night Light must follow the dark-light schedule, got $m"
+    [ "$(cfgv knighttimerc/General/Source)" = Times ] || fail "knighttimerc Source"
+    [ "$(cfgv knighttimerc/Times/SunriseStart)" = 06:00:00 ] || fail "SunriseStart"
+    [ "$(cfgv knighttimerc/Times/SunsetStart)" = 18:00:00 ] || fail "SunsetStart"
+    [ "$(cfgv knighttimerc/Times/TransitionDuration)" = 1800 ] || fail "TransitionDuration"
+    ! grep -rq 'Latitude\|Longitude\|Automatic' "$CFG/knighttimerc" 2>/dev/null || fail "location keys written"
+}
+
 # 1. Full preset, exact marker the harness parses; every tool called as ADR-0014 says.
 newstate
 preset 'layout=mac\ntheme=dark\naccent=#D6455D\nprivacy=strict\n'
@@ -88,7 +102,11 @@ has 'kwriteconfig6 kdeglobals/KDE/AutomaticLookAndFeel=false'
 [ "$(cfgv zeeosrc/FirstRun/Done)" = true ] && [ "$(cfgv zeeosrc/FirstRun/Version)" = 1 ] || fail "done flag/version"
 [ "$(cfgv kactivitymanagerd-pluginsrc/Plugin-org.kde.ActivityManager.Resources.Scoring/what-to-remember)" = 2 ] || fail "strict history"
 [ "$(cfgv krunnerrc/General/historyBehavior)" = Disabled ] || fail "strict krunner"
-[ "$(cfgv PlasmaUserFeedback/Global/FeedbackLevel)" = 0 ] && [ "$(cfgv kwinrc/NightColor/Mode)" = Times ] || fail "feedback/nightcolor"
+[ "$(cfgv PlasmaUserFeedback/Global/FeedbackLevel)" = 0 ] || fail "feedback level"
+sched_check
+# Every write notifies running services (kactivitymanagerd reloads via KConfigWatcher on --notify).
+[ ! -s "$CFG/nonotify" ] || fail "writes without --notify: $(cat "$CFG/nonotify")"
+[ -s "$CFG/calls" ] && grep -q 'kactivitymanagerd-pluginsrc/' "$CFG/calls" || fail "no activity-history write"
 # Scheme before accent (a scheme resets the accent).
 [ "$(grep -n 'ZeeOSDark' "$CFG/calls" | cut -d: -f1)" -lt "$(grep -n -- '--accent-color' "$CFG/calls" | cut -d: -f1)" ] || fail "accent applied before scheme"
 # The wizard never edits panel or keymap files itself.
@@ -107,10 +125,23 @@ done
 newstate; preset 'theme=auto\n'; run --preset "$tmp/preset"
 has 'kwriteconfig6 kdeglobals/KDE/AutomaticLookAndFeel=true'
 hasnt 'plasma-apply-colorscheme ZeeOS'
-[ "$(cfgv kwinrc/NightColor/Mode)" = Times ] || fail "auto must use fixed times"
+sched_check
 [ "$rc" = 0 ] && grep -q 'theme=auto' <<<"$out" || fail "auto: rc=$rc $out"
 # Auto reads back with an accent only if the accent was applied: it is applied (default).
 grep -q 'accent=#3d7ae0' <<<"$out" || fail "auto accent: $out"
+
+# 3b. Readback checks the stores: a stored Source=Location schedule is caught for auto, and reported custom for privacy.
+newstate; preset 'theme=auto\n'
+run --preset "$tmp/preset"; expect_marker 'ZEEOS_FIRSTRUN_OK layout=hybrid theme=auto accent=#3d7ae0 privacy=default'
+printf Location > "$CFG/knighttimerc/General/Source"
+# Sourced from a file, not <(...): bash 3.2 cannot source a process substitution.
+sed -n '/^rcfg()/p;/^SCHED_/p;/^schedule_ok()/,/^}/p;/^privacy_read()/,/^}/p;/^SCORING=/p' $drv > "$tmp/fns.sh"
+out=$(PATH=$bin:$PATH HOME=$tmp/home bash -c ". \"$tmp/fns.sh\"; privacy_read")
+[ "$out" = custom ] || fail "Source=Location must read back custom, got '$out'"
+# A kwin Mode=Times (invalid in 6.8.4) is not accepted either.
+printf Times > "$CFG/knighttimerc/General/Source"; printf Times > "$CFG/kwinrc/NightColor/Mode"
+out=$(PATH=$bin:$PATH HOME=$tmp/home bash -c ". \"$tmp/fns.sh\"; privacy_read")
+[ "$out" = custom ] || fail "kwin Mode=Times must read back custom, got '$out'"
 
 # 4. Skip applies nothing but sets the done flag.
 newstate; preset 'skip=true\n'; run --preset "$tmp/preset"

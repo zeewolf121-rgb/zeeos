@@ -31,22 +31,47 @@ fail() {
     exit 1
 }
 
-# cfg <file> <group> <key> <value> [type]: one kwriteconfig6 write.
+# cfg <file> <group> <key> <value> [type]: one kwriteconfig6 write. --notify makes kwriteconfig6 emit the
+# KConfigWatcher change signal, so running consumers (kactivitymanagerd, KRunner, KWin, knighttimed) reload now.
 cfg() {
     if [ -n "${5:-}" ]; then
-        kwriteconfig6 --file "$1" --group "$2" --key "$3" --type "$5" "$4"
+        kwriteconfig6 --notify --file "$1" --group "$2" --key "$3" --type "$5" "$4"
     else
-        kwriteconfig6 --file "$1" --group "$2" --key "$3" "$4"
+        kwriteconfig6 --notify --file "$1" --group "$2" --key "$3" "$4"
     fi
 }
 rcfg() { kreadconfig6 --file "$1" --group "$2" --key "$3" --default "${4:-}"; }
 
-# ---- privacy keys (Decision 3): KUserFeedback level, Night Light mode (Times = fixed times, no geoclue),
+# ---- dark-light schedule (Plasma 6.8.4; checked against upstream v6.8.4 sources, see README) ----
+# kwin's NightColor/Mode only accepts Constant|DarkLight (nightlightsettings.kcfg). The schedule itself is
+# knighttimed's (KDarkLightScheduleProvider, shared by Night Light and Plasma's automatic light/dark switch),
+# configured in knighttimerc: [General] Source=Location|Times; [Times] SunriseStart, SunsetStart (HH:mm:ss),
+# TransitionDuration (seconds). Source=Times is the location-free fixed schedule: no geoclue.
+SCHED_SUNRISE=06:00:00
+SCHED_SUNSET=18:00:00
+SCHED_TRANSITION=1800
+schedule_apply() {
+    cfg kwinrc NightColor Mode DarkLight || return 1
+    cfg knighttimerc General Source Times || return 1
+    cfg knighttimerc Times SunriseStart "$SCHED_SUNRISE" || return 1
+    cfg knighttimerc Times SunsetStart "$SCHED_SUNSET" || return 1
+    cfg knighttimerc Times TransitionDuration "$SCHED_TRANSITION"
+}
+# schedule_ok: succeeds only if the stored keys are the fixed, location-free schedule.
+schedule_ok() {
+    [ "$(rcfg kwinrc NightColor Mode DarkLight)" = DarkLight ] &&
+    [ "$(rcfg knighttimerc General Source Location)" = Times ] &&
+    [ "$(rcfg knighttimerc Times SunriseStart "")" = "$SCHED_SUNRISE" ] &&
+    [ "$(rcfg knighttimerc Times SunsetStart "")" = "$SCHED_SUNSET" ] &&
+    [ "$(rcfg knighttimerc Times TransitionDuration "")" = "$SCHED_TRANSITION" ]
+}
+
+# ---- privacy keys (Decision 3): KUserFeedback level, fixed dark-light schedule (no geoclue),
 # activity history (what-to-remember: 0 all apps, 2 none), KRunner history. ----
 SCORING=Plugin-org.kde.ActivityManager.Resources.Scoring
 privacy_apply() {   # <default|strict>
     cfg PlasmaUserFeedback Global FeedbackLevel 0 || return 1
-    cfg kwinrc NightColor Mode Times || return 1
+    schedule_apply || return 1
     if [ "$1" = strict ]; then
         cfg kactivitymanagerd-pluginsrc "$SCORING" what-to-remember 2 || return 1
         cfg krunnerrc General historyBehavior Disabled || return 1
@@ -57,13 +82,13 @@ privacy_apply() {   # <default|strict>
 }
 # privacy_read: name the preset the stored keys match (default, strict, else custom).
 privacy_read() {
-    local fb nc rem hist
+    local fb sched=0 rem hist
     fb=$(rcfg PlasmaUserFeedback Global FeedbackLevel 0)
-    nc=$(rcfg kwinrc NightColor Mode Constant)
+    schedule_ok && sched=1
     rem=$(rcfg kactivitymanagerd-pluginsrc "$SCORING" what-to-remember 0)
     hist=$(rcfg krunnerrc General historyBehavior CompletionSuggestion)
-    if [ "$fb" = 0 ] && [ "$nc" = Times ] && [ "$rem" = 0 ] && [ "$hist" = CompletionSuggestion ]; then echo default
-    elif [ "$fb" = 0 ] && [ "$nc" = Times ] && [ "$rem" = 2 ] && [ "$hist" = Disabled ]; then echo strict
+    if [ "$fb" = 0 ] && [ "$sched" = 1 ] && [ "$rem" = 0 ] && [ "$hist" = CompletionSuggestion ]; then echo default
+    elif [ "$fb" = 0 ] && [ "$sched" = 1 ] && [ "$rem" = 2 ] && [ "$hist" = Disabled ]; then echo strict
     else echo custom; fi
 }
 
@@ -115,8 +140,9 @@ apply_preset() {   # <file>
         dark) cfg kdeglobals KDE AutomaticLookAndFeel false bool || fail theme "kwriteconfig6 failed"
               plasma-apply-colorscheme "$DARK_SCHEME" || fail theme "plasma-apply-colorscheme $DARK_SCHEME failed" ;;
         # Plasma's own day/night switch (6.5+) between DefaultLightLookAndFeel and DefaultDarkLookAndFeel
-        # (set in etc/xdg/kdeglobals). Fixed times: privacy_apply sets NightColor Mode=Times.
-        auto) cfg kdeglobals KDE AutomaticLookAndFeel true bool || fail theme "kwriteconfig6 failed" ;;
+        # (set in etc/xdg/kdeglobals), on knighttimed's schedule: fixed times, so schedule_apply here too.
+        auto) cfg kdeglobals KDE AutomaticLookAndFeel true bool || fail theme "kwriteconfig6 failed"
+              schedule_apply || fail theme "cannot write the fixed dark-light schedule" ;;
     esac
     plasma-apply-colorscheme --accent-color "$P_ACCENT" || fail accent "plasma-apply-colorscheme --accent-color $P_ACCENT failed"
     privacy_apply "$P_PRIVACY" || fail privacy "kwriteconfig6 failed"
@@ -129,7 +155,9 @@ readback() {
     READ_LAYOUT=$(zee-layout get) || fail readback "zee-layout get failed"
     auto=$(rcfg kdeglobals KDE AutomaticLookAndFeel false)
     scheme=$(rcfg kdeglobals General ColorScheme "")
-    if [ "$auto" = true ]; then READ_THEME=auto
+    if [ "$auto" = true ]; then
+        schedule_ok || fail readback "automatic appearance without the fixed knighttimerc schedule"
+        READ_THEME=auto
     elif [ "$scheme" = "$DARK_SCHEME" ]; then READ_THEME=dark
     elif [ "$scheme" = "$LIGHT_SCHEME" ]; then READ_THEME=light
     else fail readback "unexpected ColorScheme '$scheme'"; fi

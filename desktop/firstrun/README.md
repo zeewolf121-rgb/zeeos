@@ -21,13 +21,26 @@ default to hybrid, light, `#3d7ae0`, default. The UI path and `--preset` share `
 1. `zee-layout set <layout>` (no panel or keymap file is edited here).
 2. light/dark: `kdeglobals [KDE] AutomaticLookAndFeel=false` and `plasma-apply-colorscheme ZeeOSLight|ZeeOSDark`.
    auto: `AutomaticLookAndFeel=true` (Plasma's day/night switch between `DefaultLightLookAndFeel` and
-   `DefaultDarkLookAndFeel` from `etc/xdg/kdeglobals`).
+   `DefaultDarkLookAndFeel` from `etc/xdg/kdeglobals`), plus the fixed schedule below.
 3. `plasma-apply-colorscheme --accent-color <#rrggbb>` after the scheme, since a scheme resets the accent.
-4. Privacy (both presets): `PlasmaUserFeedback [Global] FeedbackLevel=0`, `kwinrc [NightColor] Mode=Times` (fixed
-   times, no geoclue). `default`: `kactivitymanagerd-pluginsrc [Plugin-org.kde.ActivityManager.Resources.Scoring]
+4. Privacy (both presets): `PlasmaUserFeedback [Global] FeedbackLevel=0` and the fixed dark-light schedule (no
+   geoclue): `kwinrc [NightColor] Mode=DarkLight`, `knighttimerc [General] Source=Times`, `[Times]
+   SunriseStart=06:00:00`, `SunsetStart=18:00:00`, `TransitionDuration=1800`. `default`: `kactivitymanagerd-pluginsrc [Plugin-org.kde.ActivityManager.Resources.Scoring]
    what-to-remember=0`, `krunnerrc [General] historyBehavior=CompletionSuggestion`. `strict`: `what-to-remember=2`,
    `historyBehavior=Disabled`.
 5. `zeeosrc [FirstRun] Done=true`, `Version=1`.
+
+Every write uses `kwriteconfig6 --notify`, so running services reload at once (kactivitymanagerd, KRunner, KWin and
+knighttimed all use KConfigWatcher).
+
+### Schedule keys (checked against upstream v6.8.4 sources)
+
+- kwin `src/plugins/nightlight/nightlightsettings.kcfg`: `[NightColor] Mode` accepts only `Constant|DarkLight`.
+  `Mode=Times` is not valid in Plasma 6.8.
+- knighttime `src/daemon/kdarklightsettings.kcfg`: `[General] Source=Location|Times`; `[Times] SunriseStart`,
+  `SunsetStart` (Time), `TransitionDuration` (seconds). `kdarklightmanager.cpp` opens `knighttimerc` and reloads on
+  KConfigWatcher changes. Its kwinrc migration only runs for `Mode=Times|Automatic|Location`, so `DarkLight` leaves
+  this schedule alone.
 
 ## Markers (docs/phases/phase-6.md)
 
@@ -39,8 +52,9 @@ default to hybrid, light, `#3d7ae0`, default. The UI path and `--preset` share `
 ## Not verified
 
 - The self-test is not wired into any CI job: `tests/selftest.sh` and `.github/workflows/` are outside this scope.
-- The key names (`FeedbackLevel`, `NightColor Mode`, `what-to-remember`, `historyBehavior`, `AutomaticLookAndFeel`)
-  and `plasma-apply-colorscheme --accent-color` are from Plasma 6 as remembered, not checked on 6.8 in a guest.
+- The key names (`FeedbackLevel`, `what-to-remember`, `historyBehavior`, `AutomaticLookAndFeel`) and
+  `plasma-apply-colorscheme --accent-color` are from Plasma 6 as remembered, not checked on 6.8 in a guest. The
+  schedule keys above were checked in source only, not in a guest.
 - `Main.qml` has not been run under `qml`; `Qt.application.arguments` carrying the argument after `--`, and the file
   XHR PUT, are untested.
 - Open ADR checks: a System Settings sidebar entry (the launcher entry is the floor), and that Plasma's auto switch
