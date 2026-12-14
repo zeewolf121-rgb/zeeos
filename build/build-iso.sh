@@ -67,6 +67,14 @@ if [[ -d "$root/desktop/firstrun/usr" ]]; then
   cp -a "$root/desktop/firstrun/usr" "$root/desktop/firstrun/etc" "$desc/root/"
   chmod 0755 "$desc/root/usr/bin/zee-firstrun"
 fi
+# kinfocenter "About this System" (ADR-0014 Decision 5): matches the zeeos-release os-release strings.
+mkdir -p "$desc/root/etc/xdg"
+cat >"$desc/root/etc/xdg/kcm-about-distrorc" <<'EOF'
+[General]
+Name=ZeeOS
+LogoPath=/usr/share/pixmaps/zeeos-logo.svg
+Website=https://github.com/zeewolf121-rgb/zeeos
+EOF
 # Calamares installer config and zee-* modules (owned by installer-engineer); skipped while absent.
 # The oem disk has no installer.
 if [[ "$profile" == live ]]; then "$root/build/stage-installer.sh" "$root" "$desc/root"; fi
