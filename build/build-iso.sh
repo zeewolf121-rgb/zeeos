@@ -62,6 +62,11 @@ for t in plymouth/zeeos:usr/share/plymouth/themes sddm/zeeos:usr/share/sddm/them
     find "$desc/root/${t##*:}/zeeos" -name '*.license' -delete
   fi
 done
+# First-run wizard overlay (desktop-shell, P6-5): usr/ and etc/ trees; README and selftest are not shipped.
+if [[ -d "$root/desktop/firstrun/usr" ]]; then
+  cp -a "$root/desktop/firstrun/usr" "$root/desktop/firstrun/etc" "$desc/root/"
+  chmod 0755 "$desc/root/usr/bin/zee-firstrun"
+fi
 # Calamares installer config and zee-* modules (owned by installer-engineer); skipped while absent.
 # The oem disk has no installer.
 if [[ "$profile" == live ]]; then "$root/build/stage-installer.sh" "$root" "$desc/root"; fi
