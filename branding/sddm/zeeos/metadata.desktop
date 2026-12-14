@@ -1,0 +1,12 @@
+[SddmGreeterTheme]
+Name=ZeeOS
+Description=ZeeOS login screen: ZeeOS wallpaper, logo and accent #3D7AE0, light or dark
+Author=ZeeOS contributors
+License=GPL-3.0-or-later
+Type=sddm-theme
+Version=1.0
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=zeeos
+Theme-API=2.0
