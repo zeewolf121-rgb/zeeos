@@ -27,7 +27,7 @@
   <preferences profiles="live">
     <type image="iso" flags="overlay" squashfscompression="zstd" firmware="uefi" mediacheck="true"
           volid="ZEEOS_0_1" publisher="ZeeOS" application_id="ZeeOS"
-          kernelcmdline="rd.live.image console=tty0 console=ttyAMA0,115200 plymouth.ignore-serial-consoles">
+          kernelcmdline="rd.live.image console=tty0 console=ttyAMA0,115200 plymouth.enable=0">
       <bootloader name="grub2"/>
     </type>
   </preferences>
@@ -38,7 +38,7 @@
   <preferences profiles="oem">
     <type image="oem" filesystem="btrfs" firmware="uefi" efipartsize="512"
           bootpartition="false" devicepersistency="by-uuid"
-          kernelcmdline="console=tty0 console=ttyAMA0,115200 plymouth.ignore-serial-consoles">
+          kernelcmdline="console=tty0 console=ttyAMA0,115200 plymouth.enable=0">
       <bootloader name="grub2" timeout="3"/>
       <size unit="G">12</size>
       <oemconfig>
