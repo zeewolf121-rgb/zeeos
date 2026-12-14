@@ -3,8 +3,8 @@
 # Columns: name epoch:version-release.arch sha256 source-rpm-name [origin: zeeos-rebuild | zeeos-rebuild-src]
 # release=44
 # arch=aarch64
-# resolved=2026-12-14T02:28:15Z
-# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-aarch64@sha256:4b4dc91f5332b9ed2ec575d9b81cb35bdcdc991c41b21c219114071a088c9ace
+# resolved=2026-12-14T20:17:26Z
+# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-aarch64@sha256:19b2256123794c43b97892cdeef00ad771103d6019db239d89b3828ea6439b7f
 # oem-only=dracut-kiwi-oem-repart 0:11.1.31-1.fc44.noarch
 # oem-only=plasma-setup 0:6.8.4-1.fc44.aarch64
 7zip 0:26.06-1.fc44.aarch64 8339b8df9b79c3215391b7e13c6e2242b81c815b479923d22f84dd2d45cd382c 7zip
@@ -31,8 +31,8 @@ alternatives 0:1.33-5.fc44.aarch64 3b99e864f856a6a4c2a318cdc314cf930abddb6ff7ea8
 appstream 0:1.1.3-1.fc44.aarch64 85077e449917e9b98771f5a7d33941df9449af7b1ddf54096d49eb4008438c6b appstream
 appstream-qt 0:1.1.3-1.fc44.aarch64 70a36de650a356ccb9cf34806392c72a4a4fdcc06725d4f2d0647a2f2e6f35fd appstream
 aribb24 0:1.0.3^20160216git5e9be27-5.fc44.aarch64 5435262c3e3ac2847e4730eb52e063c7f3fdedde97026ffe5bfe151c7b386577 aribb24
-ark 0:26.08.3-1.fc44.aarch64 a4a324c669580d9475af0cc960eff7abbf16f933209b182dbaeb2bdc0a9945b8 ark
-ark-libs 0:26.08.3-1.fc44.aarch64 a1b481e3af6b824ed65d8f5915e491b1d307357424ac8594e78967000d6a241e ark
+ark 0:26.12.0-1.fc44.aarch64 42c32a47c9c6d4ae780b70e49cd1a09a4feaf19049b5680ae7b01b9e2fd502b4 ark
+ark-libs 0:26.12.0-1.fc44.aarch64 796c25bfdea935fbebdbf6711c9587917a5fdeaa66de3f4f825cee12455a774a ark
 assimp 0:6.0.6-1.fc44.aarch64 ff8ccd4cb380226d9f9088902fe79e552330b8d86c60937e00ee8ddb47698329 assimp
 at-spi2-atk 0:2.60.8-1.fc44.aarch64 80d0990b03cf2747f4700120723f8c395b47cdef86095bebc579ad0033496845 at-spi2-core
 at-spi2-core 0:2.60.8-1.fc44.aarch64 bf65b887fd58e09ad76b96ee845c42b7976ec01fff0e0489a30546e8c2a9c982 at-spi2-core
@@ -44,7 +44,7 @@ authselect-libs 0:1.7.1-1.fc44.aarch64 0415050485d4528ffb84652bb30b6c1f4cbea13fc
 avahi 0:0.9~rc2-8.fc44.aarch64 e4b3063313b8aaf7c77d81ba3448f319934aee4d99d51e0eeaee0356f70f6da4 avahi
 avahi-glib 0:0.9~rc2-8.fc44.aarch64 f01e626713f1215a44cc9939ea119ae4ce4938674d0674f079aec990793e63ef avahi
 avahi-libs 0:0.9~rc2-8.fc44.aarch64 87400b86f07452c69c0dfe4c3a669f23f3f86ad7159e58f91edee054b51f5822 avahi
-baloo-widgets 0:26.08.3-1.fc44.aarch64 781b31e085cddc898790abe5424cc32cceb332bef065e808ea2b4fb09055f182 baloo-widgets
+baloo-widgets 0:26.12.0-1.fc44.aarch64 51ff0347bd42c1cf6927d63c63e75e93a91d0f81b3358d322c282c05902921d9 baloo-widgets
 bash 0:5.3.9-3.fc44.aarch64 884b530ed43c9b460fae5985009845419d997df1d1ce7b9f473b4c0794ce671c bash
 bc 0:1.08.2-4.fc44.aarch64 47375c407ef7435e4439cd2c0e3de8667a2af1a72fa199a425c8f408573d2f22 bc
 bluez-libs 0:5.88-1.fc44.aarch64 6ea0cec0ce03dfb17e3daac7688eee3aadd181d031d14dc73aec6bb52e4ef5c0 bluez
@@ -54,7 +54,7 @@ boost-python3 0:1.90.0-7.fc44.aarch64 4594939b1f463b148395558729bc2770fa727caa70
 boost-regex 0:1.90.0-7.fc44.aarch64 042eeaa4b95edb7b5e4f48bdd007144f022f12e52b2b4afa7cd6ff94ad14032a boost
 breeze-cursor-theme 0:6.8.4-1.fc44.noarch bc93473418332d655434cf2bdce08a38cfc0b71dfcf54c9bdc1b6728033ec7a4 plasma-breeze
 breeze-gtk-common 0:6.8.4-1.fc44.noarch 1c9ec86b340f042c1d0ec74dcb7a0504968e9969bd978cbe00a72503a7dd0986 breeze-gtk
-breeze-icon-theme 0:6.32.0-1.fc44.noarch 63376da8433351d65d5aed47fb04639f5f2496a2e6362beeb48d92907babc2a4 kf6-breeze-icons
+breeze-icon-theme 0:6.33.0-1.fc44.noarch e535245d4cb870aa9d3f8a3a1555821480e6760b7e649584290fd83984174f2c kf6-breeze-icons
 btrfs-progs 0:7.1-1.fc44.aarch64 dc63e0f8aa31f91bf1e8db2bf82f09c159d6272573504d3ad10b721d231ff277 btrfs-progs
 bubblewrap 0:0.12.0-1.fc44.aarch64 63a4480ed278cf0b080699c87c3774aa567a50b7f62e813ed7d794468ccb8298 bubblewrap
 bzip2 0:1.0.8-23.fc44.aarch64 6768bdbcef1a1c75df9521f79a8ddf421bf7341d64f5be1c28b48ad94dddf267 bzip2
@@ -62,9 +62,9 @@ bzip2-libs 0:1.0.8-23.fc44.aarch64 6871bba7501f21e96ce6b4baf39ca9eaa457e74336f32
 ca-certificates 0:2026.2.92_v9.0.319-2.fc44.noarch ce1202707eb5df4bb506202c94f4fdc948a51ab044e7f7ead3ddd5e54dd8bde5 ca-certificates
 cairo 0:1.18.6-1.fc44.aarch64 466633fe2f7b75546071380cca5d2f16d10125ef80026621be3ec438ae30e84e cairo
 cairo-gobject 0:1.18.6-1.fc44.aarch64 85800ee3b84520056c789fdae41b6ef0afe30a2bffdbd5430c3a592a738a768b cairo
-calamares 0:3.3.14-5.zeeos1.fc44.aarch64 b7e799e2cdf6c0cb5352e76215f01145fbb86fa7fe1983b276f9b9046ae4ba7f calamares zeeos-rebuild
-calamares 0:3.3.14-5.zeeos1.fc44.src c3f80807f6ed66bb241404646f31533c6b475ec4ace0942afe4767c662ae4bb4 calamares zeeos-rebuild-src
-calamares-libs 0:3.3.14-5.zeeos1.fc44.aarch64 363e4c5ea35e63385a0af409a4be40e0042f2b90da8e48ef84f8bf87ce92e10f calamares zeeos-rebuild
+calamares 0:3.3.14-5.zeeos1.fc44.aarch64 13d333dd34e24d6ddec2fee8dbcde9cbc7859b24eba065b8571c30b12c65a431 calamares zeeos-rebuild
+calamares 0:3.3.14-5.zeeos1.fc44.src cb9890bf22684494c2a05da9216f3fd22161e940ab0da6a0cc296e0c3b5eff3a calamares zeeos-rebuild-src
+calamares-libs 0:3.3.14-5.zeeos1.fc44.aarch64 cf3083797b29c409d4091aa3aae3b2c14ef1f513bbeb5cbbb4c4ecceb0317fee calamares zeeos-rebuild
 cdparanoia-libs 0:10.2-50.fc44.aarch64 b9438205664c985df6d80f8076dad618666cd5ae051353ccd40d91d1bb720f4a cdparanoia
 cfitsio 0:4.6.3-2.fc44.aarch64 50e26e01bce7779a5bb2365644fee7874b05a05f3489475709daf1df291e2ac2 cfitsio
 checkpolicy 0:3.11-1.fc44.aarch64 a60f9e54867c836ee5a00bb62c514fb191999e1b7b649f375149809a4a8a4768 checkpolicy
@@ -109,8 +109,8 @@ dnf5 0:5.4.9.0-1.fc44.aarch64 08b6db18f422c79bf6c9cfadc9bea39d74852d821c28d17cc6
 dnf5-plugin-automatic 0:5.4.9.0-1.fc44.aarch64 f2c8afc0c0477c0bbd6add9db9ba65e45663c90c9c2eeb2ad7824e14b0c799a2 dnf5
 docbook-dtds 0:1.0-91.fc44.noarch d1e30aff11533e3043dbc328fedf21703a7795fb489b195af0405be40183bdf1 docbook-dtds
 docbook-style-xsl 0:1.79.2-27.fc44.noarch c75f2b97155fb2c2ef303af546c0e6396597237dc20b98c6425f99647dc17bea docbook-style-xsl
-dolphin 0:26.08.3-1.fc44.aarch64 56ad8a98f2bb158436b6dcc9224e0fc2a2ac10a871616fae8196e5753586b958 dolphin
-dolphin-libs 0:26.08.3-1.fc44.aarch64 8eb2f1c2b8eab933d29bebdb7c425d6e165ac41dfa9d57c790393e4ec15cc94a dolphin
+dolphin 0:26.12.0-1.fc44.aarch64 aab91394dc1b8aab3504164730def07aee5c6542840076a7628e898bc90cd858 dolphin
+dolphin-libs 0:26.12.0-1.fc44.aarch64 9e205b6bbc1e4778783c85f5a55e0654455c4bcf36bef27ead9ebc41c63b2912 dolphin
 dosfstools 0:4.2-18.fc44.aarch64 f7e861d16c9aca32d2c0fbb1f49af21d27f169bf1cf0686f02ac651a5260161d dosfstools
 double-conversion 0:3.4.0-3.fc44.aarch64 9f77046c88ae1ecef65e5362097db9eb11e92182d303329bb8afb9dbaac40e99 double-conversion
 dracut 0:108-8.fc44.aarch64 d503e00739a79e6b326804183da66a7e62ae3cd5663b93777e2b75374bd6219b dracut
@@ -228,8 +228,8 @@ gtk-update-icon-cache 0:3.24.52-3.fc44.aarch64 e39354cd90d021f52e5be10c34d11ae4c
 gtk3 0:3.24.52-3.fc44.aarch64 5445cd721dfb1f2c20e1a801a319b0ebde2045cb3ac3cad2a6f3e9901c8297f3 gtk3
 gupnp 0:1.6.10-1.fc44.aarch64 779b2ef3228c26449bad2eb5c685291749cc5c61dfff9f5ba6f4fc5a86bfff75 gupnp
 gupnp-igd 0:1.6.0-8.fc44.aarch64 5389fce7fb05b9f691b71c5a107238952e0e5b10fca93dd77a69ef8f913d4faf gupnp-igd
-gwenview 1:26.08.3-1.fc44.aarch64 ef987c65a15e0469529aa53396fb99088379fd7b5bedcf1ff6d64e37baa1863f gwenview
-gwenview-libs 1:26.08.3-1.fc44.aarch64 93f6ce178d815561cf87fb4420c823b8476c2d0a0b0b45a9ffa401de252ab5d2 gwenview
+gwenview 1:26.12.0-1.fc44.aarch64 2d67ea5a3cc2795dde4330cf6141b978e8a0d6fb6cc129283fd88c41728316cf gwenview
+gwenview-libs 1:26.12.0-1.fc44.aarch64 f3f5d0efe7b10f7f91195f63a85388056d373758117d0e91ca0eb39b3a1ec6e9 gwenview
 gzip 0:1.14-2.fc44.aarch64 8bc1c0122a759a204b5025077dbe388c8013bb50fd53f11d240b2feabd36f4a7 gzip
 harfbuzz 0:14.1.0-2.fc44.aarch64 08348626023db654faaa25b97f6f5b860988ec1c3169fef4099c73bbd5800e47 harfbuzz
 hicolor-icon-theme 0:0.18-3.fc44.noarch 28894b2ad620f1b525a5de4db3e17d1782ccfe0ac1322c2336070bee1cacf47e hicolor-icon-theme
@@ -256,13 +256,14 @@ jq 0:1.8.1-3.fc44.aarch64 47565665f50f9bcdfa4a44a34f55abcdf4a325a69e020e124b7562
 json-c 0:0.18-8.fc44.aarch64 acea8cf9c2d2d39d46328292372176b8834a9f96f1d6113d457b9374bafb236e json-c
 json-glib 0:1.10.8-5.fc44.aarch64 0e1d234a8c13d539750d5d101cea565bf3e832344886756bd9052c3dca7d9941 json-glib
 jsoncpp 0:1.9.6-3.fc44.aarch64 7f3d190627725bd5723ed90509d2893ff8e31f1c49f0fb95f289280263a2366f jsoncpp
-kaccounts-integration-qt6 0:26.08.3-1.fc44.aarch64 90035d1444f23f9b6b967e11be318d287bdd5f94e9ca69845d334c121edcdc41 kaccounts-integration
+jxrlib 0:1.4.7-2.fc44.aarch64 8b2a84138fe4fb8de7e4a4933fc604535b42131ee72aa23176cb08fffd741e9f jxrlib
+kaccounts-integration-qt6 0:26.12.0-1.fc44.aarch64 38b35b857a47d5ad75a74773861cd87aca641e057c75bb1a0b62258da6433e88 kaccounts-integration
 kactivitymanagerd 0:6.8.4-1.fc44.aarch64 adef1a02d8468debbe9bfe7e9ea6dc045df736838b617440b18fc9d17dce8b27 kactivitymanagerd
-kate-libs 0:26.08.3-1.fc44.aarch64 af7e618e32a32cf4b3e386e2c213070c2f404afffec5076d8e00a4643ce0e5df kate
+kate-libs 0:26.12.0-1.fc44.aarch64 8fedccc831719fd61fda6363bf5cfa3ae9fbc5548197e0555d984723e4046db8 kate
 kbd 0:2.9.0-4.fc44.aarch64 9c4c34ea6ccc8a69e619e392c41b7aee4f0f9117e33dfdfcbd10271dd17a8619 kbd
 kbd-legacy 0:2.9.0-4.fc44.noarch ca7e486c221d3f8631a6bf5286d009a579af504a197a278bee4358f1a29cb56d kbd
 kbd-misc 0:2.9.0-4.fc44.noarch 9b17d0f1c4955af2112333fb359462d2e2e653c5a436becdcc429f5494a8cdd2 kbd
-kcalc 0:26.08.3-1.fc44.aarch64 9b5f1479c609b11c08d1eebd0d2c3baf3a31406bea1bf6b8c35d9ff0367246d8 kcalc
+kcalc 0:26.12.0-1.fc44.aarch64 f53a47e6e89e0bee10cdd9304868b2c319410f4b81a57ccd48569cbb5a84aa2a kcalc
 kcm-plasma-keyboard 1:6.8.4-1.fc44.aarch64 4e702a19d1b6c4788896f882cd846700fe86e59116eef8cb6407b4946dd472e2 plasma-keyboard
 kcolorpicker-qt6 0:0.3.0-7.fc44.aarch64 d68b1a93c3368ecdf3eb691b4a111025cb3dfc8b707419180391ee0e94d9e900 kcolorpicker
 kde-cli-tools 0:6.8.4-1.fc44.aarch64 50191ef841269367bac1c6f3a49a00b78c65db372e6c2eb4f0b8d500473b7436 kde-cli-tools
@@ -272,107 +273,107 @@ kde-settings 0:44.0-1.fc44.noarch 8edf284b527e16f5b490ffb76bfd071e0e60356fdc79d4
 kde-settings-plasma 0:44.0-1.fc44.noarch 9d8eee0afaf387e8eaa9014e92dd848c9b9e05a45aaf29d0f28c376ec96b72a6 kde-settings
 kde-settings-sddm 0:44.0-1.fc44.noarch d61f7e36763caa5b8e41aa739f96de000bf3cf9ba1096a67c822c63b04a34ebe kde-settings
 kdecoration 0:6.8.4-1.fc44.aarch64 2f6d61de8fd0965dda54f76b5f067f36b9c5b4317f066cc72e25f27e79bde4e3 kdecoration
-kdegraphics-mobipocket 0:26.08.3-1.fc44.aarch64 c01698c1fe490e7e8912edd6490f87efc8e1c4afa3c38f78da9f5c5b0e74ffab kdegraphics-mobipocket
+kdegraphics-mobipocket 0:26.12.0-1.fc44.aarch64 23ab36941a4bee29850fee2f3c8c012ef065ef352d9a53360b70451572808729 kdegraphics-mobipocket
 kdesu 1:6.8.4-1.fc44.aarch64 2232063dac5a4ecc37c95af6eb8d3a0e1f8b589a49ee7e7ca55ee73f8d62bf58 kde-cli-tools
 kdsoap-ws-discovery-client 0:0.4.0-6.fc44.aarch64 bdde33f5beef2fd7081805ef7e5aec2a7ad58cf96a56667434c3277d042f8b06 kdsoap-ws-discovery-client
 kdsoap6 0:2.2.0-9.fc44.aarch64 1802bb40808756b235c000f29d01d0d170c84af1cc00573252564296f96fd748 kdsoap
-keditbookmarks 0:26.08.3-1.fc44.aarch64 623db263a5944722890ea5a13c1eb1e05fa272e77fd3f11aa1c46defcd2bc90a keditbookmarks
-keditbookmarks-libs 0:26.08.3-1.fc44.aarch64 b81f3401fe2cc8660db402b6c8652266f66f5c11a2b3adf6c05f7f51764d1b6b keditbookmarks
+keditbookmarks 0:26.12.0-1.fc44.aarch64 b626ab4ccd2ac0ca1992c545ea4dd93bc3b5aa49de9c89f25b39e89575dfeca5 keditbookmarks
+keditbookmarks-libs 0:26.12.0-1.fc44.aarch64 c6065e9ab68ef24f25e4fe30262bbec230023352a6207636c3afa0b259686da4 keditbookmarks
 kernel 0:7.3.8-200.fc44.aarch64 c113a2ba7e920e1a1048e03cb20eac04fef97422f992fb0bad5f4e75a3619a13 kernel
 kernel-core 0:7.3.8-200.fc44.aarch64 d7202e1ea1ea4ea654b1636134b934230ab65e49051be25f951ce2eaeb2de85e kernel
 kernel-modules 0:7.3.8-200.fc44.aarch64 712cfe0ee71b600cd2b26d780dccc390983e8c2aa35c0676a1bb215bc603e408 kernel
 kernel-modules-core 0:7.3.8-200.fc44.aarch64 b67d402931e2e975a0985ac16a782ce612a68c1edfa0aac60ca49ccdd36abf85 kernel
 kernel-modules-extra 0:7.3.8-200.fc44.aarch64 ad4a13420fb1a15ad4235d7b84047d24e1879578422d9d7ab775adc4a7ed6ec6 kernel
 keyutils-libs 0:1.6.3-7.fc44.aarch64 32b0d137b18afc12da1fb24d24b049d3388e793147689b7f983708984c9ca58c keyutils
-kf6-attica 0:6.32.0-1.fc44.aarch64 23ac831b6c5f6e2724314ae2fd87972989194e66864be5f4c7c5b06b04a4d088 kf6-attica
-kf6-baloo 0:6.32.0-1.fc44.aarch64 9fdf8241c2cbd7994875cf5e2778966fccf38b5051b1e2987bcdc77c7cf777a0 kf6-baloo
-kf6-baloo-libs 0:6.32.0-1.fc44.aarch64 dc9fbb43122942053cbcc5677068f31a674baf6e0c0a3772b91740ad649cf0bc kf6-baloo
-kf6-bluez-qt 0:6.32.0-1.fc44.aarch64 089e47f96eabc853a4052c5f55ea107004af6493a31a10b7d793bd8ede9a52e0 kf6-bluez-qt
-kf6-breeze-icons 0:6.32.0-1.fc44.aarch64 db616dd51686a6a0fb2ed1a17dbae6d5a8cc610254a1dcc0c8fed827d9304c07 kf6-breeze-icons
-kf6-filesystem 0:6.32.0-1.fc44.aarch64 51912d72c235c69abb557279e8986afc1398bb889acd947bf7ddd1a1a7e4f910 kf6
-kf6-frameworkintegration 0:6.32.0-1.fc44.aarch64 bf3626ac2986ad27e5061940830b0964b4558fe9e2acbd56dfd1b623c261f2bc kf6-frameworkintegration
-kf6-frameworkintegration-libs 0:6.32.0-1.fc44.aarch64 f2961b93039af0b5966c42044452f184a293faacc7ce4e3e344967f2fb6bd4b2 kf6-frameworkintegration
-kf6-karchive 0:6.32.0-1.fc44.aarch64 af645731435c028cc4728259baec86f23d7cc3537fd880d2d660d7f927520445 kf6-karchive
-kf6-kauth 0:6.32.0-1.fc44.aarch64 33863bb77a931cfa10f8fb5d93ea4f354813009861bf283bdb54a94d13fa95a1 kf6-kauth
-kf6-kbookmarks 0:6.32.0-1.fc44.aarch64 da39591485b7180a05c43bf52335aee880a3241adbb718811e670c287d997289 kf6-kbookmarks
-kf6-kcmutils 0:6.32.0-1.fc44.aarch64 cc98fa0f3b5dd0dd908c08cbb7788d427491db2db2a3541304a11c42fd4d9c58 kf6-kcmutils
-kf6-kcodecs 0:6.32.0-1.fc44.aarch64 5b701d6e97d19031193c8d032dbf6809a504b180b72ee3f93a23c6cd149fcdfe kf6-kcodecs
-kf6-kcolorscheme 0:6.32.0-1.fc44.aarch64 f86703d6d8996947a19b6a861d1001d666adf1a8845195cbc754b9d269c4fa05 kf6-kcolorscheme
-kf6-kcompletion 0:6.32.0-1.fc44.aarch64 9da916c63da40fafa460e494d73595c1785ed2de5a8d6d09e4086b1de9207257 kf6-kcompletion
-kf6-kconfig 0:6.32.0-1.fc44.aarch64 7989f41961b3613647b96cca17a57a1e65f99807ffb7e08b7498305d44c5a141 kf6-kconfig
-kf6-kconfigwidgets 0:6.32.0-1.fc44.aarch64 6530a3dc03d54f5d5a772468cde9855bccfdd4325897f2746852e8f56e4313b0 kf6-kconfigwidgets
-kf6-kcoreaddons 0:6.32.0-1.fc44.aarch64 04c1e02e38610ba56f4fbc13fc8791f60a672ab540c932077116d8e57d83e607 kf6-kcoreaddons
-kf6-kcrash 0:6.32.0-1.fc44.aarch64 248df02df259e1b02e2201fd4773b8e74867df054a804f2f0aee082fd6647ea2 kf6-kcrash
-kf6-kdbusaddons 0:6.32.0-1.fc44.aarch64 16149dc53188b216c5cd137398815463094bae0289d2aaabba49d2eb21720980 kf6-kdbusaddons
-kf6-kdeclarative 0:6.32.0-1.fc44.aarch64 efdd4a02523a81ca5a6c83338a128f6cbd6d31c4ac3d0a6d952da86297406333 kf6-kdeclarative
-kf6-kded 0:6.32.0-1.fc44.aarch64 94d71ba65d56bea761839de010efd1118ba993852277de2d69b52ee9fca57d0e kf6-kded
-kf6-kdesu 0:6.32.0-1.fc44.aarch64 0214c2ee13c240c7281680257c0a55e45d5851ce4014e8c622cda58f4929f066 kf6-kdesu
-kf6-kdnssd 0:6.32.0-1.fc44.aarch64 bb66a4ca67654009d4f77fc13fd81d99f9273e54be74e83e2e2d3ba16f42d5c2 kf6-kdnssd
-kf6-kdoctools 0:6.32.0-1.fc44.aarch64 5dbcb2beae628f7d3cefdc574e2df350f4e1f88acbf62f326566bd3425b9ea95 kf6-kdoctools
-kf6-kfilemetadata 0:6.32.0-1.fc44.aarch64 c11092355d51930b56371d1a508a4ebdcf7e9fa08262eb660deae12a462ccb40 kf6-kfilemetadata
-kf6-kglobalaccel 0:6.32.0-1.fc44.aarch64 74693999e4fb5ef62d2bf9cf3dcd6630daa7ea986000f915daf128629df5b240 kf6-kglobalaccel
-kf6-kguiaddons 0:6.32.0-1.fc44.aarch64 26f8f372414add9aba5ed51bfa4fcd223f33e4fc8b28234fac286f0a1a89c446 kf6-kguiaddons
-kf6-kholidays 0:6.32.0-1.fc44.aarch64 2e788225cc8ef4bfcd50bc4651932e8ff9ce6c877adb330bf6180ed1a9368456 kf6-kholidays
-kf6-ki18n 0:6.32.0-1.fc44.aarch64 472bbf8d4fb1c7755bbe9c7cf882174aa2391e2b93cf77eb7b6a21df4bc04ecf kf6-ki18n
-kf6-kiconthemes 0:6.32.0-1.fc44.aarch64 4c210b5370a34aea33ed49f93d0596380424e8d0676069a335a941f70d8c1db7 kf6-kiconthemes
-kf6-kidletime 0:6.32.0-1.fc44.aarch64 7ee03ea56b6a93f7161dc2c695b53d90758fd6b422e5d4845774a6d544d753ec kf6-kidletime
-kf6-kimageformats 0:6.32.0-1.fc44.aarch64 932a720daf786f51f198d994d61a63ecedeaf8469aa716c12d3202893d64f5b4 kf6-kimageformats
-kf6-kio-core 0:6.32.0-1.fc44.aarch64 35382d1202ba0549ce851ca2f08402afad1388f57626cb4171e4c11c4941ab74 kf6-kio
-kf6-kio-core-libs 0:6.32.0-1.fc44.aarch64 64beb4d79b6ef5d06e1f1b0f880071d8a9c8bab1cdf0ff1badb3079fdd8c1a19 kf6-kio
-kf6-kio-doc 0:6.32.0-1.fc44.noarch ecc5715bede6e5dc2a5f55b46edab50453814a7ede53566b367725c1542ef59e kf6-kio
-kf6-kio-file-widgets 0:6.32.0-1.fc44.aarch64 9c8862d4c9ddf6bc125b93c22603ed99c756c09cd50bdf3daaf1c6fe1dfb0424 kf6-kio
-kf6-kio-gui 0:6.32.0-1.fc44.aarch64 584178575e376d2c8fcefa53d9ac64dc8d687fcba38b16841e97699ed7276447 kf6-kio
-kf6-kio-widgets 0:6.32.0-1.fc44.aarch64 b245de640d8e69a0cc024920d17eb3716220ae6ca44a470d3a48a175f1b4a9f7 kf6-kio
-kf6-kio-widgets-libs 0:6.32.0-1.fc44.aarch64 0fbdda077e2f52a300590b3838640220f8d8ec86b6a64508a486c64418b2d2a7 kf6-kio
-kf6-kirigami 0:6.32.0-1.fc44.aarch64 fd8f4174f78aee2f2e252a5d597307e5c06de157acf69f2012f6bc9a597cfb62 kf6-kirigami
-kf6-kirigami-addons 0:1.15.0-2.fc44.aarch64 dba715904b0e942530fc905620dc2abd6b20ca04ba24e728b6adeb47f0f1036f kf6-kirigami-addons
-kf6-kitemmodels 0:6.32.0-1.fc44.aarch64 1c21e26b0133eabffcc4a4d391b0611781d35eefc319f2806e5e024a0848d35c kf6-kitemmodels
-kf6-kitemviews 0:6.32.0-1.fc44.aarch64 6a0d2b5f89b92f98c20dd48acbd7ff601afe0b8e7cce6eb085bbe3ace937fc99 kf6-kitemviews
-kf6-kjobwidgets 0:6.32.0-1.fc44.aarch64 ecf4c91c1c3e4ae95a3a68f0eae92b36616f4ff07044b6d100b72cca28004421 kf6-kjobwidgets
-kf6-knewstuff 0:6.32.0-1.fc44.aarch64 98e11662b5478570515ecc5e08a8fee9e417536815a332fc58e257bade16480d kf6-knewstuff
-kf6-knotifications 0:6.32.0-1.fc44.aarch64 df9205142d73fa01491c911d7ab3722a0462b13d881bb4cbcfbf4fcdb8586ed2 kf6-knotifications
-kf6-knotifyconfig 0:6.32.0-1.fc44.aarch64 79b68e40e6019746f73d39817d224b247ef1500dfbf41470f9803e0449de2985 kf6-knotifyconfig
-kf6-kpackage 0:6.32.0-1.fc44.aarch64 692818eb04c18967867d1b18c2ac842402a8d263b7c57d55a83b46625e1227fa kf6-kpackage
-kf6-kparts 0:6.32.0-1.fc44.aarch64 73dd854f20b3a9d943acbeb10a55c05cb9f00c95e02b96f9a88a1e0702fc0d3a kf6-kparts
-kf6-kpty 0:6.32.0-1.fc44.aarch64 49c94fc3c1a2b801cd7cc8b3d8294d17c396d1fd5ffcf2bb28920e973bf9ca2f kf6-kpty
-kf6-kquickcharts 0:6.32.0-1.fc44.aarch64 6c7ced2c532a31e6f1cd43566674044e5c93100410b94587402bd037ad46751b kf6-kquickcharts
-kf6-krunner 0:6.32.0-1.fc44.aarch64 205320e137b58d9ae2553063caf7aee5ed76a69074cb103b11bd8f38611c9854 kf6-krunner
-kf6-kservice 0:6.32.0-1.fc44.aarch64 0e0c24081f05f34a72b594ba7ff505fb29fd0d084c737b1314ea56216433d1c4 kf6-kservice
-kf6-kstatusnotifieritem 0:6.32.0-1.fc44.aarch64 978edc38a5e5625009d49a67022ed967007ad4f43669551bb0356c536925d4f0 kf6-kstatusnotifieritem
-kf6-ksvg 0:6.32.0-1.fc44.aarch64 8ff79ff9978031a9911e0d449c7f37a5b24b7dc63978cc2ee1e1115c7311f78b kf6-ksvg
-kf6-ktexteditor 0:6.32.0-1.fc44.aarch64 883fa188aa033e8dbe43dfaa5721b788e1e5b86cf0189311e2ed6c93f8513673 kf6-ktexteditor
-kf6-ktextwidgets 0:6.32.0-1.fc44.aarch64 99d2c45293ee9af5f1cd6fa16c0bd313ff539af8b55c6d4d49eb0f73302b854a kf6-ktextwidgets
-kf6-kunitconversion 0:6.32.0-1.fc44.aarch64 550bf57dae3ecc1f7cafe46d9f272b7644ea84790d2db73e9e120efd69ec833b kf6-kunitconversion
-kf6-kuserfeedback 0:6.32.0-1.fc44.aarch64 99ad8750bcd9af9e8bb39ea8662bf6fab3e06ed6a3630f39102698bc86b409e7 kf6-kuserfeedback
-kf6-kwallet 0:6.32.0-1.fc44.aarch64 c7a0cad2eaef52c6e84d3908da3cd14222b5ee9e3458a2f4440149453326efd4 kf6-kwallet
-kf6-kwallet-libs 0:6.32.0-1.fc44.aarch64 3e79c6fca057bab61275d219ac7579b6f8191aa911dc89a60ae297822cd69d06 kf6-kwallet
-kf6-kwidgetsaddons 0:6.32.0-1.fc44.aarch64 246d70f11e7d0ba99429671828f58f6abdd2e1c8f545e0e6096b7cca87b0de62 kf6-kwidgetsaddons
-kf6-kwindowsystem 0:6.32.0-1.fc44.aarch64 575e87cfa881a64450bc769e8353a78846f2b34e95ce9a23ead06ecdda7016ae kf6-kwindowsystem
-kf6-kxmlgui 0:6.32.0-1.fc44.aarch64 56666073503cafcf637431749c628a8668d4a96fc330c804aa4ea2c9a94659da kf6-kxmlgui
-kf6-modemmanager-qt 0:6.32.0-1.fc44.aarch64 78e47d0fb33e073c45bf21a713ed6dac654d3c4db2ba6661cb8b36594873552a kf6-modemmanager-qt
-kf6-networkmanager-qt 0:6.32.0-1.fc44.aarch64 cc7424ec21bbcf4c36e34168dbbbfe489870cdb545a0c5d031840bb24690ba8b kf6-networkmanager-qt
-kf6-prison 0:6.32.0-1.fc44.aarch64 c192b030e733deb00cdeb16b856e0922f24e750b3021312e7360a8654f4d11d6 kf6-prison
-kf6-purpose 0:6.32.0-1.fc44.aarch64 cfbcbc24dfb2dec794382762940b618d539386708d4ca91fe193926b894e1e00 kf6-purpose
-kf6-qqc2-desktop-style 0:6.32.0-1.fc44.aarch64 c432d6fed750c8ff9c28ab4669488656c64a83dcb179da69a45929b63a47ecaa kf6-qqc2-desktop-style
-kf6-solid 0:6.32.0-1.fc44.aarch64 c775669dd890d49fafb8ec844c4cc5b082c7ac108420737f30024c9fe3734e4d kf6-solid
-kf6-sonnet 0:6.32.0-1.fc44.aarch64 ed6b5920de3972215cc05d34cf1773e0ff670b6b604eef0a70852aaec5863242 kf6-sonnet
-kf6-syndication 0:6.32.0-1.fc44.aarch64 c82b65747336d04e5fa25514d9137de147dfd864dcc34cfd7772725d560e2ca1 kf6-syndication
-kf6-syntax-highlighting 0:6.32.0-1.fc44.aarch64 d58a7eabb8d297a0eab94989d7e2f5cf1f875eaae5fab0e8dd4703b4bd8d3bf7 kf6-syntax-highlighting
-kf6-threadweaver 0:6.32.0-1.fc44.aarch64 ff651fb6451c121f048dfcfcec54c6e76f3f16517cb497cd6d971133b1213d15 kf6-threadweaver
+kf6-attica 0:6.33.0-1.fc44.aarch64 d86da29debfa57c86fe37da19c78c8bb95efe108007f319eeb2d7988d926796a kf6-attica
+kf6-baloo 0:6.33.0-1.fc44.aarch64 0b36755648010378f17fb6ad750b23138bc5fc5a9037cfb8351396a540a46195 kf6-baloo
+kf6-baloo-libs 0:6.33.0-1.fc44.aarch64 bc60aa1911196b75b7b2a6e8084851f719a1333b1f4b05eafca909931621aee3 kf6-baloo
+kf6-bluez-qt 0:6.33.0-1.fc44.aarch64 16a365f10ad5812014126115b077cf892b1d962d5625f15c9eeb63fdd1c68d1a kf6-bluez-qt
+kf6-breeze-icons 0:6.33.0-1.fc44.aarch64 04e7e004adf06e80697ac9c3d48348f92969a42bd94ea7ef4cef0c44d61ca275 kf6-breeze-icons
+kf6-filesystem 0:6.33.0-1.fc44.aarch64 a00beabcdba3573a77a8fac85955fc4367303fa16fa3a0f9d664883b88a3f142 kf6
+kf6-frameworkintegration 0:6.33.0-1.fc44.aarch64 bc261753f6108b70159b286df226383ea0144a7d3ce010f22ea974a97822069f kf6-frameworkintegration
+kf6-frameworkintegration-libs 0:6.33.0-1.fc44.aarch64 7dd13041f760cdd247643faeecb230e4f9bbaba29e6159506938c7b2d3932786 kf6-frameworkintegration
+kf6-karchive 0:6.33.0-1.fc44.aarch64 756bed3889a966e1b67075fc33045349c5b13ad096c6c9ec56a7d7f00813f073 kf6-karchive
+kf6-kauth 0:6.33.0-1.fc44.aarch64 9f7dea7f506da30ff57ae2a7134f462d7ee5b8dd5b112458be85fb38f885e19e kf6-kauth
+kf6-kbookmarks 0:6.33.0-1.fc44.aarch64 354fed4782c7d3fca73b4bcb2504f72988ae60c17408fa7c7a6e895e508be3c9 kf6-kbookmarks
+kf6-kcmutils 0:6.33.0-1.fc44.aarch64 e8e0cb540273acbd45cdfae43145913345e331412abb879e982551a837428afd kf6-kcmutils
+kf6-kcodecs 0:6.33.0-1.fc44.aarch64 8806c3fb36200304aa027f4f7c532ff318b7dad86cf5418a6da33e1b2c5858af kf6-kcodecs
+kf6-kcolorscheme 0:6.33.0-1.fc44.aarch64 dfccbb2b3737ae56a7b4115f536a248788220f238295f4026037b99bfcbd57ab kf6-kcolorscheme
+kf6-kcompletion 0:6.33.0-1.fc44.aarch64 4e2bc5c1c9ef4ad245ce7eb208b13e836b9f5cd5e91c048262a249237b702727 kf6-kcompletion
+kf6-kconfig 0:6.33.0-1.fc44.aarch64 93804ce0c9f8024d75960a5c8b3a041f1054d57bd6d90dd7699fa6a827a87e43 kf6-kconfig
+kf6-kconfigwidgets 0:6.33.0-1.fc44.aarch64 c2e9b67636b53b9365e29a567679e4c0237562ae71284edfc344beaab12301b1 kf6-kconfigwidgets
+kf6-kcoreaddons 0:6.33.0-1.fc44.aarch64 1eae981f3134f4fb38daf6663b704bd0942cd7ab1e9b31d733b59e8ff204e7c0 kf6-kcoreaddons
+kf6-kcrash 0:6.33.0-1.fc44.aarch64 7492e823cd54de51aa9eb8de1091b2af5c115fcbc22991e523a109e6f2025c7e kf6-kcrash
+kf6-kdbusaddons 0:6.33.0-1.fc44.aarch64 7b3fe8b1f1a9c2499da2c80681ca1997a585fdfd33b888bd87a9145e725e2911 kf6-kdbusaddons
+kf6-kdeclarative 0:6.33.0-1.fc44.aarch64 05c0fc4350b671405ee4f6ccd03296295dee7c49c47703827671821a965bd3c5 kf6-kdeclarative
+kf6-kded 0:6.33.0-1.fc44.aarch64 0a8652ab940715725f5aff3951cf6b3a520ea2a885913454954c9b227229a265 kf6-kded
+kf6-kdesu 0:6.33.0-1.fc44.aarch64 55ea6c267a8a084e508049e6e87247a641e0ba06af2bf30b919ea01bfc8a6b84 kf6-kdesu
+kf6-kdnssd 0:6.33.0-1.fc44.aarch64 9fbc87f4fa831dcb62282b5c11921419d40de753cd1f6751c9f3e3c2d8687523 kf6-kdnssd
+kf6-kdoctools 0:6.33.0-1.fc44.aarch64 ee08cbf22209069dffa3162e2ffee13c09b1ecf2df032a302fcad4e55d367150 kf6-kdoctools
+kf6-kfilemetadata 0:6.33.0-1.fc44.aarch64 6ac5131db5c2eba6a373ffd12c1c25dc46c13aca49abadc054ccd7a2263947a5 kf6-kfilemetadata
+kf6-kglobalaccel 0:6.33.0-1.fc44.aarch64 938006f6a8786b0c901786bb6cd6cc63976fa49fc62b04fcaf8b727039b2faf8 kf6-kglobalaccel
+kf6-kguiaddons 0:6.33.0-1.fc44.aarch64 56c19eb0bbb7e7bc5caa045c56764c567ab109f0fb516a2ff69e05f516374556 kf6-kguiaddons
+kf6-kholidays 0:6.33.0-1.fc44.aarch64 c33ae58d1ded992190aa816381cad2c2a4a134635b5b262da0077ed02eea991c kf6-kholidays
+kf6-ki18n 0:6.33.0-1.fc44.aarch64 58d47969d6a168b4ade2c836b72f8d359477fa2b05b0da49926a5c4e4b8d40f2 kf6-ki18n
+kf6-kiconthemes 0:6.33.0-1.fc44.aarch64 186e3b4f4aaac66d622b9f27e35d2427b20eabf440a7733cf9b89e83ad4fa954 kf6-kiconthemes
+kf6-kidletime 0:6.33.0-1.fc44.aarch64 f93abb5fdd738fed9cdc7a7fe6896b57f8ca469ca0ad696b500181532b561174 kf6-kidletime
+kf6-kimageformats 0:6.33.0-1.fc44.aarch64 ff476c72ce56b05b1ae07cdbc1cc52b3f358500bcb2c6abfa76b20a7a7c635ce kf6-kimageformats
+kf6-kio-core 0:6.33.0-1.fc44.aarch64 ea6a4be69286d639386a822c15aef9d408eb4423c4e6a014f78d617891ebb25b kf6-kio
+kf6-kio-core-libs 0:6.33.0-1.fc44.aarch64 70aa514c597148d0c0b4f47e53c1818970b0b1225c286fedc463e9ef08438d0e kf6-kio
+kf6-kio-doc 0:6.33.0-1.fc44.noarch 0b27e3bb7e58ede2facb05822154f80992895a60b17eeff61f083bb8b41900b4 kf6-kio
+kf6-kio-file-widgets 0:6.33.0-1.fc44.aarch64 cfd70beed3ab270a8ca2abb839c44800c4dc9438afd2510b1e298c69806799c1 kf6-kio
+kf6-kio-gui 0:6.33.0-1.fc44.aarch64 1b63417f52ee32de0f1f02c168c999bad621c2b41287cb747bb43be88c3eba91 kf6-kio
+kf6-kio-widgets 0:6.33.0-1.fc44.aarch64 4a812bb6666a9d60f227cad82729f89dc823431bcb709fe2556e968984f2470f kf6-kio
+kf6-kio-widgets-libs 0:6.33.0-1.fc44.aarch64 668c96548583197e2c0194bb75b12ff71f9e7f9139679aa3318928e3fcf11fee kf6-kio
+kf6-kirigami 0:6.33.0-1.fc44.aarch64 e82bac1d97fd7b5750c3cd4573ac721f12a6ee4324c203178a0a713ad2d6be31 kf6-kirigami
+kf6-kirigami-addons 0:1.16.1-2.fc44.aarch64 1fd58b3e995a82fd53d4d9038dbbc453637762cbef1514633ad906e36d0e6ae8 kf6-kirigami-addons
+kf6-kitemmodels 0:6.33.0-1.fc44.aarch64 ac3fd03b0d5ee41138a6608bd35d5f49fb32a25fa57c7f92f90e69f786c5bc8b kf6-kitemmodels
+kf6-kitemviews 0:6.33.0-1.fc44.aarch64 c5ca92781abd74e8c8b201b55512dcc695706922aecf48acae67c1658d3495a0 kf6-kitemviews
+kf6-kjobwidgets 0:6.33.0-1.fc44.aarch64 f8a486041a84a09f90a2612a809d591d6dbdcd92ed936194d3b9869b5e32767f kf6-kjobwidgets
+kf6-knewstuff 0:6.33.0-1.fc44.aarch64 7ed43c7867148c8ebc7f13659709d6b6b0c223c93ecd22c7232d5e5e514ad0e8 kf6-knewstuff
+kf6-knotifications 0:6.33.0-1.fc44.aarch64 9973d151f35ab528ee4148cb9a9be9b70fd4c2b775912963fc86a8e6b9570980 kf6-knotifications
+kf6-knotifyconfig 0:6.33.0-1.fc44.aarch64 57d4e4ae8117650f583a8a60f83304bc1811d45a44e1597022441150ee246137 kf6-knotifyconfig
+kf6-kpackage 0:6.33.0-1.fc44.aarch64 b09059b4675ce779c5190bc4d6ff75e8410f18bd1fbe5c357d73f41806cb6dcb kf6-kpackage
+kf6-kparts 0:6.33.0-1.fc44.aarch64 14a4ab3dde033138b8178dbd574b9bee4a7bb92153ad6e0fe74ab9730600719c kf6-kparts
+kf6-kpty 0:6.33.0-1.fc44.aarch64 73eabf43322e1d58a1afc4ce54f9fdaa52b032c4560466a07a4e3a4ddc8a8195 kf6-kpty
+kf6-kquickcharts 0:6.33.0-1.fc44.aarch64 fee5fbe014c8c7fb63b87328ee2b183f2431434cc02f8a41ccb31c11e5427e1d kf6-kquickcharts
+kf6-krunner 0:6.33.0-1.fc44.aarch64 994af0c52b0c4f6b6557a51da8988b79bc507e9fcad8f9edf326cdb630cf078f kf6-krunner
+kf6-kservice 0:6.33.0-1.fc44.aarch64 537c5941f9563d4374ceef6017ca4d794e6f06bc091d8773f094860a757e14fc kf6-kservice
+kf6-kstatusnotifieritem 0:6.33.0-1.fc44.aarch64 3d7767094d0d38ecbb3c5eb9c337df926906667a41ec5dd05c8eca855024bdd6 kf6-kstatusnotifieritem
+kf6-ksvg 0:6.33.0-1.fc44.aarch64 b4e17e3e67de5adf85b3edaa70cc593b27543d780d35062fdb4feffea75f6ac8 kf6-ksvg
+kf6-ktexteditor 0:6.33.0-1.fc44.aarch64 64123c92ef20ea544f2f418b7942956e29d72dd632f1f470710106bfedfac09d kf6-ktexteditor
+kf6-ktextwidgets 0:6.33.0-1.fc44.aarch64 ee25738f52982d887c328b79cbbb13ef3deb0f59797888d7d06ac78c919cd959 kf6-ktextwidgets
+kf6-kunitconversion 0:6.33.0-1.fc44.aarch64 675191491c82a3e887171c412aae72647287db675642ee55b0d6b7e11ce9459f kf6-kunitconversion
+kf6-kuserfeedback 0:6.33.0-1.fc44.aarch64 e01cd19cc824c1ac488bee4cf05a4eb98241c3154c6df7d514a821308a3c64b5 kf6-kuserfeedback
+kf6-kwallet 0:6.33.0-1.fc44.aarch64 11dd4b8dd056aa48bf22387e5abef61a0cb8d0faf4d582d88ff481f9227a3adc kf6-kwallet
+kf6-kwallet-libs 0:6.33.0-1.fc44.aarch64 cb34f944be1e48027b40cd72fc328fa349c68d29cd58a9a02ba8456c4550d51b kf6-kwallet
+kf6-kwidgetsaddons 0:6.33.0-1.fc44.aarch64 a69aedfba888e94e86e62522c9121f83c2005fc4602249d07d0c454ff7ffda51 kf6-kwidgetsaddons
+kf6-kwindowsystem 0:6.33.0-1.fc44.aarch64 21c23cc77802d535bd32705b6015356614cbfbd51c019720be26a17cae8ffc51 kf6-kwindowsystem
+kf6-kxmlgui 0:6.33.0-1.fc44.aarch64 a2d17864f9c81eafb4e8a9c603ef3a184ce1d5d3a0369ae377ff43d63bd0467d kf6-kxmlgui
+kf6-modemmanager-qt 0:6.33.0-1.fc44.aarch64 be7848c289ead07ee208af4141c1cb3256c19f990cc3818fd4a3fcb730293df7 kf6-modemmanager-qt
+kf6-networkmanager-qt 0:6.33.0-1.fc44.aarch64 b7040d284132a8e06e05820211f2c9e264ff790486945c3fd003fc18a21b3b7d kf6-networkmanager-qt
+kf6-prison 0:6.33.0-1.fc44.aarch64 28a77318234bb207c4a2ec72259743baf95b46099957f14ff627579b6d57585e kf6-prison
+kf6-purpose 0:6.33.0-1.fc44.aarch64 ea99fca7e72be3c5e7da9195da26bd080a353f5ce6be3722d4af43bf56f3f3f5 kf6-purpose
+kf6-qqc2-desktop-style 0:6.33.0-1.fc44.aarch64 949a7d1b3ba420cc9942a0a3c750322df252b49701b0d4af860c81bfb14e0673 kf6-qqc2-desktop-style
+kf6-solid 0:6.33.0-1.fc44.aarch64 2e91c557bbd93d80a7fca671c6f730acb84c87cf88297c9af134974881db9f62 kf6-solid
+kf6-sonnet 0:6.33.0-1.fc44.aarch64 911a4b45a34e7ca36c6867125809b4516aba4754610bb519b6f47b2276b5d872 kf6-sonnet
+kf6-syndication 0:6.33.0-1.fc44.aarch64 ef86105c93243ce648b7000ee5270ab78996cb12b6440c68728962b84f324e7b kf6-syndication
+kf6-syntax-highlighting 0:6.33.0-1.fc44.aarch64 4c4250cc7ab591ce8e2bd0aa1528a2c46a8797790ef782692b5c6e5afbd71679 kf6-syntax-highlighting
+kf6-threadweaver 0:6.33.0-1.fc44.aarch64 69a376931f8e141b65a2de6299097df9bdb0efca743e5262398c1df7b1e04ba7 kf6-threadweaver
 kglobalacceld 0:6.8.4-1.fc44.aarch64 159a95d6e690462ef78ae03677ec09c3545fe9d7302a091991d1fa3dc113d8db kglobalacceld
 kimageannotator-common 0:0.7.0-8.fc44.aarch64 52e6420e06eaf9fc728340168eec605c41785aab8a8a5ae8b0bee2e1aa750ca7 kimageannotator
 kimageannotator-qt6 0:0.7.0-8.fc44.aarch64 343805c938859df09c8553b4b642c3eefaed97b2ee56cf749ca64caa6d887893 kimageannotator
-kio-extras 0:26.08.3-1.fc44.aarch64 6c707867e36b09fc6dca26e0560c9152a8739c25da9eee8b9595116019205537 kio-extras
+kio-extras 0:26.12.0-1.fc44.aarch64 c574a377ce4ba6dee52b1f44a4bc6db462095da85d48027a4847fb2c810a6d5a kio-extras
 kio-fuse 0:5.1.1-3.fc44.aarch64 e950d8d8b94d52efd8010fe23e3839fc00de36a3c4958474e12511389dfdeb01 kio-fuse
 kmenuedit 0:6.8.4-1.fc44.aarch64 2dc15f0286e9c887f070336d4cc32c9ae48f8554a2b1f27f77085ac83148ce59 kmenuedit
 kmod 0:34.2-4.fc44.aarch64 fd30bd069781b5a0e1f05e6c6b1dcc269692faed99b5b97ed2ccd18f436efd7b kmod
 kmod-libs 0:34.2-4.fc44.aarch64 6ccc68f4a7ac2a45b9f64fcc8fcda7b92c8e5546265504dd4131fcef43276eeb kmod
 knighttime 0:6.8.4-1.fc44.aarch64 786e65f82581d5085ba82c00ef3a380b62f79814878f50e1be156122064bcaec knighttime
-konsole 0:26.08.3-1.fc44.aarch64 6565930c439c4dfec6d13b673b05e36e912b2f17326d2564b143dfb8f1714002 konsole
-konsole-part 0:26.08.3-1.fc44.aarch64 98149a50b1d5c2ba1e7d648cc24a0ea48d7d52e8b7a89c2be04202e2e8fd78b7 konsole
+konsole 0:26.12.0-1.fc44.aarch64 a7147b6fb7a7d6f6345c12624ac8096e55a7b12d430a1e802103b3fc6ae357db konsole
+konsole-part 0:26.12.0-1.fc44.aarch64 729a0efa3fbfd5afe75b59d33d30a4f3f519ca4344bc116e8a7d117d9fc0ef4c konsole
 kpartx 0:0.13.1-1.fc44.aarch64 234b9e3a036a72e6e57f2a4629770b62653708a269d7b31c247bd90c50d6c6e9 device-mapper-multipath
 kpipewire 0:6.8.4-1.fc44.aarch64 26cb7054c7851aca8cd9d629a8719b7a43f50ecb219562ed5c05725ec106d9b4 kpipewire
-kpmcore 0:26.08.3-1.fc44.aarch64 1644726aef799f4f8e6d7716b9d7da07728f426b095aa2935e74caa03bf8e058 kpmcore
+kpmcore 0:26.12.0-1.fc44.aarch64 20f3115eff66a2a9c69b9c4648f2296aebc39d58add35d0edb3fb98850f0cf87 kpmcore
 kquickimageeditor-qt6 0:0.7.0-3.fc44.aarch64 00e3e9f2b863b04e20b6e4c43de63a9f1701ef5c012e96962e1d18a466907ab3 kquickimageeditor
 krb5-libs 0:1.22.3-1.fc44.aarch64 f86e235c8a6ac85be1c4051bfb727f755bf88bd76b8bfee35dcfe726950bc411 krb5
 kscreenlocker 0:6.8.4-1.fc44.aarch64 7ce2fbd01c2181f9913fed05a4bfe9ec36c2bc967d8d7e06141f040167026b6c kscreenlocker
@@ -381,7 +382,7 @@ kwayland 0:6.8.4-1.fc44.aarch64 dc62270762e8519f019202f03b03ad3e693d7052a6e067bc
 kwin 0:6.8.4-1.fc44.aarch64 f203214085aede8892379028a07de4d5993ebf8c29e358b455686eb28ad133ce kwin
 kwin-common 0:6.8.4-1.fc44.aarch64 108eb791cd51cdab22e6cee3b40017356f74d3efaa8a8bb9e67d54a35d9b322b kwin
 kwin-libs 0:6.8.4-1.fc44.aarch64 c31f840b5e5b24c5f08825b05c91dcdf2efc5bf1aaebb6634f57debcdbee1174 kwin
-kwrite 0:26.08.3-1.fc44.aarch64 6fa536d3110f24b942455a6d9fc0a9c8205577efe3fdfddaee5f40b71dd7304f kate
+kwrite 0:26.12.0-1.fc44.aarch64 84e7ec226ac07d53c0133cccb45eff1f7918014a72a2c401045084ab17c4ffb1 kate
 kwrited 0:6.8.4-1.fc44.aarch64 d12c7274f4baa08dae11c2c8164d54657612f330954b369b61e6945bc7e80e69 kwrited
 lame-libs 0:3.100-21.fc44.aarch64 8faf5392271ed96507dbbe27dbfeca8a5c3916090707b4730399eb9ce7735de7 lame
 layer-shell-qt 0:6.8.4-1.fc44.aarch64 edd83e254f8e33806c53faef0b39beecaf4cf58c94a41824dcd524832158afcd layer-shell-qt
@@ -496,8 +497,8 @@ libjxl 1:0.11.2-3.fc44.aarch64 0e72c65192d6faf030b1e9a4022fa2102754d67226e2123ef
 libkcapi 0:1.5.0-7.fc44.aarch64 0a2a3e06f3ad68d60580ecf5dc49cff6c89f4d54f691723571eb44221a0fd99d libkcapi
 libkcapi-hasher 0:1.5.0-7.fc44.aarch64 a394201f337f1348bd11182d4e9861bcfd158bec82a23f0dbbfc1430d3515560 libkcapi
 libkcapi-hmaccalc 0:1.5.0-7.fc44.aarch64 9c0e99ab3d5f460d56ca79e9129daa47b1b994498ff67a4141b9ef99beebd766 libkcapi
-libkdcraw 0:26.08.3-1.fc44.aarch64 8ab95c71672dacf23893b3e627ba88d9468cd3bea540cc2057527288805e24aa libkdcraw
-libkexiv2-qt6 0:26.08.3-1.fc44.aarch64 323498965c81b4e8b87becdd6480adfaf541946e2d485d866c3935e76202146b libkexiv2
+libkdcraw 0:26.12.0-1.fc44.aarch64 b11a8cf7d9f944db32059f68c2da9d96c4b51bbb9f1004702d05df91de3f0393 libkdcraw
+libkexiv2-qt6 0:26.12.0-1.fc44.aarch64 969cff3f08c58045b156026b5f36f26cdf49f5f808c24458f92caa6e454bc566 libkexiv2
 libksba 0:1.6.7-5.fc44.aarch64 60e5af8220de7b449a6fbcf86d67443dce44a5f370dc345194262097c8c00a27 libksba
 libkscreen 0:6.8.4-1.fc44.aarch64 fa50ce855cf4e4e911d61db46a40597d819508f1ee4a5884098dee3d9f4ec6b2 libkscreen
 libksysguard 0:6.8.4-1.fc44.aarch64 6218eec718870cef8239f0d3998ca7d0d7b8251ba556fc3310c2c2b2d8c261da libksysguard
@@ -668,9 +669,9 @@ ntfs-3g-libs 2:2026.2.25-1.fc44.aarch64 d32ac6797a77775d62ef443e660b70472151de05
 ntfsprogs 2:2026.2.25-1.fc44.aarch64 4902f9e12cff607a820b880f8eda2c823f8fb0b0a392a1c6ec6804308c839d1c ntfs-3g
 numactl-libs 0:2.0.19-4.fc44.aarch64 09bf10e5bd44ed65873b8c20e0e9d257772d39453d38ef162422b4e2c1400146 numactl
 ocean-sound-theme 0:6.8.4-1.fc44.noarch f188b2d9af64f832d75c6d7955fdf0c13f2947138d55383406d4fbc18fee9a12 ocean-sound-theme
-okular 0:26.08.3-1.fc44.aarch64 e31b76b5463807f7a6caaa193b86ed6cf94780764611f39c6f70a8834a37a53e okular
-okular-libs 0:26.08.3-1.fc44.aarch64 b7436d6a82eaf920f9040870acf1ee4fb885aa4f6632cf3ee056e08894128c47 okular
-okular-part 0:26.08.3-1.fc44.aarch64 e7f660ac46db90c5f635acc2cd22b9d9cb2d1f3c21305c4a7981deac58d96937 okular
+okular 0:26.12.0-1.fc44.aarch64 8a707e42c9c6ca1c270610a50eb811cc88b25e3c7c92601c31b3ba431f9a874a okular
+okular-libs 0:26.12.0-1.fc44.aarch64 ec27aaaf2f33e412e4891be7078284b65a5d8d5b540baf218fbed4a8942b3cef okular
+okular-part 0:26.12.0-1.fc44.aarch64 afae9264ecac6b0cb0fc7c8b8d59dee9e2f5fca3e348d1499beb9a484ee9d584 okular
 oniguruma 0:6.9.10-4.fc44.aarch64 62d59ac3ab1180d630b462016184d35494ccb510fc241721e892e43822c2732f oniguruma
 openapv-libs 0:1.1.3.0-1.fc44.aarch64 c18cffdc76ffbb2a2f31196a118bbdca8392377f37236630d1739a72ad8d3719 openapv
 opencore-amr 0:0.1.6-10.fc44.aarch64 e486f8251cf5ef46fbfa4f8dc9f3f743f5c68c2e77b2e93fc92bd6bb711c1002 opencore-amr
@@ -756,8 +757,6 @@ perl-overloading 0:0.02-525.fc44.noarch b259a748bf7604057e3afef0401d2881d7d33826
 perl-parent 1:0.244-521.fc44.noarch a8a05fad32039b86b093119d10c8d2e644948f2ab4b259bd8adfca835a154252 perl-parent
 perl-podlators 1:6.0.2-522.fc44.noarch 7a39e84ec4086da1b274a1e22736285f1c0ee962c15c75706124c5ac5ec94ec6 perl-podlators
 perl-vars 0:1.05-525.fc44.noarch 00b9cdf3896a00caaacfe4d1c65875affb62bd9f3f60b0adaf4c8ec0e1bcf8a2 perl
-phonon-common 0:4.12.0-11.fc44.noarch 06d97c3c926e42ade55b50e9e1a1b6eb25865177eed6e79f360d710a1611a6d7 phonon
-phonon-qt6 0:4.12.0-11.fc44.aarch64 055946c887e56feba7519ca186a3362d0fffba23b18b590dd76f3101bce0f4e7 phonon
 pinentry 0:1.3.2-3.fc44.aarch64 9ad310e1748202029de1bf0203e44a85872c3dc16a679e544cb6b8c8cb596a87 pinentry
 pinentry-gnome3 0:1.3.2-3.fc44.aarch64 d95c2c3daff0c711904ecd58fd68b7ac75c8f1a2d40b9c1dfd6dc3c2f7d1749a pinentry
 pipewire-libs 0:1.6.12-1.fc44.aarch64 fd3135608201e79b28f92a9b7febaa0a9096b8c4617fe3fb820f7e26894bb587 pipewire
@@ -811,7 +810,6 @@ psmisc 0:23.7-7.fc44.aarch64 0cafd3692e5377e91e3e26c8ca3f3432f684470774b8b1c6809
 publicsuffix-list-dafsa 0:20260116-1.fc44.noarch 90884464488a98f478d93c76b46e48400de7b2fdb0188ec61dc614def78c1f8b publicsuffix-list
 pugixml 0:1.16-1.fc44.aarch64 a139855a15e6b71ff16969cfa709a6daf7689b196492af9d210ff0f6a6b81e04 pugixml
 pulseaudio-libs 0:17.0-9.fc44.aarch64 9faed4908e930d3260484dd572d0592c00206b98a192400a44b3b47d63210421 pulseaudio
-pulseaudio-libs-glib2 0:17.0-9.fc44.aarch64 9d0f262454d2ac2f839696289dab392f86981c98ebb495e93ddd9f901344d4e7 pulseaudio
 pv 0:1.10.5-1.fc44.aarch64 eee7f13352b70ad7301e963967cc10960844e310e1eb1858b988e2834d51e6ea pv
 python-pip-wheel 0:26.0.1-3.fc44.noarch e9a4e974a23e196584716000c0d46a5462c14fd08c4038d2ee46c9b3bc5ac78f python-pip
 python3 0:3.14.10-2.fc44.aarch64 c1f5750edb04dc703e02a568068881fd183d3840cb9ff078a499000c7c7b39cd python3.14
@@ -876,8 +874,8 @@ samba-common 2:4.24.9-1.fc44.noarch be37704d6eaac2cf33f03415079b3d1b6c6ba2f69191
 samba-core-libs 2:4.24.9-1.fc44.aarch64 0fd17ea29e3256ce31b885c198116fae0ee97baf8207256009332379a10f069c samba
 samba-ndr-libs 2:4.24.9-1.fc44.aarch64 81e93f6d4f245dcf14685f206d8961de7addeee390d595e28eae493d93b5e064 samba
 sdbus-cpp 0:2.2.1-2.fc44.aarch64 d2cf0958195f61cd9a75c4aefbe6f667d4bd9e45da5ef2bf8d7c6c2da6c1c1ee sdbus-cpp
-sddm 0:0.21.0-13.zeeos1.fc44.aarch64 64a55d845902032e81842108795610497cfcbc43be08a9e11a7477ba36a81f14 sddm zeeos-rebuild
-sddm 0:0.21.0-13.zeeos1.fc44.src 5a3c43a21d5d907d7a3f98ea5b2a4bcb73f9906733d44b9c11fa0ba935d1fe12 sddm zeeos-rebuild-src
+sddm 0:0.21.0-13.zeeos1.fc44.aarch64 0db3dfa5a2c35cc3ab63609f3d9a8f8a488b1a479b53f6fc730e7c0fe1ce8785 sddm zeeos-rebuild
+sddm 0:0.21.0-13.zeeos1.fc44.src 725666e4855a40aabdef6b2cfda3d34ae0038db4aa7c35a46c30e278d4412f88 sddm zeeos-rebuild-src
 sddm-breeze 0:6.8.4-1.fc44.noarch 45859d9b32fcd12f05488dfa2a18a1318da1ff1756466cd64ceefafff6817ca8 plasma-desktop
 sddm-wayland-plasma 0:6.8.4-1.fc44.noarch 083ac1c3aefec496aa3199901cf8267d8930e0743e63210c8a3451d106de0b93 plasma-workspace
 sdl2-compat 0:2.32.74-1.fc44.aarch64 108880687764492ec4d4276d42e1359113d13e4d70051df510d96cf88f4c2244 sdl2-compat
@@ -947,8 +945,8 @@ userspace-rcu 0:0.15.6-1.fc44.aarch64 beab142209f298fa23a68a3817272a9a8b99be3c77
 util-linux 0:2.41.6-1.fc44.aarch64 97a1cd822faaf576cd9f6a97d261d22b344f7ba4f7b64aa2b89f0a9764d26612 util-linux
 util-linux-core 0:2.41.6-1.fc44.aarch64 251680593286ee1cf9384ecedffc538b55bb31f27331cf699a5297d32bbb22f5 util-linux
 vid.stab 0:1.1.1-8.fc44.aarch64 ba83d5887c77429b5c21c61e97d889aea8166aa1f46e559bb2780d2a20de8334 vid.stab
-vim-data 2:9.2.1302-3.fc44.noarch 94928b24d9917fc346361883c75d18adc9d1d2071bf9c5343ad11cdfa32ab5ce vim
-vim-minimal 2:9.2.1302-3.fc44.aarch64 1dd21700e502a099c351cc9eb4ac12c99c3a5705c90d0b0b212672437439ffae vim
+vim-data 2:9.2.1514-1.fc44.noarch e211548187f12a66abb14d020bc74eeff1873e0de4dcf380095795eb32a05a59 vim
+vim-minimal 2:9.2.1514-1.fc44.aarch64 90e4a41cbc051eec484bf86f9439655774727c55179d9acb0b9dd1580909debf vim
 vo-amrwbenc 0:0.1.3-24.fc44.aarch64 b24d18da69d6e3e62f64473fbdeca2b4067d6eea987946728c66dc4f2f355f9f vo-amrwbenc
 vulkan-loader 0:1.4.341.0-1.fc44.aarch64 239a910999eac316251e43873c54f1b8cc0bee377350cf8e815368136f833f78 vulkan-loader
 webrtc-audio-processing 0:2.1-5.fc44.aarch64 21fa51e521048a9dfecfe64ac118cf8d366fc43d447049d5016d341c67aca2a9 webrtc-audio-processing
@@ -981,8 +979,8 @@ xz 1:5.8.2-2.fc44.aarch64 0be29420cb9b468bb7ccc2fd31ef6275c9e4e92bc49ec607124ea7
 xz-libs 1:5.8.2-2.fc44.aarch64 8710ede1d6ac25e721d7fc6eb6758727f32710fb2ad059384c47b17876762939 xz
 yaml-cpp 0:0.8.0-5.fc44.aarch64 b3e24349d4e0e011790da537abb8f3a02cd6e463112e59fc6a6979ed4666eb94 yaml-cpp
 zchunk-libs 0:1.5.4-1.fc44.aarch64 e1dc7024458e70e6e3ef8a5b61477e0c3f3dce8450e5aa59278d55c4ed0ba86d zchunk
-zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.aarch64 f86faa5f20a0cb27aa05b71184f2e16bc2a4bc6f8faf1e036e1218e146271293 zeeos-calamares-zee-summary zeeos-rebuild
-zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.src 45c1687aabbcfab559a0b47a3200a2ae162208fc1cb28cec553a76fecef10d40 zeeos-calamares-zee-summary zeeos-rebuild-src
+zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.aarch64 2904dfc1c82a54e102c632c22ead3255b48b4a61d0502ba16d16658c91d4514d zeeos-calamares-zee-summary zeeos-rebuild
+zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.src 2f85e7979b855267ebac1883f5d3120384ab4ef8e054d350090d1318c9e42914 zeeos-calamares-zee-summary zeeos-rebuild-src
 zeromq 0:4.3.5-22.fc43.aarch64 2fcc1a278f217897f69f5527694e91a86cbfddc73159db928963ed0aa7608811 zeromq
 zimg 0:3.0.6-3.fc44.aarch64 ae0fec6e1a5a6228d89f6da30b06b428a182ac3894247914c874665c11efd0fd zimg
 zix 0:0.8.0-2.fc44.aarch64 7a4d9d99c16a583fe894ea99863a6c4511013f46da108048048aa4ca4dd0228e zix
