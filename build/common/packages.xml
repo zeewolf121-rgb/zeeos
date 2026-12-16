@@ -15,7 +15,7 @@
   <package name="coreutils"/>
   <package name="dnf5"/>
   <package name="dracut-config-generic"/>
-  <package name="fedora-release-identity-basic"/>
+  <package name="zeeos-release"/>
   <package name="glibc-langpack-en"/>
   <package name="iproute"/>
   <package name="kernel"/>

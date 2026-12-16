@@ -76,7 +76,7 @@
   <packages type="bootstrap">
     <package name="filesystem"/>
     <package name="glibc-minimal-langpack"/>
-    <package name="fedora-release-identity-basic"/>
+    <package name="zeeos-release"/>
     <package name="fedora-gpg-keys"/>
     <package name="fedora-repos"/>
   </packages>
