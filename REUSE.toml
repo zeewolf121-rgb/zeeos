@@ -54,3 +54,11 @@ path = ["build/**", "vm/**", "tests/**", "installer/**", "desktop/**", "security
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 ZeeOS contributors"
 SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# fedora-release-common 44-19's systemd presets, dnf5 defaults and license, copied verbatim into the
+# zeeos-release package (ADR-0014 Decision 5, #328).
+[[annotations]]
+path = ["build/rpms/zeeos-release/zeeos-release-src/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2014 Fedora Project Authors"
+SPDX-License-Identifier = "MIT"

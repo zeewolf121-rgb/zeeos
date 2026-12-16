@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# ZeeOS OS identity (ADR-0014 Decision 5, #328): a ZeeOS-authored release package built from this
+# repository, not a rebuild of a Fedora SRPM. build/rpms/build.sh tars SOURCE_DIR deterministically as
+# Source0. No AFTER: it compiles nothing and needs no other ZeeOS rebuild.
+SOURCE_DIR=build/rpms/zeeos-release/zeeos-release-src
+SOURCE_TARBALL=zeeos-release-src.tar.gz

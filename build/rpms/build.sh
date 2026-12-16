@@ -76,6 +76,10 @@ for n in "${names[@]}"; do
     rpms_make_tarball "$SOURCE_DIR" "$top/SOURCES/$SOURCE_TARBALL" "$SOURCE_DATE_EPOCH"
     # BuildRequires come from the ZeeOS rebuilds made above: the spec pins calamares-devel to the exact
     # zeeos NEVRA, so Fedora's build cannot satisfy it. The local repo is only used for this builddep.
+    # A package with no AFTER (zeeos-release) compiles against nothing of ours: plain builddep.
+    if [[ -z "$AFTER" ]]; then
+      dnf5 -y builddep "$spec"
+    else
     [[ -n "$(find "$out/zeeos" -name 'calamares-devel-*.zeeos*.rpm' 2>/dev/null)" ]] \
       || { echo "build/rpms/$n needs the ZeeOS calamares-devel in $out/zeeos: build ${AFTER:-calamares} first" >&2; exit 1; }
     createrepo_c --quiet "$out/zeeos"
@@ -85,6 +89,7 @@ for n in "${names[@]}"; do
       [[ "$(rpm -q --qf '%{RELEASE}' "$p")" == *zeeos* ]] \
         || { echo "$p in the build root is not the ZeeOS rebuild" >&2; exit 1; }
     done
+    fi
   else
     rpms_load_source "$n"
     sha="$(rpms_download_srpm "$work/dl")"
