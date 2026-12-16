@@ -556,7 +556,7 @@ libksba 0:1.6.7-5.fc44.x86_64
 liblastlog2 0:2.41.6-1.fc44.x86_64
 liblc3 0:1.1.3-7.fc44.x86_64
 libldac 0:2.0.2.3-19.fc44.x86_64
-libldb 2:4.24.9-1.fc44.x86_64
+libldb 2:4.24.10-1.fc44.x86_64
 liblerc 0:4.3.0-1.fc44.x86_64
 liblqr-1 0:0.4.2-29.fc44.x86_64
 libmodplug 1:0.8.9.0-29.fc44.x86_64
@@ -609,7 +609,7 @@ libsemanage 0:3.11-1.fc44.x86_64
 libsepol 0:3.11-1.fc44.x86_64
 libshaderc 0:2026.1-1.fc44.x86_64
 libsmartcols 0:2.41.6-1.fc44.x86_64
-libsmbclient 2:4.24.9-1.fc44.x86_64
+libsmbclient 2:4.24.10-1.fc44.x86_64
 libsndfile 0:1.2.2-11.fc44.x86_64
 libsodium 0:1.0.22-1.fc44.x86_64
 libsolv 0:0.7.40-1.fc44.x86_64
@@ -659,7 +659,7 @@ libwayland-client 0:1.26.0-1.fc44.x86_64
 libwayland-cursor 0:1.26.0-1.fc44.x86_64
 libwayland-egl 0:1.26.0-1.fc44.x86_64
 libwayland-server 0:1.26.0-1.fc44.x86_64
-libwbclient 2:4.24.9-1.fc44.x86_64
+libwbclient 2:4.24.10-1.fc44.x86_64
 libwebp 0:1.6.0-3.fc44.x86_64
 libwmf-lite 0:0.2.17-1.fc44.x86_64
 libxcb 0:1.17.0-7.fc44.x86_64
@@ -971,10 +971,10 @@ rpm-sign-libs 0:6.0.2-1.fc44.x86_64
 rsync 0:3.5.1-1.fc44.x86_64
 rtkit 0:0.11-70.fc44.x86_64
 rust-srpm-macros 0:28.5-1.fc44.noarch
-samba-client-libs 2:4.24.9-1.fc44.x86_64
-samba-common 2:4.24.9-1.fc44.noarch
-samba-core-libs 2:4.24.9-1.fc44.x86_64
-samba-ndr-libs 2:4.24.9-1.fc44.x86_64
+samba-client-libs 2:4.24.10-1.fc44.x86_64
+samba-common 2:4.24.10-1.fc44.noarch
+samba-core-libs 2:4.24.10-1.fc44.x86_64
+samba-ndr-libs 2:4.24.10-1.fc44.x86_64
 screen 0:5.0.1-6.fc44.x86_64
 sdbus-cpp 0:2.2.1-2.fc44.x86_64
 sdl2-compat 0:2.32.74-1.fc44.x86_64
