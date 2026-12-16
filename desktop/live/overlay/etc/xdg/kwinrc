@@ -12,3 +12,11 @@ fadeEnabled=true
 [Effect-blur]
 BlurStrength=8
 NoiseStrength=4
+
+# No on-screen keyboard at login (#330/#336). plasma-keyboard is a hard dependency of plasma-workspace,
+# so it stays installed, but KWin only starts the input method named here. Unset, it ran in every session
+# at ~265 MB (x86_64) / ~316 MB (aarch64) RSS and put the aarch64 live session over the 1.2 GB idle-RAM
+# limit (MISSION section 6). Users turn it on in System Settings > Keyboard > Virtual Keyboard, which
+# writes their own kwinrc and overrides this.
+[Wayland]
+InputMethod=
