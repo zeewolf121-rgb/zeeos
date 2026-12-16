@@ -11,7 +11,7 @@
 
 Name:           zeeos-release
 Version:        1.0
-Release:        1%{?dist}
+Release:        1.zeeos1%{?dist}
 Summary:        ZeeOS release files
 License:        MIT
 URL:            https://github.com/zeewolf121-rgb/zeeos
@@ -121,5 +121,5 @@ grep -qx 'enable plasma-setup.service' %{buildroot}%{_prefix}/lib/systemd/system
 %{_datadir}/dnf5/libdnf.conf.d/20-fedora-defaults.conf
 
 %changelog
-* Wed Dec 16 2026 ZeeOS contributors - 1.0-1
+* Wed Dec 16 2026 ZeeOS contributors - 1.0-1.zeeos1
 - ZeeOS identity (ADR-0014 Decision 5); presets and dnf5 defaults from fedora-release-common 44-19
