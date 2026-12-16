@@ -1,0 +1,8 @@
+[    0.000000] secureboot: Secure boot enabled
+ZEEOS_BRANDING_CHECK
+ZEEOS_FIRSTRUN_CHECK
+ZEEOS_BOOTMENU zeeos=1 windows=0 default=ZeeOS timeout=5
+ZEEOS_ROOTFS fstype=btrfs luks=0
+ZEEOS_DESKTOP_READY
+ZEEOS_BRANDING_FAIL os-release: NAME is Fedora Linux, want ZeeOS
+ZEEOS_FIRSTRUN_OK layout=hybrid theme=dark accent=#3584e4 privacy=default

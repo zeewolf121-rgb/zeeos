@@ -1,0 +1,5 @@
+[    0.000000] secureboot: Secure boot enabled
+ZEEOS_BRANDING_CHECK
+ZEEOS_BRANDING_FAIL sddm: Current= is breeze, want zeeos
+ZEEOS_INSTALL_START case=erase
+ZEEOS_INSTALL_DONE case=erase
