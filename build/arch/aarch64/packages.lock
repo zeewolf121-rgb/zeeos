@@ -3,8 +3,8 @@
 # Columns: name epoch:version-release.arch sha256 source-rpm-name [origin: zeeos-rebuild | zeeos-rebuild-src]
 # release=44
 # arch=aarch64
-# resolved=2026-12-16T16:13:54Z
-# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-aarch64@sha256:6730aee630686f96145547464fa0fed8f66b8040203cb9d957228f4be230107b
+# resolved=2026-12-17T10:46:44Z
+# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-aarch64@sha256:8d12810e6ae06efa9015b6f4d422042024bda39ba3b1981a3043bf69b4f088a2
 # oem-only=dracut-kiwi-oem-repart 0:11.1.31-1.fc44.noarch
 # oem-only=plasma-setup 0:6.8.4-1.fc44.aarch64
 7zip 0:26.06-1.fc44.aarch64 8339b8df9b79c3215391b7e13c6e2242b81c815b479923d22f84dd2d45cd382c 7zip
@@ -62,9 +62,9 @@ bzip2-libs 0:1.0.8-23.fc44.aarch64 6871bba7501f21e96ce6b4baf39ca9eaa457e74336f32
 ca-certificates 0:2026.2.92_v9.0.319-2.fc44.noarch ce1202707eb5df4bb506202c94f4fdc948a51ab044e7f7ead3ddd5e54dd8bde5 ca-certificates
 cairo 0:1.18.6-1.fc44.aarch64 466633fe2f7b75546071380cca5d2f16d10125ef80026621be3ec438ae30e84e cairo
 cairo-gobject 0:1.18.6-1.fc44.aarch64 85800ee3b84520056c789fdae41b6ef0afe30a2bffdbd5430c3a592a738a768b cairo
-calamares 0:3.3.14-5.zeeos1.fc44.aarch64 0df2e63af3d7fbda10786aef3bc0517277feec942cdc064324b174cd8753a539 calamares zeeos-rebuild
-calamares 0:3.3.14-5.zeeos1.fc44.src 61dec4488365e06bd4d9449c104dde998aba24a29ea521eaf7a433c6e661efb8 calamares zeeos-rebuild-src
-calamares-libs 0:3.3.14-5.zeeos1.fc44.aarch64 497490c271a32d42051136b0be6f30215a75dfa462efa042331ea57f89777a37 calamares zeeos-rebuild
+calamares 0:3.3.14-5.zeeos1.fc44.aarch64 90dd014634f11558e64b39a125a1733209e8de32c83e76a18f26974a0e498260 calamares zeeos-rebuild
+calamares 0:3.3.14-5.zeeos1.fc44.src e8c3db181f25f14b9d8c53dc259981c78189b087f448b13ed7a39277f7d799a4 calamares zeeos-rebuild-src
+calamares-libs 0:3.3.14-5.zeeos1.fc44.aarch64 97fefabb17f4a05b02296071fe102da10831062038a128c25d57fdba8c9068f6 calamares zeeos-rebuild
 cdparanoia-libs 0:10.2-50.fc44.aarch64 b9438205664c985df6d80f8076dad618666cd5ae051353ccd40d91d1bb720f4a cdparanoia
 cfitsio 0:4.6.3-2.fc44.aarch64 50e26e01bce7779a5bb2365644fee7874b05a05f3489475709daf1df291e2ac2 cfitsio
 checkpolicy 0:3.11-1.fc44.aarch64 a60f9e54867c836ee5a00bb62c514fb191999e1b7b649f375149809a4a8a4768 checkpolicy
@@ -105,8 +105,8 @@ device-mapper-persistent-data 0:1.3.4-1.fc44.aarch64 8574711acaf60fc711a16e0f6ac
 dialog 0:1.3-57.20250116.fc44.aarch64 85e3a9c2374a44b0ae434fb86fb1288e3a690f4f5d4a8b251ee85a88161f1e18 dialog
 diffutils 0:3.12-5.fc44.aarch64 12df6c24339f01dcb4670d492af2ee46e82ad141bdb316ad798953f138c44df7 diffutils
 djvulibre-libs 0:3.5.30-1.fc44.aarch64 65b397cf886ffcdf8e61254bcb6206cc58218138c5f7f49fbf761accce5154d5 djvulibre
-dnf5 0:5.4.9.0-1.fc44.aarch64 08b6db18f422c79bf6c9cfadc9bea39d74852d821c28d17cc6ea15ef93bd5964 dnf5
-dnf5-plugin-automatic 0:5.4.9.0-1.fc44.aarch64 f2c8afc0c0477c0bbd6add9db9ba65e45663c90c9c2eeb2ad7824e14b0c799a2 dnf5
+dnf5 0:5.4.10.0-1.fc44.aarch64 d9c1bc90d0ed8c039484bf8dbc43d867bcf7e894e7a7c1ee095f0c5292177fd1 dnf5
+dnf5-plugin-automatic 0:5.4.10.0-1.fc44.aarch64 5c267051dd60b8a46056cfcd2893aef0b7f7b3f7aa4924d2958b030439a28f0f dnf5
 docbook-dtds 0:1.0-91.fc44.noarch d1e30aff11533e3043dbc328fedf21703a7795fb489b195af0405be40183bdf1 docbook-dtds
 docbook-style-xsl 0:1.79.2-27.fc44.noarch c75f2b97155fb2c2ef303af546c0e6396597237dc20b98c6425f99647dc17bea docbook-style-xsl
 dolphin 0:26.12.0-1.fc44.aarch64 aab91394dc1b8aab3504164730def07aee5c6542840076a7628e898bc90cd858 dolphin
@@ -179,11 +179,11 @@ giflib 0:6.1.3-2.fc44.aarch64 2510a550e4a9ece05bb38201a5470f4910e6d3794afb019949
 git-core 0:2.56.1-1.fc44.aarch64 96818985028500a2cbfac2c42bbf517e20347bfc66609952aa7975ce5cdb4abf git
 glib-networking 0:2.80.1-8.fc44.aarch64 b4deda39998d1525ed9633485a6e843287f57201b855196fcf0a6ad3221c32b8 glib-networking
 glib2 0:2.88.4-1.fc44.aarch64 d0071970d49f7a5851f4e4b828c316cd14f5ee9e3d0aa9de5e5e504c9d0e1c5d glib2
-glibc 0:2.43-9.fc44.aarch64 e650d99736f270179024cbf73bb603613a5e79f44e1c57779cb098c9dc3fb343 glibc
-glibc-common 0:2.43-9.fc44.aarch64 0db971a6145b9fa8a6ddc3809df08fed872aeaf7303a0b838f0a5039268e4892 glibc
-glibc-gconv-extra 0:2.43-9.fc44.aarch64 6e79333db969927384e52a8e9f6c2082f761d3b4c9a5e7b1e7031dbd47bb2f1e glibc
-glibc-langpack-en 0:2.43-9.fc44.aarch64 4b2940b118fa1d711e1bc5e17722d45070ff5f8bf039da453ec090b4601f0289 glibc
-glibc-minimal-langpack 0:2.43-9.fc44.aarch64 4bb4f0df14eb7150b53bde7045b062fc8944af576e0de00b34024c1d84fece0a glibc
+glibc 0:2.43-10.fc44.aarch64 509bd635d5f3a0feb9cc03609f9b5929d6e28a8fb1d668400e82d39b9b9b9878 glibc
+glibc-common 0:2.43-10.fc44.aarch64 71719e13c2f59e1dc07b2eb16704e577a0f9199e04b6b8cea6bf5ef09cac2c80 glibc
+glibc-gconv-extra 0:2.43-10.fc44.aarch64 67920e6f945171e77c75f924b8b65550c85cbe9efc3124500452f3f4a3da6ef4 glibc
+glibc-langpack-en 0:2.43-10.fc44.aarch64 0689749cf2ba0405a8cd2cccbf13259033d55650398d811ab77798f0401cf3ff glibc
+glibc-minimal-langpack 0:2.43-10.fc44.aarch64 df87d55491545a369a660673949bbafd8745309ceb513152972c1201f92247cb glibc
 glx-utils 0:9.0.0-11.fc44.aarch64 11e85732e87c1ea98175a98b309a24388e420163be502b469fe156c5e3fb563b mesa-demos
 glycin-libs 0:2.1.5-1.fc44.aarch64 2e3024a87db597d8edfc8713a8d45d476bcff11aaea2b5c67aaae04a1c9e3706 glycin
 glycin-loaders 0:2.1.5-1.fc44.aarch64 d9503b29527bf715e925b29076431801d0adeeabc5e3fd6b567b9371e957f1ae glycin
@@ -449,8 +449,8 @@ libdecor 0:0.2.5-2.fc44.aarch64 6ee203b095ee00f91ee59c162e0e294efdba0d8d1eb1bf2b
 libdeflate 0:1.27-1.fc44.aarch64 f5736fff3dda88da8c106f18c1913b1d30f848c59aefa95781474cf2f9d4292b libdeflate
 libdisplay-info 0:0.3.0-1.fc44.aarch64 52263f21eada4592a7390b3b0928fca34e8b482d6be31fdff9c5c3e4aec6f5e7 libdisplay-info
 libdmtx 0:0.7.8-3.fc44.aarch64 c5168da0c7c8bfa5e90b4ccb0b98be1c775b329317586b18f192bbed1ce0b3bb libdmtx
-libdnf5 0:5.4.9.0-1.fc44.aarch64 fe58f4447f239f605535e163154fd556681c61ebb210b92bfc016e616108744c dnf5
-libdnf5-cli 0:5.4.9.0-1.fc44.aarch64 f150de46315d8f97c36c52e7b90d37a0049d4bbdf98bd82d16c37eb0bd7f9fb5 dnf5
+libdnf5 0:5.4.10.0-1.fc44.aarch64 b0c8694acbaed8e3acfb674d7efa6b380c01304c348c05e1213ea37a563ae547 dnf5
+libdnf5-cli 0:5.4.10.0-1.fc44.aarch64 ce230637ecd8c5baf739e9870f7330cf73af804bceaed951ff9ab36f4d565559 dnf5
 libdovi 0:3.3.2-3.fc44.aarch64 2a9d4959a665b38ea6386e17637dccc3e7f1d6eec996fb5c47a38f89f8d8adc1 rust-dolby_vision
 libdrm 0:2.4.134-1.fc44.aarch64 2870750d5d54b8013d8a376d9810ce665c541b6241c0cfa12288ec118dde1991 libdrm
 libdvdnav 0:7.0.0-1.fc44.aarch64 8e2c155d21bddbebc81bcc1d9522f3e2ce13afc51fae7b09b55c10a59a800fe7 libdvdnav
@@ -792,9 +792,9 @@ plymouth-plugin-script 0:24.004.60-24.fc44.aarch64 fa403d2296700853cd30eeaeb9fb3
 plymouth-scripts 0:24.004.60-24.fc44.aarch64 a74a3ce72076ba22a589b00429c875cb767f120ed997c092d02cf9f612035d73 plymouth
 policycoreutils 0:3.11-2.fc44.aarch64 27bb3cb0f6bd66bece4409f4a5518f15bac8152ebd0ab35e57d4d3e50c718cd0 policycoreutils
 policycoreutils-python-utils 0:3.11-2.fc44.noarch 793e8facc2cf8b52373d0dfe2697e4ec98b7a0ac859342abbf60aff4f83a4f43 policycoreutils
-polkit 0:127-2.fc44.2.aarch64 c9d319e7bb6ccd64380fae6d297be0045a4b11fe0444e72a46f5322fdcc1163b polkit
+polkit 0:127-2.fc44.3.aarch64 ae53a2c004a7ad5e45a4ee79d6bfb86f8fe11e6edbf0e2659e68c8650bc75057 polkit
 polkit-kde 0:6.8.4-1.fc44.aarch64 f410739dfca79b2add13701da34e3b80e268da3cda99fe6be8cbed42ff597052 polkit-kde
-polkit-libs 0:127-2.fc44.2.aarch64 3d925eebf49e712ca1c784752f3af89cf0325ba30f85e31d11c0e3d283c96d05 polkit
+polkit-libs 0:127-2.fc44.3.aarch64 76c37e421c2a5caf706004f2a4debf5d6518c6583e978da88c3a3ae8599e760b polkit
 polkit-qt6-1 0:0.201.1-1.fc44.aarch64 09808dcfd58ef1721ea221a80536aef498ad620be390cd19cb472b98bff49b86 polkit-qt-1
 poly2tri 0:0.0^20130501hg26242d0aa7b8-7.fc44.aarch64 fa74275a30c43bc9217c02a5a1d03befa02c51ad20ed527aa231dd8fd6401c67 poly2tri
 poppler 0:26.01.0-6.fc44.aarch64 314cb86d2f9f9a5ae380c8a2f2ae415ba59856082d0cdc732138182b2e01a236 poppler
@@ -809,7 +809,7 @@ pugixml 0:1.16-1.fc44.aarch64 a139855a15e6b71ff16969cfa709a6daf7689b196492af9d21
 pulseaudio-libs 0:17.0-9.fc44.aarch64 9faed4908e930d3260484dd572d0592c00206b98a192400a44b3b47d63210421 pulseaudio
 pv 0:1.10.5-1.fc44.aarch64 eee7f13352b70ad7301e963967cc10960844e310e1eb1858b988e2834d51e6ea pv
 python-pip-wheel 0:26.0.1-3.fc44.noarch e9a4e974a23e196584716000c0d46a5462c14fd08c4038d2ee46c9b3bc5ac78f python-pip
-python3 0:3.14.10-2.fc44.aarch64 c1f5750edb04dc703e02a568068881fd183d3840cb9ff078a499000c7c7b39cd python3.14
+python3 0:3.14.11-1.fc44.aarch64 27d27b549bd57437045596c4b074a502173ae505fab19619baea8fda4affec0b python3.14
 python3-audit 0:4.2.2-2.fc44.aarch64 a83598401602c05ba2238fe38ef99f20a7655e2a1414fd4f50ab37ff369959b7 audit
 python3-cairo 0:1.28.0-5.fc44.aarch64 560ba4b26f93481bdff93b7ae3b9a654cca74b667c7a8a3044b57b8e4c0d720d pycairo
 python3-dbus 0:1.4.0-9.fc44.aarch64 c1fed50171eb257430139d68ff837951e1e128a6e612a6fc4823f7035a7051d9 dbus-python
@@ -817,7 +817,7 @@ python3-distro 0:1.9.0-11.fc44.noarch 13688a0bf455806adc380cdb19d09a061c799f4828
 python3-firewall 0:2.4.4-1.fc44.noarch 8ace10d21b644aacf0f988f8e501cd31183c25eb894da42b90817366490c4210 firewalld
 python3-gobject 0:3.56.3-1.fc44.aarch64 ebfcfe231eda4d7c48e915add484232b570d5237174f2d1ad7f3a878d1c1fbf9 pygobject3
 python3-gobject-base 0:3.56.3-1.fc44.aarch64 160a8793795b9861d449bfcd8ffae4408b3fb3bb580f3a35b8b67723fd507199 pygobject3
-python3-libs 0:3.14.10-2.fc44.aarch64 f01dab441bb8c3c87414ce22490bd4e0bed9a18f86b5e84489c69514bc64d39b python3.14
+python3-libs 0:3.14.11-1.fc44.aarch64 29412dcea694819210f7cfeb826217831c02ac85e3cbab9224864b157ea52490 python3.14
 python3-libselinux 0:3.11-2.fc44.aarch64 8c328b04d97adfc72396b373b1c950db10a4946d43acd6186fae29df89adeb58 libselinux
 python3-libsemanage 0:3.11-1.fc44.aarch64 5768bd54f33da7c2a7a42bb3b81176baa8441750eeace6137ac2651bc3bcd366 libsemanage
 python3-nftables 1:1.1.6-2.fc44.noarch 433bf7aa4fdbfc4cf2415ecbb3d7fa857f13ddace40d581b871a96231a8ae98a nftables
@@ -871,8 +871,8 @@ samba-common 2:4.24.10-1.fc44.noarch e87411d9d38fadd932ccb9a89b1d61643531a1b5f0b
 samba-core-libs 2:4.24.10-1.fc44.aarch64 149030809800ef3393c18c23951ea355fe2ae5e42c220c2e758a5baad1c96c6d samba
 samba-ndr-libs 2:4.24.10-1.fc44.aarch64 a2245427522928257bc9d558e9a7dd395ed8accea53b549591eda0c47cd3ede8 samba
 sdbus-cpp 0:2.2.1-2.fc44.aarch64 d2cf0958195f61cd9a75c4aefbe6f667d4bd9e45da5ef2bf8d7c6c2da6c1c1ee sdbus-cpp
-sddm 0:0.21.0-13.zeeos1.fc44.aarch64 618dffc7e69f01529cb46d89bb56b0afeec0037c493d23fef51cb506f7a59910 sddm zeeos-rebuild
-sddm 0:0.21.0-13.zeeos1.fc44.src a91796e0957d891fff216eaf9071ed9ccbdab3d710b81ba0ff6d4a2a874d8322 sddm zeeos-rebuild-src
+sddm 0:0.21.0-13.zeeos1.fc44.aarch64 7fe720a72990c76624ea9daa4c31db744f4cf4766e39526c40d0941cf67806b5 sddm zeeos-rebuild
+sddm 0:0.21.0-13.zeeos1.fc44.src 23ff90d653f2c6ccf038deed7554085558b46a4597e97a264da2681e506b22be sddm zeeos-rebuild-src
 sddm-breeze 0:6.8.4-1.fc44.noarch 45859d9b32fcd12f05488dfa2a18a1318da1ff1756466cd64ceefafff6817ca8 plasma-desktop
 sddm-wayland-plasma 0:6.8.4-1.fc44.noarch 083ac1c3aefec496aa3199901cf8267d8930e0743e63210c8a3451d106de0b93 plasma-workspace
 sdl2-compat 0:2.32.74-1.fc44.aarch64 108880687764492ec4d4276d42e1359113d13e4d70051df510d96cf88f4c2244 sdl2-compat
@@ -976,10 +976,10 @@ xz 1:5.8.2-2.fc44.aarch64 0be29420cb9b468bb7ccc2fd31ef6275c9e4e92bc49ec607124ea7
 xz-libs 1:5.8.2-2.fc44.aarch64 8710ede1d6ac25e721d7fc6eb6758727f32710fb2ad059384c47b17876762939 xz
 yaml-cpp 0:0.8.0-5.fc44.aarch64 b3e24349d4e0e011790da537abb8f3a02cd6e463112e59fc6a6979ed4666eb94 yaml-cpp
 zchunk-libs 0:1.5.4-1.fc44.aarch64 e1dc7024458e70e6e3ef8a5b61477e0c3f3dce8450e5aa59278d55c4ed0ba86d zchunk
-zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.aarch64 f8112c872b873aa0536b1e6f4cbfa489b0727f9a222523fbf8959010368b3ac3 zeeos-calamares-zee-summary zeeos-rebuild
-zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.src 1bce1d4c5a6a502946b54d53d5f2eb61310b0d3290a2c6001ab78a65b9c95dec zeeos-calamares-zee-summary zeeos-rebuild-src
-zeeos-release 0:1.0-1.zeeos1.fc44.noarch 194530bf4942e7a5bcd454868fd439c2103032a42659b9d48b7579736e34f508 zeeos-release zeeos-rebuild
-zeeos-release 0:1.0-1.zeeos1.fc44.src 986eecbd90469db0d4c460d4c0fdc82de7a2c77621401923e6adad3bb5310c0c zeeos-release zeeos-rebuild-src
+zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.aarch64 877faa18ba6c6cd6b3e707e09eaec6f5a312104eec73afd35b2d3feed7b92b4a zeeos-calamares-zee-summary zeeos-rebuild
+zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.src bf637ef3e138cf97b13af541a46addeb348267e356084c0fc28816b2a2a42d65 zeeos-calamares-zee-summary zeeos-rebuild-src
+zeeos-release 0:1.0-1.zeeos1.fc44.noarch c816b7256a398c0eadd4171be771b6e485b6b0f01daa8ff65776712b352b38f6 zeeos-release zeeos-rebuild
+zeeos-release 0:1.0-1.zeeos1.fc44.src 43057e521cb8195559bfd9adbf5fa8e12fee75ac13f187fba2955fd0d61e4aa2 zeeos-release zeeos-rebuild-src
 zeromq 0:4.3.5-22.fc43.aarch64 2fcc1a278f217897f69f5527694e91a86cbfddc73159db928963ed0aa7608811 zeromq
 zimg 0:3.0.6-3.fc44.aarch64 ae0fec6e1a5a6228d89f6da30b06b428a182ac3894247914c874665c11efd0fd zimg
 zix 0:0.8.0-2.fc44.aarch64 7a4d9d99c16a583fe894ea99863a6c4511013f46da108048048aa4ca4dd0228e zix
