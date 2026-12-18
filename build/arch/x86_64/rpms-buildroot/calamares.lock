@@ -2,7 +2,7 @@
 # rpm -qa of the build container while building calamares on x86_64 (written by build/rpms/build.sh).
 ModemManager-glib 0:1.24.2-3.fc44.x86_64
 R-srpm-macros 0:1.3.7-2.fc44.noarch
-SDL3 0:3.4.20-1.fc44.x86_64
+SDL3 0:3.4.22-1.fc44.x86_64
 abattis-cantarell-vf-fonts 0:0.301-17.fc44.noarch
 abseil-cpp 0:20260107.1-1.fc44.x86_64
 add-determinism 0:0.7.3-2.fc44.x86_64
@@ -693,13 +693,13 @@ ngtcp2-crypto-ossl 0:1.22.1-1.fc44.x86_64
 nilfs-utils 0:2.2.11-8.fc44.x86_64
 ninja-build 0:1.13.2-2.fc44.x86_64
 npth 0:1.8-4.fc44.x86_64
-nspr 0:4.41.0-1.fc44.x86_64
-nss 0:3.134.0-1.fc44.x86_64
+nspr 0:4.41.0-2.fc44.x86_64
+nss 0:3.135.0-1.fc44.x86_64
 nss-mdns 0:0.15.1-28.fc44.x86_64
-nss-softokn 0:3.134.0-1.fc44.x86_64
-nss-softokn-freebl 0:3.134.0-1.fc44.x86_64
-nss-sysinit 0:3.134.0-1.fc44.x86_64
-nss-util 0:3.134.0-1.fc44.x86_64
+nss-softokn 0:3.135.0-1.fc44.x86_64
+nss-softokn-freebl 0:3.135.0-1.fc44.x86_64
+nss-sysinit 0:3.135.0-1.fc44.x86_64
+nss-util 0:3.135.0-1.fc44.x86_64
 ntfs-3g 2:2026.2.25-1.fc44.x86_64
 ntfs-3g-libs 2:2026.2.25-1.fc44.x86_64
 ntfs-3g-system-compression 0:1.1-2.fc44.x86_64
