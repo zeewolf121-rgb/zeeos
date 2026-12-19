@@ -3,13 +3,13 @@
 # Columns: name epoch:version-release.arch sha256 source-rpm-name [origin: zeeos-rebuild | zeeos-rebuild-src]
 # release=44
 # arch=x86_64
-# resolved=2026-12-18T10:17:47Z
-# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-x86_64@sha256:59ab3c4fc1ae6c794f77d9fba0dd60d3442539c2352354982bbb4a64a30ed067
+# resolved=2026-12-19T09:52:58Z
+# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-x86_64@sha256:72191ee98fe317376b14f139177dac5ebff70d2166c418d24ce2b3a8d91fbb92
 7zip 0:26.06-1.fc44.x86_64 aa14b4673af6ebde638e372747fb7874f0c161fa1e9a71f481502a3bbd2e3123 7zip
 LibRaw 0:0.22.3-1.fc44.x86_64 2cff60fdf2a9ccb9ca0b5cab971927887beb199f23533908d5b1a82eb94083cc LibRaw
 ModemManager-glib 0:1.24.2-3.fc44.x86_64 7b0dbb4b78031a2434480c1b391711e578579b616c184095e2dc2d032f22261b ModemManager
-NetworkManager 1:1.56.1-2.fc44.x86_64 8ccdaa8da6ab019fe629bd492ad12c88bb0157608908c3e98f1008f2186a5b62 NetworkManager
-NetworkManager-libnm 1:1.56.1-2.fc44.x86_64 fdac14ad1ce2d8d05fd134d89fe703b555232adb14296a879fad91564ad39daf NetworkManager
+NetworkManager 1:1.56.1-3.fc44.x86_64 a4336386c7b995b3ba3c602c343887c46cf547f290e17dd3b0b47ee855594f67 NetworkManager
+NetworkManager-libnm 1:1.56.1-3.fc44.x86_64 efff786c458bea2f75b59702532647ddfb99f20b0a7b19b5275fd1b9da63691a NetworkManager
 PackageKit-Qt6 0:1.1.4-4.fc44.x86_64 aa18efed73ba7f8b87a213da280f57cc26187757574018fcbe6a3dae3c86de79 PackageKit-Qt
 SDL3 0:3.4.22-1.fc44.x86_64 5c69d60f0fa335c5672ac7eb9842bddc94a9d45b0eb877d8e3a0e4f00c00b539 SDL3
 abattis-cantarell-vf-fonts 0:0.301-17.fc44.noarch 720fbca1cdaf0e5e4cc388402f5de012c9e26eff129d13dd89560d2eea96585c abattis-cantarell-fonts
@@ -60,9 +60,9 @@ bzip2-libs 0:1.0.8-23.fc44.x86_64 ead652ccea75f1345305c82e97759a360da5e4f46b2f18
 ca-certificates 0:2026.2.92_v9.0.319-2.fc44.noarch ce1202707eb5df4bb506202c94f4fdc948a51ab044e7f7ead3ddd5e54dd8bde5 ca-certificates
 cairo 0:1.18.6-1.fc44.x86_64 769182b915461b81160b9c2f67565b1c85c4fb00bfafa8ca21c0cc710b8717e5 cairo
 cairo-gobject 0:1.18.6-1.fc44.x86_64 070da44fde8d004f2c2a9150f5bec4fa5d46a8c75b887288dd3c83a804a8dd3c cairo
-calamares 0:3.3.14-5.zeeos1.fc44.src ceb5e994ed8dbb7859470a79467ffcb798c72c9f914bf86736a0f466bd716116 calamares zeeos-rebuild-src
-calamares 0:3.3.14-5.zeeos1.fc44.x86_64 1239bd446b567345627fe77b20445e7de37268bb75fa2d3a2170054cffbc716e calamares zeeos-rebuild
-calamares-libs 0:3.3.14-5.zeeos1.fc44.x86_64 b70209e87e2d626a6689b335e3d572c86d5e431e1253469b3ff3bbaf6e08da59 calamares zeeos-rebuild
+calamares 0:3.3.14-5.zeeos1.fc44.src c4fa79e650b86e880aedcaa5b6dc8803df58f1e1b5995b70fd1c4e5dfcd4874e calamares zeeos-rebuild-src
+calamares 0:3.3.14-5.zeeos1.fc44.x86_64 43de0a474a111ca885d58d839b29472c7870d8a7e85d94067840154f362acf5b calamares zeeos-rebuild
+calamares-libs 0:3.3.14-5.zeeos1.fc44.x86_64 82d7c6e3c08711feec7105bf5afcef50df35d5dd2339e4488cebfe34971912d2 calamares zeeos-rebuild
 cdparanoia-libs 0:10.2-50.fc44.x86_64 31932adbec0ff45b5863dcf6b55f410b25e0f22a85eb9e8de3d197cc9aa8e58a cdparanoia
 cfitsio 0:4.6.3-2.fc44.x86_64 16bcedf9132f8117262a7e35d350d3fc6be93008b196616ce7381c7897320061 cfitsio
 checkpolicy 0:3.11-1.fc44.x86_64 6c9aa9a31fe1d8250869f67bbae171463b1b063ec43c59e19e1ff992ab844b2a checkpolicy
@@ -529,7 +529,7 @@ libogg 2:1.3.6-2.fc44.x86_64 b2ee2e92d8685b273c489bc61e9caf5f2c664efafd87ed431f2
 libopenjph 0:0.25.3-3.fc44.x86_64 f910b8f19ddb3759bc840d149418cd4b1863b187db7a983455fc7d1b292a6a00 openjph
 libopenmpt 0:0.8.10-1.fc44.x86_64 d7fc696eb5f46cd8bdf34b4df2a2943af5b5efdca3cdb3b36fb018fa7d6b455a libopenmpt
 libpaper 1:2.1.1-10.fc44.x86_64 4099bc1cd3b45907fd1e365605d830412b65f97aaaab56e4d8a732b1a3d7f3ec libpaper
-libpcap 14:1.10.7-1.fc44.x86_64 d613da05ff5249fb1aed862882fcd688c9dbc870a79c117c5ebdb20c5ed30d9a libpcap
+libpcap 14:1.11.1-1.fc44.x86_64 9ed20dfb163f82e9afae4dac1fa8727c24ccb1f60c09327b6ce9b11def0e4b92 libpcap
 libpciaccess 0:0.16-17.fc44.x86_64 6883cf376da3dd09ff28923c74f7647c02e14996dddd64e49ae39bcd8085e69d libpciaccess
 libpkgconf 0:2.5.1-1.fc44.x86_64 b59040138169f46c60b79230941ffc0dbce15b9e897bd46d1e83361a393400b8 pkgconf
 libplacebo 0:7.360.1-3.fc44.x86_64 12241ab02bf18ed5114c9d4065d5f91d41fa57924d21d29aaefcf54fea3ee3c3 libplacebo
@@ -868,8 +868,8 @@ samba-common 2:4.24.10-1.fc44.noarch e87411d9d38fadd932ccb9a89b1d61643531a1b5f0b
 samba-core-libs 2:4.24.10-1.fc44.x86_64 9005501e0e9aea2e921b92c480199fa31369bf065d50f2df2553adecadfc9786 samba
 samba-ndr-libs 2:4.24.10-1.fc44.x86_64 6066cf9121a584a6acf9a62d2a58b94890b1009a66f7875c278f9fb3d43acff3 samba
 sdbus-cpp 0:2.2.1-2.fc44.x86_64 01f5e6a6178dbd94b402799e027c0dcbcd28e0cc2e33b7ea1cb42053b284986b sdbus-cpp
-sddm 0:0.21.0-13.zeeos1.fc44.src e7bdb7e2c5bea62150ce4e323d69985bee67f4411200a48f0eda8bddcbaef06d sddm zeeos-rebuild-src
-sddm 0:0.21.0-13.zeeos1.fc44.x86_64 b18262acefd8f83cd0c4ac4312f8a4898e7d885493e09553ccd92004a8b56aef sddm zeeos-rebuild
+sddm 0:0.21.0-13.zeeos1.fc44.src 71d729a6313c0ae54053aea5436f8388cf0c827baf9586a060344036e6d70104 sddm zeeos-rebuild-src
+sddm 0:0.21.0-13.zeeos1.fc44.x86_64 ac9857c1d0a9e8804bb4483ea93e4a9520b165f8ba65679058a99ac48c71166f sddm zeeos-rebuild
 sddm-breeze 0:6.8.4-1.fc44.noarch 45859d9b32fcd12f05488dfa2a18a1318da1ff1756466cd64ceefafff6817ca8 plasma-desktop
 sddm-wayland-plasma 0:6.8.4-1.fc44.noarch 083ac1c3aefec496aa3199901cf8267d8930e0743e63210c8a3451d106de0b93 plasma-workspace
 sdl2-compat 0:2.32.74-1.fc44.x86_64 d3fc0a7c5d76c56d6c37e222ad3ce8ca4b3e466a53796ae0360074e4c0e1c622 sdl2-compat
@@ -879,7 +879,7 @@ selinux-policy-targeted 0:44.13-1.fc44.noarch e768a25a7aad1670dcac48c3fe17373752
 serd 0:0.32.8-1.fc44.x86_64 31e0d5d3b0b39d58a45613b391b0f716efc35430ca1e84c7cb86e2065596aafc serd
 setup 0:2.15.0-28.fc44.noarch 55d58325996df10b4be2f1a9b963dbec3cea3099e43f9f4295eea6e8adfaf7b8 setup
 sgml-common 0:0.6.3-68.fc44.noarch 3693bf4245754c217488ab5f4ef0d1d321c8f61c9c9fd91402e51fcbbb4d3188 sgml-common
-shadow-utils 2:4.19.0-7.fc44.x86_64 e2a9f1c6f738acd21d59436373067479f3c4df1bd3f56fdea89a132694f71d65 shadow-utils
+shadow-utils 2:4.19.5-1.fc44.x86_64 ad3e9d92116b2ee3d0c911add8dde58d48f64d8bbd2354d94131eabd467f8a57 shadow-utils
 shared-mime-info 0:2.4-3.fc44.x86_64 4a70f4a268e8902ef7e33aed9e1b4d64afec8e7390114aa8a20b883ad07aa8dd shared-mime-info
 shim-x64 0:16.1-7.x86_64 4badee0c00c4c41a53f41c8a2dd566dca815ca051f1d2fba92490d0a0194f5c3 shim
 signon 0:8.60^20240205.c8ad982-5.fc44.x86_64 1e5e5d6d527ce0ab89f0aa1bd6eee080dbf175ef0c5521237566bb1cadf8fc4c signon
@@ -972,10 +972,10 @@ xz 1:5.8.2-2.fc44.x86_64 96632b3a01e7a122a275d47f49c2c78c5c36737c8293bbd351e42f2
 xz-libs 1:5.8.2-2.fc44.x86_64 dfe774d950f79fd04deb36c3ff3863c6b8072a41ba578de1c20d33b8e2c2aa45 xz
 yaml-cpp 0:0.8.0-5.fc44.x86_64 933e7e68f50cd1e0187a427ab11cf9a586f56059a77c0a8437d7d53448591744 yaml-cpp
 zchunk-libs 0:1.5.4-1.fc44.x86_64 e550e616341679754fbaf3a19d6a0b834b49b137ea3750cd4f0541939f7d9bf9 zchunk
-zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.src eba7c24dcbde5233915288ed1520905c0a257178aa478e1e3b9d649f58988ba7 zeeos-calamares-zee-summary zeeos-rebuild-src
-zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.x86_64 b195aec59a96d81c2e927e65b5b49ed279d15246607bc51c5ab8d7ff45fc9f06 zeeos-calamares-zee-summary zeeos-rebuild
-zeeos-release 0:1.0-1.zeeos1.fc44.noarch cf38ce4cdaddbb57fc407a1f94d7053b864dabb0af11187fd67e946d08ed56ed zeeos-release zeeos-rebuild
-zeeos-release 0:1.0-1.zeeos1.fc44.src 7a3b4e8cac91d6f0a20067180cee27801037def823f1ab2f7183784417dd74c9 zeeos-release zeeos-rebuild-src
+zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.src 0919fa966907454599c32c4967dd6a177774b45288637cea6555d1f8c7490663 zeeos-calamares-zee-summary zeeos-rebuild-src
+zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.x86_64 9b396da52e3a52d19db183fef0cce1a11445c46ae3c1dbb43ba42b54af388741 zeeos-calamares-zee-summary zeeos-rebuild
+zeeos-release 0:1.0-1.zeeos1.fc44.noarch c614a0445f0820e2b6ce7aed9282e7a668d8dfa036fadee2af1c3f01bd32b9f4 zeeos-release zeeos-rebuild
+zeeos-release 0:1.0-1.zeeos1.fc44.src ad399df28fd946eeb52cfbfb155f2a243279f4a7d6a09c9d43dddd835e29b5d1 zeeos-release zeeos-rebuild-src
 zeromq 0:4.3.5-22.fc43.x86_64 3b4c2b223afb877313cedb1541d66f915d4c532eed623f87852770998e586bf0 zeromq
 zimg 0:3.0.6-3.fc44.x86_64 975cc3cc23e249c53b4147a67857319a2dc5bfba0dc3e623d27ef522da593435 zimg
 zix 0:0.8.0-2.fc44.x86_64 87043a50e8b9333f51f70bedc6981e21fd486e94741f2467835802f0da2cedf2 zix
