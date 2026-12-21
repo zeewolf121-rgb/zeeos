@@ -104,8 +104,8 @@ createrepo_c-libs 0:1.2.1-5.fc44.x86_64
 crypto-policies 0:20251128-3.git19878fe.fc44.noarch
 cryptsetup 0:2.8.8-1.fc44.x86_64
 cryptsetup-libs 0:2.8.8-1.fc44.x86_64
-cups-filesystem 1:2.4.21-2.fc44.noarch
-cups-libs 1:2.4.21-2.fc44.x86_64
+cups-filesystem 1:2.4.21-3.fc44.noarch
+cups-libs 1:2.4.21-3.fc44.x86_64
 curl 0:8.18.0-14.fc44.x86_64
 cyrus-sasl-lib 0:2.1.28-35.fc44.x86_64
 dbus 1:1.16.6-1.fc44.x86_64
