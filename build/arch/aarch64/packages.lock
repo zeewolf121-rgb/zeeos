@@ -3,8 +3,8 @@
 # Columns: name epoch:version-release.arch sha256 source-rpm-name [origin: zeeos-rebuild | zeeos-rebuild-src]
 # release=44
 # arch=aarch64
-# resolved=2026-12-21T11:23:33Z
-# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-aarch64@sha256:314bad504e4ac5d93ff2f6f19c74e05b9f8d1e9215cb583f1cebeecf720cab3e
+# resolved=2026-12-22T10:58:39Z
+# closure=ghcr.io/zeewolf121-rgb/zeeos-closure-aarch64@sha256:8478c38320d076400be7df5b5c3bf2b43696cc7d68b0e45050e0d1fecc6678c1
 # oem-only=dracut-kiwi-oem-repart 0:11.1.31-1.fc44.noarch
 # oem-only=plasma-setup 0:6.8.4-1.fc44.aarch64
 7zip 0:26.06-1.fc44.aarch64 8339b8df9b79c3215391b7e13c6e2242b81c815b479923d22f84dd2d45cd382c 7zip
@@ -62,9 +62,9 @@ bzip2-libs 0:1.0.8-23.fc44.aarch64 6871bba7501f21e96ce6b4baf39ca9eaa457e74336f32
 ca-certificates 0:2026.2.92_v9.0.319-2.fc44.noarch ce1202707eb5df4bb506202c94f4fdc948a51ab044e7f7ead3ddd5e54dd8bde5 ca-certificates
 cairo 0:1.18.6-1.fc44.aarch64 466633fe2f7b75546071380cca5d2f16d10125ef80026621be3ec438ae30e84e cairo
 cairo-gobject 0:1.18.6-1.fc44.aarch64 85800ee3b84520056c789fdae41b6ef0afe30a2bffdbd5430c3a592a738a768b cairo
-calamares 0:3.3.14-5.zeeos1.fc44.aarch64 20c8642cb071b49649096163ad97e3072c91546009024beeaa42edb20b8972cb calamares zeeos-rebuild
-calamares 0:3.3.14-5.zeeos1.fc44.src 3141f3a95983a0944002b9c5ff35bed52b7c7c29f74900305821237aeb6fcc19 calamares zeeos-rebuild-src
-calamares-libs 0:3.3.14-5.zeeos1.fc44.aarch64 2de3b7282206f581a1ca18176ac44190f266dce9e9660fa7b116587242b21732 calamares zeeos-rebuild
+calamares 0:3.3.14-5.zeeos1.fc44.aarch64 20aa97d258ea2b96ae70b32551c945a2b4a65636e02dcf877891baa6fd16905c calamares zeeos-rebuild
+calamares 0:3.3.14-5.zeeos1.fc44.src 72184c9fe5dd66da18632af0022a95eb6878b3ac1d2a74de50508927609bed20 calamares zeeos-rebuild-src
+calamares-libs 0:3.3.14-5.zeeos1.fc44.aarch64 581c2f3a06f88f15f3aec954d239dd3cf39e277b925f4e7e6ce91911eec36bd6 calamares zeeos-rebuild
 cdparanoia-libs 0:10.2-50.fc44.aarch64 b9438205664c985df6d80f8076dad618666cd5ae051353ccd40d91d1bb720f4a cdparanoia
 cfitsio 0:4.6.3-2.fc44.aarch64 50e26e01bce7779a5bb2365644fee7874b05a05f3489475709daf1df291e2ac2 cfitsio
 checkpolicy 0:3.11-1.fc44.aarch64 a60f9e54867c836ee5a00bb62c514fb191999e1b7b649f375149809a4a8a4768 checkpolicy
@@ -804,7 +804,7 @@ popt 0:1.19-10.fc44.aarch64 c08e9ddc808407ff40c817a6888c4fde1f788cdcc240e0193487
 powerdevil 0:6.8.4-1.fc44.aarch64 ddaa15cffcc66b8578bc8bb5acc7a6e0c491e8c6a2d417dbb5fe7fee92974760 powerdevil
 procps-ng 0:4.0.6-1.fc44.aarch64 2f1aab3ab6b6b6ac8206cd742dfb38569c54ba78dac850b5daf0ce6283471f5e procps-ng
 psmisc 0:23.7-7.fc44.aarch64 0cafd3692e5377e91e3e26c8ca3f3432f684470774b8b1c6809c47d7ec6e99bc psmisc
-publicsuffix-list-dafsa 0:20260116-1.fc44.noarch 90884464488a98f478d93c76b46e48400de7b2fdb0188ec61dc614def78c1f8b publicsuffix-list
+publicsuffix-list-dafsa 0:20261213-1.fc44.noarch d66cf156fd93729b7129f142ee082c800077ed707ca1ae8b873dc45813f7dfb2 publicsuffix-list
 pugixml 0:1.16-1.fc44.aarch64 a139855a15e6b71ff16969cfa709a6daf7689b196492af9d210ff0f6a6b81e04 pugixml
 pulseaudio-libs 0:17.0-9.fc44.aarch64 9faed4908e930d3260484dd572d0592c00206b98a192400a44b3b47d63210421 pulseaudio
 pv 0:1.10.5-1.fc44.aarch64 eee7f13352b70ad7301e963967cc10960844e310e1eb1858b988e2834d51e6ea pv
@@ -871,11 +871,11 @@ samba-common 2:4.24.10-1.fc44.noarch e87411d9d38fadd932ccb9a89b1d61643531a1b5f0b
 samba-core-libs 2:4.24.10-1.fc44.aarch64 149030809800ef3393c18c23951ea355fe2ae5e42c220c2e758a5baad1c96c6d samba
 samba-ndr-libs 2:4.24.10-1.fc44.aarch64 a2245427522928257bc9d558e9a7dd395ed8accea53b549591eda0c47cd3ede8 samba
 sdbus-cpp 0:2.2.1-2.fc44.aarch64 d2cf0958195f61cd9a75c4aefbe6f667d4bd9e45da5ef2bf8d7c6c2da6c1c1ee sdbus-cpp
-sddm 0:0.21.0-13.zeeos1.fc44.aarch64 4fb95fa42e234c582a4c0a091315c1600ec3cef5321475fa55c054655fbdebfe sddm zeeos-rebuild
-sddm 0:0.21.0-13.zeeos1.fc44.src 4ac61fd56c67f46c8789e286d06aa186de03f4345f55c843319f2a7ea4f8ebfd sddm zeeos-rebuild-src
+sddm 0:0.21.0-13.zeeos1.fc44.aarch64 9f76b1dbb5669c4cbfc731383105fad0bc68f8c861091aada9ef9bba5ca0e101 sddm zeeos-rebuild
+sddm 0:0.21.0-13.zeeos1.fc44.src c58b4e705d0765ee11cb0d692faf51ced1ce801be3c026e756f0d6245ce11b9a sddm zeeos-rebuild-src
 sddm-breeze 0:6.8.4-1.fc44.noarch 45859d9b32fcd12f05488dfa2a18a1318da1ff1756466cd64ceefafff6817ca8 plasma-desktop
 sddm-wayland-plasma 0:6.8.4-1.fc44.noarch 083ac1c3aefec496aa3199901cf8267d8930e0743e63210c8a3451d106de0b93 plasma-workspace
-sdl2-compat 0:2.32.74-1.fc44.aarch64 108880687764492ec4d4276d42e1359113d13e4d70051df510d96cf88f4c2244 sdl2-compat
+sdl2-compat 0:2.32.76-1.fc44.aarch64 04582ae9cf777571f7eafd1da9bbe4ac35bde18e5189f284ec843f15852c760e sdl2-compat
 sed 0:4.9-7.fc44.aarch64 d81b7cede24a2ebcf68a3d36a668f2ec5d23053543241b93de4f0c65743e8d24 sed
 selinux-policy 0:44.13-1.fc44.noarch e2616c4ab5f3154673357c01066cb96ce40e1d1ebec9ccd97bc64880090127b5 selinux-policy
 selinux-policy-targeted 0:44.13-1.fc44.noarch e768a25a7aad1670dcac48c3fe17373752ab790b7977af2c6edde7e83af69b58 selinux-policy
@@ -976,10 +976,10 @@ xz 1:5.8.2-2.fc44.aarch64 0be29420cb9b468bb7ccc2fd31ef6275c9e4e92bc49ec607124ea7
 xz-libs 1:5.8.2-2.fc44.aarch64 8710ede1d6ac25e721d7fc6eb6758727f32710fb2ad059384c47b17876762939 xz
 yaml-cpp 0:0.8.0-5.fc44.aarch64 b3e24349d4e0e011790da537abb8f3a02cd6e463112e59fc6a6979ed4666eb94 yaml-cpp
 zchunk-libs 0:1.5.4-1.fc44.aarch64 e1dc7024458e70e6e3ef8a5b61477e0c3f3dce8450e5aa59278d55c4ed0ba86d zchunk
-zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.aarch64 ab36a4db951379623a870066c653ddf182f0e32b22da200f66b5b8b8282b249a zeeos-calamares-zee-summary zeeos-rebuild
-zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.src 052ba53e47cfbb6d68974dd4cfd4bbcdfed5628630c6cafed5e93512e7926368 zeeos-calamares-zee-summary zeeos-rebuild-src
-zeeos-release 0:1.0-1.zeeos1.fc44.noarch 28034e686c66464e154a6ab2706854c7af9b331fca6423729243e6406064a4c6 zeeos-release zeeos-rebuild
-zeeos-release 0:1.0-1.zeeos1.fc44.src 22d2cadb627d5bd8b90d952b0ef5cdedadd7b15f09a00c9b4fc148a370a1cd20 zeeos-release zeeos-rebuild-src
+zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.aarch64 7186d5204c2ad3046a1f2b72c9bbe043bf8703efc24698559248f97b6b3bba28 zeeos-calamares-zee-summary zeeos-rebuild
+zeeos-calamares-zee-summary 0:1.0-1.zeeos1.fc44.src ed7c1e344698a748af2f7241b4520f2f41078366aad674967121e506bb916a13 zeeos-calamares-zee-summary zeeos-rebuild-src
+zeeos-release 0:1.0-1.zeeos1.fc44.noarch bc53c9cbf8f932898f9364d6ee01ad4f839d08fd0131bad9ecf4a32ad0d27c9c zeeos-release zeeos-rebuild
+zeeos-release 0:1.0-1.zeeos1.fc44.src 380275708a564501d9e91cd784cd76b40031f502cc075c501a32cb5d43d85100 zeeos-release zeeos-rebuild-src
 zeromq 0:4.3.5-22.fc43.aarch64 2fcc1a278f217897f69f5527694e91a86cbfddc73159db928963ed0aa7608811 zeromq
 zimg 0:3.0.6-3.fc44.aarch64 ae0fec6e1a5a6228d89f6da30b06b428a182ac3894247914c874665c11efd0fd zimg
 zix 0:0.8.0-2.fc44.aarch64 7a4d9d99c16a583fe894ea99863a6c4511013f46da108048048aa4ca4dd0228e zix

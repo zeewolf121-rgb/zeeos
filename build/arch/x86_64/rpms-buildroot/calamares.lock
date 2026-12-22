@@ -944,7 +944,7 @@ samba-core-libs 2:4.24.10-1.fc44.x86_64
 samba-ndr-libs 2:4.24.10-1.fc44.x86_64
 screen 0:5.0.1-6.fc44.x86_64
 sdbus-cpp 0:2.2.1-2.fc44.x86_64
-sdl2-compat 0:2.32.74-1.fc44.x86_64
+sdl2-compat 0:2.32.76-1.fc44.x86_64
 sed 0:4.9-7.fc44.x86_64
 selinux-policy 0:44.11-1.fc44.noarch
 selinux-policy-targeted 0:44.11-1.fc44.noarch
