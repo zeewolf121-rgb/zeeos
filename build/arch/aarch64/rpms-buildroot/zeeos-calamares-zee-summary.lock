@@ -570,7 +570,7 @@ libogg 2:1.3.6-2.fc44.aarch64
 libomp 0:22.1.8-4.fc44.aarch64
 libomp-devel 0:22.1.8-4.fc44.aarch64
 libopenjph 0:0.25.3-3.fc44.aarch64
-libopenmpt 0:0.8.10-1.fc44.aarch64
+libopenmpt 0:0.8.11-1.fc44.aarch64
 libosinfo 0:1.12.0-5.fc44.aarch64
 libpaper 1:2.1.1-10.fc44.aarch64
 libpciaccess 0:0.16-17.fc44.aarch64
@@ -1050,7 +1050,7 @@ xcb-util-image 0:0.4.1-9.fc44.aarch64
 xcb-util-keysyms 0:0.4.1-9.fc44.aarch64
 xcb-util-renderutil 0:0.3.10-9.fc44.aarch64
 xcb-util-wm 0:0.4.2-9.fc44.aarch64
-xdg-desktop-portal 0:1.22.1-1.fc44.aarch64
+xdg-desktop-portal 0:1.22.2-1.fc44.aarch64
 xdg-desktop-portal-gtk 0:1.15.3-3.fc44.aarch64
 xdriinfo 0:1.0.7-6.fc44.aarch64
 xevd-libs 0:0.5.0-6.fc44.aarch64
