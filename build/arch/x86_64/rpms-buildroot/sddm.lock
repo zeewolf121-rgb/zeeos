@@ -176,9 +176,9 @@ filesystem 0:3.18-52.fc44.x86_64
 filesystem-srpm-macros 0:3.18-52.fc44.noarch
 findutils 1:4.10.0-7.fc44.x86_64
 flac-libs 0:1.5.0-8.fc44.x86_64
-flexiblas 0:3.5.0-2.fc44.x86_64
-flexiblas-netlib 0:3.5.0-2.fc44.x86_64
-flexiblas-openblas-openmp 0:3.5.0-2.fc44.x86_64
+flexiblas 0:3.6.0-1.fc44.x86_64
+flexiblas-netlib 0:3.6.0-1.fc44.x86_64
+flexiblas-openblas-openmp 0:3.6.0-1.fc44.x86_64
 fmt 0:11.2.0-4.fc44.x86_64
 fontconfig 0:2.17.0-5.fc44.x86_64
 fonts-filesystem 1:5.0.0-2.fc44.noarch
