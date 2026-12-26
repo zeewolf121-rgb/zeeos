@@ -94,7 +94,7 @@
 </packages>
 <!-- Security edition (ADR-0017, profile "security", combined with live or oem). Names are the ADR's lists;
      weak deps are off in the image (kiwi), so the closure is what the ADR measured. Not shipped, on purpose:
-     hashcat (OpenCL closure, 135 MiB: `zeeos-security setup --fedora-extras`), scap-security-guide (826 MiB),
+     hashcat (OpenCL closure, 135 MiB: `zeeos-security setup` with the fedora-extras option), scap-security-guide (826 MiB),
      clamav-data (108 MiB), fail2ban (no sshd, ADR-0012). Burp, Metasploit, sqlmap and nikto come from the Kali box. -->
 <packages type="image" profiles="security">
   <!-- Offensive set -->
