@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# ZeeOS Security edition (ADR-0017): daily AIDE check against the baseline. Changes are reported in
+# the journal (zeeos-ir status reads them). AIDE exits 1-7 when it finds changes, which is a result,
+# not a failure of the check.
+[Unit]
+Description=ZeeOS Security: AIDE file-integrity check
+ConditionPathExists=/var/lib/aide/aide.db.gz
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+CPUQuota=50%
+ExecStart=/usr/sbin/aide --check
+SuccessExitStatus=1 2 3 4 5 6 7

@@ -1,18 +1,20 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 ARCH ?= x86_64
+# EDITION=security builds the ZeeOS Security edition (ADR-0017) for iso and utm-disk.
+EDITION ?= main
 SECUREBOOT ?= on
 # The ISO that `make iso ARCH=…` writes; override with ISO=<path>.
-ISO ?= $(firstword $(wildcard out/$(ARCH)/image/*.iso))
+ISO ?= $(firstword $(wildcard out/$(ARCH)$(if $(filter security,$(EDITION)),-security)/image/*.iso))
 .PHONY: iso iso-host utm-disk pin-container pin-packages rpms rpms-source-lock test-build reproducible boot-test lint
 iso:
-	build/container/run.sh $(ARCH)
+	ZEEOS_EDITION=$(EDITION) build/container/run.sh $(ARCH)
 # The raw oem disk for the UTM bundle (P5-5, ADR-0002: kiwi-ng, one description). aarch64 only.
 # Writes out/$(ARCH)-oem/image/*.raw. Same pinning rules as `make iso`.
 utm-disk:
 	@[ "$(ARCH)" = aarch64 ] || { echo "make utm-disk is aarch64 only (ARCH=$(ARCH))" >&2; exit 2; }
-	ZEEOS_PROFILE=oem build/container/run.sh $(ARCH)
+	ZEEOS_EDITION=$(EDITION) ZEEOS_PROFILE=oem build/container/run.sh $(ARCH)
 iso-host:
-	build/build-iso.sh $(ARCH)
+	ZEEOS_EDITION=$(EDITION) build/build-iso.sh $(ARCH)
 pin-container:
 	build/container/pin.sh
 # Refresh build/arch/$(ARCH)/packages.lock (resolve in the build container, publish the closure repo).

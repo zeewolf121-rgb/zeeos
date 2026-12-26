@@ -105,4 +105,46 @@
   <package name="dracut-live"/>
   <package name="squashfs-tools"/>
 </packages>
+<!-- ZeeOS Security edition (ADR-0017, issue 405): profile "security", combined with live or oem by
+     build-iso.sh (ZEEOS_EDITION=security). Fedora 44 packages on both arches (dnf5 repoquery in fedora:44,
+     2026-12-26). Left out to keep each image under 1.9 GiB, and installed on demand instead: hashcat (its
+     OpenCL closure), scap-security-guide (826 MiB) and clamav-data (108 MiB). clamav-freshclam also
+     provides data(clamav) and downloads the signatures at first use. sqlmap, nikto and Metasploit come
+     from the Kali box. -->
+<packages type="image" profiles="security">
+  <!-- Offensive: containers for the Kali box (ADR-0016), network tools and capture -->
+  <package name="podman"/>
+  <package name="distrobox"/>
+  <package name="nmap"/>
+  <package name="nmap-ncat"/>
+  <package name="masscan"/>
+  <package name="hping3"/>
+  <package name="socat"/>
+  <package name="wireshark"/>
+  <package name="wireshark-cli"/>
+  <package name="tcpdump"/>
+  <!-- Offensive: passwords, wireless, MITM, reversing -->
+  <package name="john"/>
+  <package name="hydra"/>
+  <package name="aircrack-ng"/>
+  <package name="ettercap"/>
+  <package name="radare2"/>
+  <package name="binwalk"/>
+  <package name="yara"/>
+  <!-- Defensive, on by default (config.sh): audit trail and file integrity -->
+  <package name="audit"/>
+  <package name="aide"/>
+  <!-- Defensive, installed but off until zeeos-ir or a later PR enables them: USB guard, snapshots,
+       sandbox, IDS, antivirus, audits, forensics -->
+  <package name="usbguard"/>
+  <package name="snapper"/>
+  <package name="bubblewrap"/>
+  <package name="suricata"/>
+  <package name="clamav"/>
+  <package name="clamav-freshclam"/>
+  <package name="lynis"/>
+  <package name="rkhunter"/>
+  <package name="openscap-scanner"/>
+  <package name="sleuthkit"/>
+</packages>
 </image>

@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=ZeeOS Security: build the AIDE baseline after the first boot
+ConditionPathExists=!/var/lib/aide/aide.db.gz
+ConditionKernelCommandLine=!rd.live.image
+
+[Timer]
+OnBootSec=15min
+
+[Install]
+WantedBy=timers.target
