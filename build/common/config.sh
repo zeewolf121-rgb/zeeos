@@ -76,5 +76,18 @@ if [[ -f /usr/share/sddm/themes/zeeos/metadata.desktop ]]; then
   # Sorts after desktop/live's 20-zeeos-theme.conf (Current=breeze), so this one wins.
   printf '[Theme]\nCurrent=zeeos\n' >/etc/sddm.conf.d/30-zeeos-theme.conf
 fi
+# Security edition (ADR-0017): only the cheap defensive services run by default; the heavy tools
+# (suricata, clamav, lynis, rkhunter, openscap) are installed but stay disabled.
+if [[ ",${kiwi_profiles:-}," == *,security,* ]]; then
+  systemctl enable auditd.service snapper-timeline.timer snapper-cleanup.timer
+  # NOT enabled here, on purpose (follow-ups, see the PR):
+  #  - usbguard.service: the package ships an empty rule set, so starting it would block every device,
+  #    keyboard included. It is enabled together with the first-boot rule generator (security/tools).
+  #  - AIDE's daily timer: Fedora's aide ships no timer and the baseline is made at first boot; both
+  #    come with the zeeos-ir / security/tools work.
+  for svc in suricata clamav-freshclam clamd@scan; do
+    if systemctl is-enabled "$svc" >/dev/null 2>&1; then echo "$svc must stay disabled in the security edition" >&2; exit 1; fi
+  done
+fi
 rm -f /etc/machine-id
 touch /etc/machine-id

@@ -92,6 +92,43 @@
   <ignore name="fedora-logos"/>
   <ignore name="fedora-logos-classic"/>
 </packages>
+<!-- Security edition (ADR-0017, profile "security", combined with live or oem). Names are the ADR's lists;
+     weak deps are off in the image (kiwi), so the closure is what the ADR measured. Not shipped, on purpose:
+     hashcat (OpenCL closure, 135 MiB: `zeeos-security setup --fedora-extras`), scap-security-guide (826 MiB),
+     clamav-data (108 MiB), fail2ban (no sshd, ADR-0012). Burp, Metasploit, sqlmap and nikto come from the Kali box. -->
+<packages type="image" profiles="security">
+  <!-- Offensive set -->
+  <package name="podman"/>
+  <package name="distrobox"/>
+  <package name="nmap"/>
+  <package name="nmap-ncat"/>
+  <package name="masscan"/>
+  <package name="hping3"/>
+  <package name="socat"/>
+  <package name="wireshark"/>
+  <package name="wireshark-cli"/>
+  <package name="tcpdump"/>
+  <package name="john"/>
+  <package name="hydra"/>
+  <package name="aircrack-ng"/>
+  <package name="ettercap"/>
+  <package name="radare2"/>
+  <package name="binwalk"/>
+  <package name="yara"/>
+  <!-- Defensive set: on by default (enabled in config.sh) -->
+  <package name="audit"/>
+  <package name="aide"/>
+  <package name="usbguard"/>
+  <package name="snapper"/>
+  <package name="bubblewrap"/>                          <!-- zeeos-agent jail -->
+  <!-- Defensive set: installed, off until started by hand (zeeos-ir) -->
+  <package name="suricata"/>
+  <package name="clamav"/>
+  <package name="lynis"/>
+  <package name="rkhunter"/>
+  <package name="openscap-scanner"/>
+  <package name="sleuthkit"/>
+</packages>
 <!-- Live-only parts (ISO, profile "live"): the installer and the live-boot dracut modules. The oem disk
      (profile "oem", P5-5) leaves them out. Each arch config defines the profile; "live" is the default. -->
 <packages type="image" profiles="live">

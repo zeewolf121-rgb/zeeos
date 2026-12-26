@@ -9,11 +9,24 @@ set -euo pipefail
 arch="${1:?usage: build-iso.sh <arch> [out-dir]}"
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 profile="${ZEEOS_PROFILE:-live}"
+# ZEEOS_EDITION=security (ADR-0017) adds the kiwi profile "security" to either image kind: own out dir
+# (out/<arch>[-oem]-security), own lock check (combo live+security / oem+security) and a 1.9 GiB size budget.
+edition="${ZEEOS_EDITION:-main}"
+case "$edition" in
+  main) esuffix="" ;;
+  security) esuffix="-security" ;;
+  *) echo "ZEEOS_EDITION must be main or security, not $edition" >&2; exit 2 ;;
+esac
 case "$profile" in
-  live) out="${2:-$root/out/$arch}" ;;
-  oem) out="${2:-$root/out/$arch-oem}" ;;
+  live) out="${2:-$root/out/$arch$esuffix}" ;;
+  oem) out="${2:-$root/out/$arch-oem$esuffix}" ;;
   *) echo "ZEEOS_PROFILE must be live or oem, not $profile" >&2; exit 2 ;;
 esac
+# The lock's image combination, and the kiwi --profile flags that select it.
+combo="$profile"; kprof=(--profile "$profile")
+if [[ "$edition" == security ]]; then combo="$profile+security"; kprof+=(--profile security); fi
+# Size budget for the edition's images (each must stay under 1.9 GiB, below GitHub's 2 GiB asset cap).
+security_budget=$(( 19 * 1024 * 1024 * 1024 / 10 ))
 src="$root/build/arch/$arch"
 [[ -f "$src/config.xml" ]] || { echo "no image description for ARCH=$arch" >&2; exit 2; }
 
@@ -144,8 +157,9 @@ if [[ "${ZEEOS_RESOLVE_ONLY:-0}" == 1 ]]; then
   [[ "${ZEEOS_IN_CONTAINER:-0}" == 1 ]] || { echo "ZEEOS_RESOLVE_ONLY runs inside the build container" >&2; exit 2; }
   rm -rf "$out/resolve-root"
   # live (the default profile) is resolved exactly as before; oem needs its profile and disk type.
-  if [[ "$profile" == oem ]]; then rprof=(--profile oem --type oem); else rprof=(); fi
-  kiwi-ng "${rprof[@]}" system prepare --description "$desc" --root "$out/resolve-root"
+  # The edition's profile is always passed; kiwi selects the default "live" only when no profile is given.
+  if [[ "$profile" == oem ]]; then rprof=("${kprof[@]}" --type oem); elif [[ "$edition" == security ]]; then rprof=("${kprof[@]}"); else rprof=(); fi
+  kiwi-ng ${rprof[@]+"${rprof[@]}"} system prepare --description "$desc" --root "$out/resolve-root"
   rpm --root "$out/resolve-root" -qa --qf '%{NAME}|%{EPOCHNUM}|%{VERSION}|%{RELEASE}|%{ARCH}\n' >"$out/resolved.list"
   rm -rf "$out/resolve-root"
   exit 0
@@ -159,7 +173,7 @@ ktarget="$out/image"
 if [[ "$profile" == oem && "${ZEEOS_IN_CONTAINER:-0}" == 1 ]]; then ktarget="/var/tmp/zeeos-kiwi-$profile"; fi
 rm -rf "$out/image" "$ktarget"
 mkdir -p "$ktarget"
-"${run[@]}" "$(command -v kiwi-ng)" --profile "$profile" --type "$ktype" system build \
+"${run[@]}" "$(command -v kiwi-ng)" "${kprof[@]}" --type "$ktype" system build \
   --description "$desc" --target-dir "$ktarget"
 if [[ "$ktarget" != "$out/image" ]]; then
   mkdir -p "$out/image"
@@ -190,26 +204,26 @@ if (( ! unpinned )); then
   # Lines: "-<identity>" only in the lock, "+<identity>" only in the image.
   LC_ALL=C comm -3 <(pin_lock_identities "$lock") <(pin_identities <"$out/packages.list") \
     | sed -e 's/^\t/+/' -e '/^+/!s/^/-/' >"$out/lock-vs-packages.diff"
+  # The lock is the union of every image combination (build/pin/resolve.sh). "# only=" header lines name
+  # the combinations that install a package when it is not all of them; each image is checked against
+  # exactly its own combination ($combo). Never an unlocked package ("+" lines are fatal).
   if [[ "$profile" == oem ]]; then
-    # The oem disk is a subset of the ISO set (no live parts) plus its own packages. Every package
-    # on the disk must be locked ("+" lines are unlocked and fatal); locked packages the disk leaves
-    # out ("-" lines) are expected and only reported.
-    if grep -q '^+' "$out/lock-vs-packages.diff"; then
-      echo "oem disk has packages that are not in $lock:" >&2
-      grep '^+' "$out/lock-vs-packages.diff" >&2
-      exit 1
-    fi
-    echo "oem disk packages are all in packages.lock ($(grep -c '^-' "$out/lock-vs-packages.diff") locked packages are not on the disk)"
-  else
-    # The lock is the union of the live and oem sets (build/pin/resolve.sh). The identities that only
-    # the oem disk installs are recorded in the lock header; the ISO may lack exactly those and nothing else.
-    pin_live_diff_ok "$lock" "$out/lock-vs-packages.diff" || {
-      echo "packages.list does not match $lock apart from its oem-only packages (see $out/lock-vs-packages.diff):" >&2
+    # The oem disk also leaves out the live parts (installer, live dracut modules), which carry no
+    # marker: its locked-but-absent packages ("-" lines) must include its combination's absent set.
+    pin_combo_diff_ok "$lock" "$combo" "$out/lock-vs-packages.diff" lenient || {
+      echo "oem disk ($combo) does not fit $lock (see $out/lock-vs-packages.diff):" >&2
       cat "$out/lock-vs-packages.diff" >&2
       exit 1
     }
+    echo "oem disk ($combo) packages are all in packages.lock ($(grep -c '^-' "$out/lock-vs-packages.diff") locked packages are not on the disk)"
+  else
+    pin_combo_diff_ok "$lock" "$combo" "$out/lock-vs-packages.diff" strict || {
+      echo "packages.list does not match $lock for $combo (see $out/lock-vs-packages.diff):" >&2
+      cat "$out/lock-vs-packages.diff" >&2
+      exit 1
+    }
+    echo "packages.list ($combo) matches packages.lock ($(pin_lock_identities "$lock" | wc -l) locked, $(pin_lock_absent "$lock" "$combo" | wc -l) not on this image)"
   fi
-  [[ "$profile" == oem ]] || echo "packages.list matches packages.lock ($(pin_lock_identities "$lock" | wc -l) packages, $(pin_lock_oem_only "$lock" | wc -l) oem-only)"
 fi
 echo "packages on the image: $(wc -l <"$out/packages.list")"
 if [[ "$profile" == oem ]]; then
@@ -227,6 +241,9 @@ iso="$(find "$out/image" -name '*.iso' | head -1)"
 size=$(stat -c %s "$iso")
 echo "ISO: $iso ($size bytes)"
 (( size < 4 * 1024 * 1024 * 1024 )) || { echo "ISO exceeds 4 GB" >&2; exit 1; }
+if [[ "$edition" == security ]]; then
+  (( size < security_budget )) || { echo "security ISO is $size bytes: over the 1.9 GiB budget ($security_budget, ADR-0017)" >&2; exit 1; }
+fi
 xorriso -indev "$iso" -report_el_torito as_mkisofs | tee "$out/eltorito.txt"
 # as_mkisofs lists the EFI boot image as an `-e` entry (platform 0xEF); the appended ESP
 # partition shows up by its GPT type GUID, not by the word "efi".

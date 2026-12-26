@@ -12,6 +12,7 @@
        selected when no profile is given on the command line, so `make iso` is unchanged. -->
   <profiles>
     <profile name="live" description="Live ISO with the installer" import="true"/>
+    <profile name="security" description="ZeeOS Security edition (ADR-0017): combined with live; build-iso.sh ZEEOS_EDITION=security"/>
   </profiles>
   <preferences>
     <version>0.1.0</version>

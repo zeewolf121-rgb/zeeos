@@ -5,8 +5,8 @@
 # arch=aarch64
 # resolved=2026-12-26T10:46:29Z
 # closure=ghcr.io/zeewolf121-rgb/zeeos-closure-aarch64@sha256:f67cef0bf017fd3e1e719429d83e5657048a9ac36fe65b51599a4356eee4f59e
-# oem-only=dracut-kiwi-oem-repart 0:11.1.31-1.fc44.noarch
-# oem-only=plasma-setup 0:6.8.4-1.fc44.aarch64
+# only=oem,oem+security dracut-kiwi-oem-repart 0:11.1.31-1.fc44.noarch
+# only=oem,oem+security plasma-setup 0:6.8.4-1.fc44.aarch64
 7zip 0:26.06-1.fc44.aarch64 8339b8df9b79c3215391b7e13c6e2242b81c815b479923d22f84dd2d45cd382c 7zip
 LibRaw 0:0.22.3-1.fc44.aarch64 0dbe3784182ea7518c06c492dfbcf1db751b770a2e98c6b9c7de137051a2b0df LibRaw
 ModemManager-glib 0:1.24.2-3.fc44.aarch64 bfac5045a95b38089bf606e56fed9b3f030011eb1837004ec6b5aa83f871d322 ModemManager

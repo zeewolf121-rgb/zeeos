@@ -25,15 +25,39 @@ pin_identities() {
 # packages, so they never count as an identity.
 pin_lock_identities() { grep -v '^#' "$1" | awk 'NF >= 3 && $5 != "zeeos-rebuild-src" { print $1, $2 }' | LC_ALL=C sort -u; }
 
-# Identities that only the oem disk installs (aarch64): "# oem-only=<name> <evra>" header lines. The
-# live ISO build tolerates exactly these as absent from its package list; empty when the arch has no oem profile.
-pin_lock_oem_only() { sed -n 's/^# oem-only=//p' "$1" | LC_ALL=C sort -u; }
+# Per-combination markers (ADR-0017): "# only=<combo>[,<combo>...] <name> <evra>" header lines. A combo is
+# an image kind: live, oem, live+security or oem+security. The package is installed ONLY on the listed
+# combos; every other combo must not contain it. An identity with no only= line is on every combo, except
+# that live-only parts (installer, live dracut modules) need no line: the oem disk is checked leniently.
+pin_lock_only() { sed -n 's/^# only=//p' "$1" | LC_ALL=C sort -u; }
 
-# Live ISO check: <diff> is the comm output of build-iso.sh ("-id" only in the lock, "+id" only in the image).
-# Passes when the "-" lines are exactly the lock's oem-only set and there is no "+" line. Fail closed.
-pin_live_diff_ok() {
-  [[ "$(LC_ALL=C sort "$2")" == "$(pin_lock_oem_only "$1" | sed 's/^/-/' | LC_ALL=C sort)" ]]
+# Identities ("name evra") that image combo $2 must NOT contain.
+pin_lock_absent() {
+  pin_lock_only "$1" | awk -v c="$2" '
+    {
+      n = split($1, a, ","); ok = 0
+      for (i = 1; i <= n; i++) if (a[i] == c) ok = 1
+      if (!ok) print $2, $3
+    }' | LC_ALL=C sort -u
 }
+
+# Check one image against the lock. <diff> is the comm output of build-iso.sh ("-id" only in the lock,
+# "+id" only in the image). Never passes with a "+" line (an unlocked package). strict (ISO): the "-" lines
+# must be exactly the combo's absent set. lenient (oem disk, which also leaves out the live parts): the
+# combo's absent set must be a subset of the "-" lines. Fail closed.
+pin_combo_diff_ok() {   # pin_combo_diff_ok <lock> <combo> <diff> <strict|lenient>
+  local lock="$1" combo="$2" diff="$3" mode="$4" absent
+  if grep -q '^+' "$diff"; then return 1; fi
+  absent="$(pin_lock_absent "$lock" "$combo" | sed 's/^/-/' | LC_ALL=C sort)"
+  if [[ "$mode" == strict ]]; then
+    [[ "$(LC_ALL=C sort "$diff")" == "$absent" ]]
+  else
+    [[ -z "$(LC_ALL=C comm -23 <(printf '%s\n' "$absent" | sed '/^$/d') <(LC_ALL=C sort "$diff"))" ]]
+  fi
+}
+
+# Live ISO of the main edition.
+pin_live_diff_ok() { pin_combo_diff_ok "$1" live "$2" strict; }
 
 # Lock lines with origin $2 ("fedora" matches lines without an origin column).
 pin_lock_lines() {

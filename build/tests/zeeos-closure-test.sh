@@ -166,7 +166,7 @@ expect pass "sddm source.lock builds --without x11 and names a real NEVRA" bash 
   grep -q '^RPMBUILD_OPTS=--without x11\$' '$root/build/rpms/sddm/source.lock'"
 
 # --- oem-only identities in the lock (#277): the live ISO check tolerates exactly those -------------
-printf '# oem-only=plasma-setup 0:6.6.4-1.fc44.aarch64\n# oem-only=dracut-kiwi-oem-repart 0:11.1.1-2.fc44.noarch\nfoo 0:1-1.fc44.aarch64 aa foo\n' >"$tmp/oem.lock"
+printf '# only=oem,oem+security plasma-setup 0:6.6.4-1.fc44.aarch64\n# only=oem,oem+security dracut-kiwi-oem-repart 0:11.1.1-2.fc44.noarch\nfoo 0:1-1.fc44.aarch64 aa foo\n' >"$tmp/oem.lock"
 printf -- '-dracut-kiwi-oem-repart 0:11.1.1-2.fc44.noarch\n-plasma-setup 0:6.6.4-1.fc44.aarch64\n' >"$tmp/d-ok"
 printf -- '-plasma-setup 0:6.6.4-1.fc44.aarch64\n' >"$tmp/d-missing-oem"
 printf -- '-dracut-kiwi-oem-repart 0:11.1.1-2.fc44.noarch\n-plasma-setup 0:6.6.4-1.fc44.aarch64\n-foo 0:1-1.fc44.aarch64\n' >"$tmp/d-extra-lock"
@@ -180,6 +180,29 @@ expect fail "live check: a lock with oem-only entries but an exact match fails" 
 printf 'foo 0:1-1.fc44.x86_64 aa foo\n' >"$tmp/plain.lock"
 expect pass "live check: a lock without oem-only entries needs an exact match (x86_64)" pin_live_diff_ok "$tmp/plain.lock" "$tmp/d-empty"
 expect fail "live check: ... and any drift fails" pin_live_diff_ok "$tmp/plain.lock" "$tmp/d-unlocked"
+
+# --- per-combination only= lines (ADR-0017): each image is checked exactly against its own set -------
+cat >"$tmp/ed.lock" <<'EOF'
+# only=oem,oem+security plasma-setup 0:6.6.4-1.fc44.aarch64
+# only=live+security,oem+security nmap 0:7-1.fc44.aarch64
+# only=oem+security sec-oem 0:1-1.fc44.aarch64
+foo 0:1-1.fc44.aarch64 aa foo
+plasma-setup 0:6.6.4-1.fc44.aarch64 aa plasma-setup
+nmap 0:7-1.fc44.aarch64 aa nmap
+sec-oem 0:1-1.fc44.aarch64 aa sec-oem
+EOF
+printf -- '-nmap 0:7-1.fc44.aarch64\n-plasma-setup 0:6.6.4-1.fc44.aarch64\n-sec-oem 0:1-1.fc44.aarch64\n' >"$tmp/d-main-live"
+printf -- '-plasma-setup 0:6.6.4-1.fc44.aarch64\n-sec-oem 0:1-1.fc44.aarch64\n' >"$tmp/d-sec-live"
+printf -- '-sec-oem 0:1-1.fc44.aarch64\n-live-only 0:1-1.fc44.aarch64\n' >"$tmp/d-sec-oem-lenient"
+printf -- '-nmap 0:7-1.fc44.aarch64\n-sec-oem 0:1-1.fc44.aarch64\n-live-only 0:1-1.fc44.aarch64\n' >"$tmp/d-main-oem"
+printf -- '-nmap 0:7-1.fc44.aarch64\n' >"$tmp/d-main-oem-bad"
+expect pass "combo live: lacks every package marked for other combos" pin_combo_diff_ok "$tmp/ed.lock" live "$tmp/d-main-live" strict
+expect fail "combo live: a security package on the main ISO is drift" pin_combo_diff_ok "$tmp/ed.lock" live "$tmp/d-sec-live" strict
+expect pass "combo live+security: has nmap, lacks the oem-only ones" pin_combo_diff_ok "$tmp/ed.lock" live+security "$tmp/d-sec-live" strict
+expect fail "combo live+security: missing nmap is drift" pin_combo_diff_ok "$tmp/ed.lock" live+security "$tmp/d-main-live" strict
+expect pass "combo oem+security (lenient): may also leave out live parts" pin_combo_diff_ok "$tmp/ed.lock" oem+security "$tmp/d-sec-oem-lenient" lenient
+expect pass "combo oem (lenient): lacks the security packages" pin_combo_diff_ok "$tmp/ed.lock" oem "$tmp/d-main-oem" lenient
+expect fail "combo oem (lenient): a security package on the main disk is drift" pin_combo_diff_ok "$tmp/ed.lock" oem "$tmp/d-main-oem-bad" lenient
 
 echo "$pass passed, $fail failed"
 [[ "$fail" == 0 ]]

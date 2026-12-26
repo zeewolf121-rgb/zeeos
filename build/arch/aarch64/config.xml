@@ -15,6 +15,7 @@
   <profiles>
     <profile name="live" description="Live ISO with the installer" import="true"/>
     <profile name="oem" description="Raw disk image: first-boot user creation, no live parts, no installer"/>
+    <profile name="security" description="ZeeOS Security edition (ADR-0017): combined with live or oem; build-iso.sh ZEEOS_EDITION=security"/>
   </profiles>
   <preferences>
     <version>0.1.0</version>
