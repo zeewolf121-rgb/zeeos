@@ -1,6 +1,6 @@
 # ADR-0016: Security tooling: Kali via Distrobox, a native Fedora tool set, and a scoped AI agent bridge
 
-- Status: Proposed
+- Status: Accepted (PR #367 merged after review)
 - Date: 2026-12-09
 - Deciders: owner; architect (Claude); reviewer (Codex)
 - Refs: #366
