@@ -71,3 +71,14 @@ the tools image is built locally (no `TOOLS_IMAGE` in the arch's `tools-image.lo
   cache on `Containerfile` + `base-image.lock`.
 - `ZEEOS_BUILD_CACHE_FROM=<ref>`: passed as `--cache-from`.
 - `ZEEOS_KIWI_CACHE=<abs dir>`: mounted at `/var/cache/kiwi` to keep kiwi's package cache.
+
+## Editions (ADR-0017)
+
+`make iso EDITION=security` and `make utm-disk EDITION=security` build the ZeeOS Security edition. It
+uses the kiwi profile `security` on top of `live` or `oem`, adds the package block with
+`profiles="security"` from `common/packages.xml`, and copies the overlay in `editions/security/root/`.
+Output goes to `out/<arch>-security[-oem]/`. The ISO must stay under 1.9 GiB.
+
+Each arch's `packages.lock` is the union of every combination it builds: `live`, `oem`,
+`security-live` and `security-oem`. An identity that not every combination installs gets a header line
+`# only=<combos> <name> <evra>`, so each image's package check is exact (`build/pin/lib.sh`).
