@@ -5,11 +5,22 @@
 name: boot-test
 on:
   workflow_call:
+    inputs:
+      # ADR-0017 (#410): build-iso calls this once per edition. The Security ISO comes from the
+      # security-iso-<arch> artifact; names and output paths carry the edition so calls don't collide.
+      edition:
+        type: string
+        default: main
+      sb:
+        description: JSON list of Secure Boot cells to run
+        type: string
+        default: '["on", "off"]'
 permissions:
   contents: read
   actions: read   # scripts/fetch-artifact.sh reads this run's artifact through the REST API
 jobs:
   selftest:
+    if: inputs.edition == 'main'
     name: Boot harness fixture self-tests
     runs-on: ubuntu-24.04
     steps:
@@ -23,7 +34,7 @@ jobs:
       fail-fast: false
       matrix:
         arch: [x86_64, aarch64]
-        sb: ['on', 'off']
+        sb: ${{ fromJSON(inputs.sb) }}
         include:
           - arch: x86_64
             runner: ubuntu-24.04
@@ -36,13 +47,15 @@ jobs:
             runner: ubuntu-24.04-arm
             pkgs: qemu-system-arm qemu-efi-aarch64
             timeout: 1800
-    name: boot (${{ matrix.arch }}, sb-${{ matrix.sb }})
+    name: boot (${{ matrix.arch }}, sb-${{ matrix.sb }}${{ inputs.edition != 'main' && format(', {0}', inputs.edition) || '' }})
     runs-on: ${{ (matrix.arch == 'aarch64' && github.event.pull_request.head.repo.fork != true) && fromJSON('["self-hosted", "macOS", "ARM64", "zeeos-aarch64"]') || matrix.runner }}
     timeout-minutes: 45
     env:
       ARCH: ${{ matrix.arch }}
       SB: ${{ matrix.sb }}
-      OUT: out/boot-test/${{ matrix.arch }}-sb${{ matrix.sb }}
+      OUT: out/boot-test/${{ matrix.arch }}-sb${{ matrix.sb }}${{ inputs.edition != 'main' && format('-{0}', inputs.edition) || '' }}
+      # Artifact names: iso-<arch> for main, <edition>-iso-<arch> otherwise; same for boot results.
+      PRE: ${{ inputs.edition != 'main' && format('{0}-', inputs.edition) || '' }}
       TIMEOUT: ${{ matrix.timeout }}
     steps:
       - uses: actions/checkout@v5
@@ -95,17 +108,17 @@ jobs:
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: scripts/fetch-artifact.sh "${{ github.run_id }}" "iso-${{ matrix.arch }}" "out/${{ matrix.arch }}/image"
+        run: scripts/fetch-artifact.sh "${{ github.run_id }}" "${PRE}iso-${{ matrix.arch }}" "out/${{ matrix.arch }}/image"
       - name: Download the ISO
         if: steps.fetch.outcome != 'success'
         uses: actions/download-artifact@v6
         with:
-          name: iso-${{ matrix.arch }}
+          name: ${{ env.PRE }}iso-${{ matrix.arch }}
           path: out/${{ matrix.arch }}/image
       - name: Boot
         run: |
           iso="$(find "out/$ARCH/image" -name '*.iso' | head -n1)"
-          [[ -n "$iso" ]] || { echo "::error::no ISO in iso-$ARCH artifact"; exit 1; }
+          [[ -n "$iso" ]] || { echo "::error::no ISO in ${PRE}iso-$ARCH artifact"; exit 1; }
           make boot-test ARCH="$ARCH" SECUREBOOT="$SB" ISO="$iso" OUT="$OUT"
       - name: Summary (boot time, idle RAM, per-step results)
         if: always()
@@ -115,7 +128,7 @@ jobs:
           boot="$(prop boot_seconds)"; used="$(prop idle_used_kb)"; total="$(prop idle_total_kb)"
           theme="$(prop theme_check)"; diff="$(prop light_dark_diff_pct)"
           mib() { [[ -n "$1" ]] && echo "$(( $1 / 1024 )) MiB" || echo n/a; }
-          { echo "### boot $ARCH sb-$SB: accel $(cat "$OUT/accel" 2>/dev/null || echo n/a)"
+          { echo "### boot ${PRE}$ARCH sb-$SB: accel $(cat "$OUT/accel" 2>/dev/null || echo n/a)"
             echo "| boot time | idle RAM used | RAM total | theme check | light/dark diff |"
             echo "|---|---|---|---|---|"
             echo "| ${boot:-n/a} s | $(mib "$used") | $(mib "$total") | ${theme:-n/a} | ${diff:-n/a}${diff:+ %} |"
@@ -148,7 +161,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: boot-${{ matrix.arch }}-sb${{ matrix.sb }}
+          name: ${{ env.PRE }}boot-${{ matrix.arch }}-sb${{ matrix.sb }}
           path: |
             ${{ env.OUT }}/serial.log
             ${{ env.OUT }}/screenshot*.ppm
