@@ -10,6 +10,9 @@ kiwi_type="" kiwi_profiles=""
 [[ ! -f /.profile ]] || source /.profile
 oem=0
 if [[ "${kiwi_type:-}" == oem || ",${kiwi_profiles:-}," == *,oem,* ]]; then oem=1; fi
+# ZeeOS Security edition (ADR-0017): its own kiwi profile, on top of live or oem.
+security=0
+if [[ ",${kiwi_profiles:-}," == *,security,* ]]; then security=1; fi
 
 echo "ZeeOS" >/etc/hostname
 systemctl set-default graphical.target
@@ -75,6 +78,17 @@ if [[ -f /usr/share/sddm/themes/zeeos/metadata.desktop ]]; then
   install -d /etc/sddm.conf.d
   # Sorts after desktop/live's 20-zeeos-theme.conf (Current=breeze), so this one wins.
   printf '[Theme]\nCurrent=zeeos\n' >/etc/sddm.conf.d/30-zeeos-theme.conf
+fi
+# ZeeOS Security edition (ADR-0017): cheap defenses on by default. auditd runs live and installed.
+# AIDE builds its baseline 15 minutes after the first installed boot and checks daily; its units skip
+# the live session. USBGuard, snapper, Suricata and ClamAV stay off until zeeos-ir enables them.
+if (( security )); then
+  systemctl enable auditd.service zeeos-aide-init.timer zeeos-aide-check.timer
+  for u in usbguard.service suricata.service clamav-freshclam.service; do
+    if systemctl is-enabled --quiet "$u" 2>/dev/null; then systemctl disable "$u"; fi
+  done
+elif [[ -e /usr/lib/systemd/system/zeeos-aide-init.service ]]; then
+  echo "Security edition units found in a main-edition image" >&2; exit 1
 fi
 rm -f /etc/machine-id
 touch /etc/machine-id

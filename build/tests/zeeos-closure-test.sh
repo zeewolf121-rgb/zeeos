@@ -181,5 +181,30 @@ printf 'foo 0:1-1.fc44.x86_64 aa foo\n' >"$tmp/plain.lock"
 expect pass "live check: a lock without oem-only entries needs an exact match (x86_64)" pin_live_diff_ok "$tmp/plain.lock" "$tmp/d-empty"
 expect fail "live check: ... and any drift fails" pin_live_diff_ok "$tmp/plain.lock" "$tmp/d-unlocked"
 
+# --- per-combination "# only=" lines (ADR-0017): each image is checked against exactly its own set ---
+# nmap: security images only. plasma-setup: the two oem disks. calamares: the two live ISOs.
+printf '%s\n' '# only=security-live,security-oem nmap 0:7.95-1.fc44.aarch64' \
+  '# only=oem,security-oem plasma-setup 0:6.6.4-1.fc44.aarch64' \
+  '# only=live,security-live calamares 0:3.3.14-1.zeeos1.fc44.aarch64' \
+  'foo 0:1-1.fc44.aarch64 aa foo' >"$tmp/ed.lock"
+printf -- '-calamares 0:3.3.14-1.zeeos1.fc44.aarch64\n-nmap 0:7.95-1.fc44.aarch64\n' >"$tmp/d-oem"
+printf -- '-nmap 0:7.95-1.fc44.aarch64\n-plasma-setup 0:6.6.4-1.fc44.aarch64\n' >"$tmp/d-live"
+printf -- '-plasma-setup 0:6.6.4-1.fc44.aarch64\n' >"$tmp/d-sec-live"
+printf -- '-calamares 0:3.3.14-1.zeeos1.fc44.aarch64\n' >"$tmp/d-sec-oem"
+expect pass "only=: main live ISO lacks exactly the security and oem packages" pin_combo_diff_ok "$tmp/ed.lock" "$tmp/d-live" live
+expect pass "only=: main oem disk lacks exactly the security and live packages" pin_combo_diff_ok "$tmp/ed.lock" "$tmp/d-oem" oem
+expect pass "only=: security live ISO lacks exactly the oem packages" pin_combo_diff_ok "$tmp/ed.lock" "$tmp/d-sec-live" security-live
+expect pass "only=: security oem disk lacks exactly the live packages" pin_combo_diff_ok "$tmp/ed.lock" "$tmp/d-sec-oem" security-oem
+expect pass "only=: pin_live_diff_ok is the main live check" pin_live_diff_ok "$tmp/ed.lock" "$tmp/d-live"
+expect fail "only=: a security package on the main ISO is drift" pin_combo_diff_ok "$tmp/ed.lock" "$tmp/d-sec-live" live
+expect fail "only=: a security package missing from the security ISO is drift" pin_combo_diff_ok "$tmp/ed.lock" "$tmp/d-live" security-live
+expect fail "only=: an unlocked package on the security ISO fails" bash -c "
+  source '$root/build/pin/lib.sh'; cp '$tmp/d-sec-live' '$tmp/d-sec-plus'; echo '+bar 0:1-1.fc44.aarch64' >>'$tmp/d-sec-plus'
+  pin_combo_diff_ok '$tmp/ed.lock' '$tmp/d-sec-plus' security-live"
+expect pass "only=: a legacy oem-only lock means oem and security-oem" bash -c "
+  source '$root/build/pin/lib.sh'
+  [[ \"\$(pin_lock_not_in '$tmp/oem.lock' security-live)\" == \"\$(pin_lock_not_in '$tmp/oem.lock' live)\" ]] &&
+  [[ -z \"\$(pin_lock_not_in '$tmp/oem.lock' security-oem)\" ]]"
+
 echo "$pass passed, $fail failed"
 [[ "$fail" == 0 ]]

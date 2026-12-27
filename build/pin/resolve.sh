@@ -40,34 +40,42 @@ if [[ -f "$zl" ]]; then
 fi
 
 # 1. Let kiwi itself resolve (prepare only) so the lock matches what a real build installs.
-resolve_profile() {   # resolve_profile <live|oem> <ids-out>
-  ZEEOS_UNPINNED=1 ZEEOS_RESOLVE_ONLY=1 ZEEOS_PROFILE="$1" "$PIN_ROOT/build/build-iso.sh" "$arch" "$out"
+resolve_combo() {   # resolve_combo <live|oem|security-live|security-oem> <ids-out>
+  local edition=main profile="$1"
+  case "$1" in security-*) edition=security profile="${1#security-}" ;; esac
+  ZEEOS_UNPINNED=1 ZEEOS_RESOLVE_ONLY=1 ZEEOS_PROFILE="$profile" ZEEOS_EDITION="$edition" \
+    "$PIN_ROOT/build/build-iso.sh" "$arch" "$out"
   pin_identities <"$out/resolved.list" >"$2"
-  [[ -s "$2" ]] || { echo "kiwi resolved no packages for the $1 profile" >&2; exit 1; }
+  [[ -s "$2" ]] || { echo "kiwi resolved no packages for $1" >&2; exit 1; }
 }
-# An arch whose description has an oem profile (aarch64, #277) is resolved twice and locked as the
-# union. The identities only the oem disk installs are recorded as "# oem-only=" header lines so the
-# live ISO check can tolerate exactly those; the oem check needs every disk package locked.
-# The two resolves are minutes apart: if the live mirrors moved in between, a package resolves to two
+# Every image combination the arch builds is resolved, and the lock is their union (ADR-0017):
+# live always; oem where the description has an oem profile (aarch64, #277); security-live and
+# security-oem where it has a security profile. An identity that not every combination installs is
+# recorded as a "# only=<combos>" header line, so each image's check is exact (build/pin/lib.sh).
+# The resolves are minutes apart: if the live mirrors moved in between, a package resolves to two
 # versions and only one is downloadable. Resolve again (fail closed after 3 tries) instead of locking skew.
-: >"$out/oem-only.ids"
-if grep -q '<profile name="oem"' "$PIN_ROOT/build/arch/$arch/config.xml"; then
-  for try in 1 2 3; do
-    resolve_profile live "$out/resolved.live.ids"
-    resolve_profile oem "$out/resolved.oem.ids"
-    # Same name.arch with a different version in the two sets = skew.
-    LC_ALL=C sort -u "$out/resolved.live.ids" "$out/resolved.oem.ids" \
-      | awk '{ a = $2; sub(/^.*\./, "", a); k = $1 "." a; c[k]++; l[k] = l[k] " " $2 }
-             END { for (k in c) if (c[k] > 1) print k ":" l[k] }' >"$out/skew.txt"
-    [[ ! -s "$out/skew.txt" ]] && break
-    echo "live and oem resolves disagree on versions (try $try of 3):" >&2; cat "$out/skew.txt" >&2
-    [[ "$try" != 3 ]] || { echo "repo metadata kept moving; rerun make pin-packages" >&2; exit 1; }
-  done
-  LC_ALL=C comm -13 "$out/resolved.live.ids" "$out/resolved.oem.ids" >"$out/oem-only.ids"
-  LC_ALL=C sort -u "$out/resolved.live.ids" "$out/resolved.oem.ids" >"$out/resolved.ids"
-else
-  resolve_profile live "$out/resolved.ids"
+cfg="$PIN_ROOT/build/arch/$arch/config.xml"
+combos=(live)
+if grep -q '<profile name="oem"' "$cfg"; then combos+=(oem); fi
+if grep -q '<profile name="security"' "$cfg"; then
+  combos+=(security-live)
+  if grep -q '<profile name="oem"' "$cfg"; then combos+=(security-oem); fi
 fi
+for try in 1 2 3; do
+  for c in "${combos[@]}"; do resolve_combo "$c" "$out/resolved.$c.ids"; done
+  # Same name.arch with a different version in two sets = skew.
+  for c in "${combos[@]}"; do cat "$out/resolved.$c.ids"; done | LC_ALL=C sort -u \
+    | awk '{ a = $2; sub(/^.*\./, "", a); k = $1 "." a; c[k]++; l[k] = l[k] " " $2 }
+           END { for (k in c) if (c[k] > 1) print k ":" l[k] }' >"$out/skew.txt"
+  [[ ! -s "$out/skew.txt" ]] && break
+  echo "the ${combos[*]} resolves disagree on versions (try $try of 3):" >&2; cat "$out/skew.txt" >&2
+  [[ "$try" != 3 ]] || { echo "repo metadata kept moving; rerun make pin-packages" >&2; exit 1; }
+done
+for c in "${combos[@]}"; do cat "$out/resolved.$c.ids"; done | LC_ALL=C sort -u >"$out/resolved.ids"
+# "<combo,...> <name> <evra>" for every identity that some combination leaves out.
+for c in "${combos[@]}"; do sed "s/^/$c /" "$out/resolved.$c.ids"; done \
+  | awk -v total="${#combos[@]}" '{ k = $2 " " $3; n[k]++; l[k] = (k in l ? l[k] "," : "") $1 }
+      END { for (k in n) if (n[k] < total) print l[k], k }' | LC_ALL=C sort -k2 >"$out/only.lines"
 # Fail closed: a package ZeeOS rebuilds (a locked build/rpms/<name>/source.lock) must never be
 # pinned as Fedora's stock build, e.g. calamares with setxkbmap (ADR-0011). Without zeeos.lock
 # kiwi only saw Fedora, so stop instead of silently locking the stock RPM.
@@ -149,7 +157,8 @@ fi
 # publish was skipped (PUBLISH=0) or failed must publish on the next run, not stop here.
 if [[ -f "$lock" && -n "$(pin_lock_header "$lock" closure)" \
       && "$(pin_lock_body "$lock")" == "$(LC_ALL=C sort "$new")" \
-      && "$(pin_lock_oem_only "$lock")" == "$(cat "$out/oem-only.ids")" ]]; then
+      && -z "$(pin_lock_oem_only "$lock")" \
+      && "$(sed -n 's/^# only=//p' "$lock")" == "$(cat "$out/only.lines")" ]]; then
   echo "packages.lock for $arch unchanged"; echo unchanged >"$out/pin.status"; exit 0
 fi
 {
@@ -160,7 +169,7 @@ fi
   echo "# arch=$arch"
   echo "# resolved=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "# closure="   # filled in by publish.sh
-  while read -r n evra; do echo "# oem-only=$n $evra"; done <"$out/oem-only.ids"
+  sed 's/^/# only=/' "$out/only.lines"
   cat "$new"
 } >"$lock"
 echo changed >"$out/pin.status"

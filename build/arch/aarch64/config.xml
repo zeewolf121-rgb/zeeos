@@ -14,6 +14,7 @@
        its profile option set to oem (build-iso.sh does that for ZEEOS_PROFILE=oem). -->
   <profiles>
     <profile name="live" description="Live ISO with the installer" import="true"/>
+    <profile name="security" description="ZeeOS Security edition (ADR-0017): combined with live or oem, adds the offensive and defensive tool sets"/>
     <profile name="oem" description="Raw disk image: first-boot user creation, no live parts, no installer"/>
   </profiles>
   <preferences>

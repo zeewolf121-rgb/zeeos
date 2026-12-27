@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# ZeeOS Security edition (ADR-0017): build the first AIDE file-integrity baseline of the installed
+# system. It runs once, 15 minutes after the first boot (zeeos-aide-init.timer), at idle priority so
+# it doesn't slow the desktop. The live session never builds one.
+[Unit]
+Description=ZeeOS Security: build the AIDE file-integrity baseline
+ConditionPathExists=!/var/lib/aide/aide.db.gz
+ConditionKernelCommandLine=!rd.live.image
+
+[Service]
+Type=oneshot
+Nice=19
+IOSchedulingClass=idle
+CPUQuota=50%
+ExecStart=/usr/sbin/aide --init
+ExecStartPost=/usr/bin/mv -f /var/lib/aide/aide.db.new.gz /var/lib/aide/aide.db.gz

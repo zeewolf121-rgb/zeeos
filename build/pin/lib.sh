@@ -30,10 +30,27 @@ pin_lock_identities() { grep -v '^#' "$1" | awk 'NF >= 3 && $5 != "zeeos-rebuild
 pin_lock_oem_only() { sed -n 's/^# oem-only=//p' "$1" | LC_ALL=C sort -u; }
 
 # Live ISO check: <diff> is the comm output of build-iso.sh ("-id" only in the lock, "+id" only in the image).
-# Passes when the "-" lines are exactly the lock's oem-only set and there is no "+" line. Fail closed.
-pin_live_diff_ok() {
-  [[ "$(LC_ALL=C sort "$2")" == "$(pin_lock_oem_only "$1" | sed 's/^/-/' | LC_ALL=C sort)" ]]
+# Image combinations (ADR-0017): live, oem, security-live, security-oem. The lock is the union of every
+# combination the arch builds. An identity that not every combination installs gets a header line
+# "# only=<combo>[,<combo>...] <name> <evra>" listing the combinations that do install it.
+# A lock written before ADR-0017 has "# oem-only=" lines instead. Those mean oem,security-oem.
+# pin_lock_not_in <lock> <combo>: the identities that <combo> does not install.
+pin_lock_not_in() {
+  { sed -n 's/^# only=//p' "$1" | awk -v c="$2" '{ n = split($1, a, ","); hit = 0
+        for (i = 1; i <= n; i++) if (a[i] == c) hit = 1
+        if (!hit) print $2, $3 }'
+    case "$2" in oem|security-oem) ;; *) pin_lock_oem_only "$1" ;; esac
+  } | LC_ALL=C sort -u
 }
+
+# Exact check for one combination: <diff> is the comm output of build-iso.sh ("-id" only in the lock,
+# "+id" only in the image). It passes when the "-" lines are exactly the lock's not-in-<combo> set and
+# there is no "+" line. Fails closed.
+pin_combo_diff_ok() {
+  [[ "$(LC_ALL=C sort "$2")" == "$(pin_lock_not_in "$1" "$3" | sed 's/^/-/' | LC_ALL=C sort)" ]]
+}
+# The main live ISO check (kept for callers and tests from before ADR-0017).
+pin_live_diff_ok() { pin_combo_diff_ok "$1" "$2" live; }
 
 # Lock lines with origin $2 ("fedora" matches lines without an origin column).
 pin_lock_lines() {
