@@ -35,6 +35,7 @@ scripts/release-notes.sh v0.5.0-rc.1 -c "$tmp/CHANGELOG.md" >"$tmp/notes.md"
 grep -q 'first candidate' "$tmp/notes.md" || die "notes lack the changelog section"
 grep -q -- '- thing' "$tmp/notes.md" || die "notes lack the subsection"
 if grep -q -e NEWER-ENTRY -e OLDER-ENTRY -e RC10-ENTRY "$tmp/notes.md"; then die "notes include other versions (rc.10 for rc.1?)"; fi
+grep -qF 'zeeos-security-0.5.0-rc.1-x86_64.iso' "$tmp/notes.md" || die "notes lack the Security ISO"
 for s in 'sha256sum -c' 'shasum -a 256' 'Get-FileHash' 'minisign -Vm SHA256SUMS -p zeeos-ci.pub'; do
   grep -qF -- "$s" "$tmp/notes.md" || die "notes lack '$s'"
 done
@@ -55,6 +56,22 @@ for n in zeeos-0.5.0-rc.1-x86_64.iso zeeos-0.5.0-rc.1-aarch64.iso zeeos-0.5.0-rc
 done
 (cd "$tmp/rel" && sha256sum -c SHA256SUMS >/dev/null) || die "staged SHA256SUMS does not verify"
 pass "release-assets.sh naming and SHA256SUMS"
+# Security edition (ADR-0017): a security/ directory or a "security" file name selects zeeos-security-*.
+mkdir -p "$tmp/in-sec/security"
+printf 'sec x86 iso\n' >"$tmp/in-sec/security/kiwi-out.x86_64.iso"
+printf 'sec arm iso\n' >"$tmp/in-sec/kiwi-security.aarch64.iso"
+scripts/release-assets.sh -v 1.1.0 -o "$tmp/rel-sec" "$tmp"/in/* "$tmp/in-sec/security/kiwi-out.x86_64.iso" \
+  "$tmp/in-sec/kiwi-security.aarch64.iso" >/dev/null
+for n in zeeos-1.1.0-x86_64.iso zeeos-1.1.0-aarch64.iso zeeos-1.1.0-aarch64.utm.zip \
+         zeeos-security-1.1.0-x86_64.iso zeeos-security-1.1.0-aarch64.iso; do
+  grep -qF "  $n" "$tmp/rel-sec/SHA256SUMS" || die "SHA256SUMS lacks $n"
+done
+grep -q 'sec x86 iso' "$tmp/rel-sec/zeeos-security-1.1.0-x86_64.iso" || die "Security x86_64 ISO staged from the wrong file"
+grep -q '^x86 iso' "$tmp/rel-sec/zeeos-1.1.0-x86_64.iso" || die "main x86_64 ISO staged from the wrong file"
+(cd "$tmp/rel-sec" && sha256sum -c SHA256SUMS >/dev/null) || die "Security SHA256SUMS does not verify"
+expect_fail "two Security x86_64 ISOs rejected" scripts/release-assets.sh -n -v 1.1.0 -o "$tmp/x" \
+  "$tmp/in-sec/security/kiwi-out.x86_64.iso" "$tmp/in-sec/security/../security/kiwi-out.x86_64.iso"
+pass "release-assets.sh Security edition naming"
 truncate -s 2G "$tmp/big.x86_64.iso"   # exactly 2 GiB, sparse
 expect_fail "oversize asset (2 GiB) rejected" scripts/release-assets.sh -v 0.5.0 -o "$tmp/big" "$tmp/big.x86_64.iso"
 [[ ! -e $tmp/big ]] || die "oversize run created the output dir"

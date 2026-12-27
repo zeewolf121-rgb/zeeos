@@ -1,7 +1,8 @@
 # Release (docs/AUTOPILOT.md §8, ADR-0007). Autopilot may only start release candidates
 # (vX.Y.Z-rc.N, published as pre-releases). A final vX.Y.Z is a hard stop: it must be a tag the
-# owner pushed. Assets: both ISOs, the UTM bundle, the key files, SHA256SUMS and its minisign
-# signature (ADR-0007); verify-release then checks the published release like a user would.
+# owner pushed. Assets: both ISOs, the UTM bundle, the Security edition ISOs (ADR-0017, #413:
+# zeeos-security-<ver>-<arch>.iso), the key files, SHA256SUMS and its minisign signature
+# (ADR-0007); verify-release then checks the published release like a user would.
 name: release
 on:
   push:
@@ -74,12 +75,22 @@ jobs:
         with:
           name: utm-bundle-aarch64
           path: in
+      # The Security ISOs (build-iso's security-iso-<arch>) go under in/security/, which
+      # release-assets.sh publishes as zeeos-security-<ver>-<arch>.iso.
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: security-iso-*
+          merge-multiple: true
+          path: in/security
       # Published names, the < 2 GiB asset limit, the key files and SHA256SUMS (scripts/release-assets.sh, P5-6).
       - name: Stage assets
         run: |
           shopt -s nullglob
           files=(in/*.iso in/*.utm.zip)
           (( ${#files[@]} == 3 )) || { echo "::error::want two ISOs and the UTM bundle, got: ${files[*]:-none}"; exit 1; }
+          sec=(in/security/*.iso)
+          (( ${#sec[@]} == 2 )) || { echo "::error::want two Security ISOs, got: ${sec[*]:-none}"; exit 1; }
+          files+=("${sec[@]}")
           scripts/release-assets.sh -v "$VERSION" -o dist "${files[@]}"
       - name: Sign (minisign, CI key)
         env:
