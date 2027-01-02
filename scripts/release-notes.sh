@@ -37,6 +37,13 @@ section() {
 }
 
 cat <<EOF
+## Downloads
+
+| Edition | x86_64 | aarch64 (Apple silicon, ARM PCs) |
+|---|---|---|
+| ZeeOS | \`zeeos-$ver-x86_64.iso\` | \`zeeos-$ver-aarch64.iso\`, UTM: \`zeeos-$ver-aarch64.utm.zip\` |
+| ZeeOS Security (offensive and defensive tools, ADR-0017) | \`zeeos-security-$ver-x86_64.iso\` | \`zeeos-security-$ver-aarch64.iso\` |
+
 ## Verify your download
 
 Every release is signed with [minisign](https://jedisct1.github.io/minisign/) (ADR-0007).

@@ -14,8 +14,11 @@ Usage: release-assets.sh -v <version> -o <outdir> [-k <keysdir>] [-n] <file>...
       (default: security/keys; env KEYS_DIR)
   -n  dry run: print what would happen, write nothing
 Each <file> is classified by name: *x86_64*.iso, *aarch64*.iso or *aarch64*.utm.zip.
-Output: zeeos-<ver>-x86_64.iso, zeeos-<ver>-aarch64.iso, zeeos-<ver>-aarch64.utm.zip,
-the three key files and SHA256SUMS (covering the payload assets, not the key files).
+A file whose path has a "security" component or whose name contains "security" is the
+Security edition (ADR-0017) and is published as zeeos-security-<ver>-<arch>.<ext>.
+Output: zeeos-<ver>-x86_64.iso, zeeos-<ver>-aarch64.iso, zeeos-<ver>-aarch64.utm.zip
+(and their zeeos-security-* counterparts), the three key files and SHA256SUMS (covering
+the payload assets, not the key files).
 USG
 }
 
@@ -35,11 +38,13 @@ limit=$((2 * 1024 * 1024 * 1024))
 declare -A src=()
 for f in "$@"; do
   [[ -f $f ]] || { echo "ERROR: no such file: $f" >&2; exit 1; }
-  b=${f##*/}
+  b=${f##*/} ed=""
+  case /$f in */security/*) ed=security- ;; esac
+  case $b in *security*) ed=security- ;; esac
   case $b in
-    *aarch64*.utm.zip) name=zeeos-$ver-aarch64.utm.zip ;;
-    *x86_64*.iso)      name=zeeos-$ver-x86_64.iso ;;
-    *aarch64*.iso)     name=zeeos-$ver-aarch64.iso ;;
+    *aarch64*.utm.zip) name=zeeos-${ed}$ver-aarch64.utm.zip ;;
+    *x86_64*.iso)      name=zeeos-${ed}$ver-x86_64.iso ;;
+    *aarch64*.iso)     name=zeeos-${ed}$ver-aarch64.iso ;;
     *) echo "ERROR: cannot classify $b (want *x86_64*.iso, *aarch64*.iso or *aarch64*.utm.zip)" >&2; exit 1 ;;
   esac
   [[ -z ${src[$name]:-} ]] || { echo "ERROR: two files map to $name: ${src[$name]} and $f" >&2; exit 1; }
