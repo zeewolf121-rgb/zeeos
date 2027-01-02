@@ -2,7 +2,9 @@
 # report (they're required checks): the matrix only runs when ISO inputs changed, and the two
 # summary jobs pass as "not affected" otherwise. Also called by nightly-health and release.
 # Uploads iso-<arch> (release.yml) and build-log-<arch>; size check < 4 GB. Container caching needs
-# build/container/run.sh support (image-builder follow-up). P1-8 adds SB on/off.
+# build/container/run.sh support (image-builder follow-up). P1-8 adds SB on/off. The Security
+# edition (ADR-0017, #410) builds alongside as security-iso-<arch>, which release.yml's iso-*
+# download does not match.
 name: build-iso
 on:
   pull_request:
@@ -39,15 +41,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        arch: [x86_64, aarch64]
+        edition: [main, security]
         include:
           - arch: x86_64
             runner: ubuntu-24.04
           - arch: aarch64
             runner: ubuntu-24.04-arm
+    name: build (${{ matrix.arch }}, ${{ matrix.edition }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     env:
       ARCH: ${{ matrix.arch }}
+      EDITION: ${{ matrix.edition }}
+      # The image directory and the artifact prefix/suffix for this edition.
+      IMG: out/${{ matrix.arch }}${{ matrix.edition == 'security' && '-security' || '' }}
+      SUF: ${{ matrix.edition == 'security' && '-security' || '' }}
     steps:
       - uses: actions/checkout@v5
       - name: Free runner disk (the ISO build needs the space, #351)
@@ -63,19 +72,20 @@ jobs:
         run: |
           mkdir -p out
           set -o pipefail
-          make iso ARCH="$ARCH" 2>&1 | tee "out/build-$ARCH.log"
-      - name: Size check (hybrid ISO must stay under 4 GB, MISSION §3)
+          make iso ARCH="$ARCH" EDITION="$EDITION" 2>&1 | tee "out/build-$ARCH$SUF.log"
+      - name: Size check (hybrid ISO under 4 GB, MISSION §3; Security under 1.9 GiB, ADR-0017)
         run: |
-          iso="$(find "out/$ARCH/image" -name '*.iso' | head -n1)"
-          [[ -n "$iso" ]] || { echo "::error::no ISO under out/$ARCH/image"; exit 1; }
-          size="$(stat -c %s "$iso")"
+          iso="$(find "$IMG/image" -name '*.iso' | head -n1)"
+          [[ -n "$iso" ]] || { echo "::error::no ISO under $IMG/image"; exit 1; }
+          size="$(stat -c %s "$iso")"; limit=4000000000
+          [[ "$EDITION" == security ]] && limit=$(( 1900 * 1024 * 1024 ))
           echo "$(basename "$iso"): $size bytes" | tee -a "$GITHUB_STEP_SUMMARY"
-          (( size < 4000000000 )) || { echo "::error::$iso is $size bytes (limit 4000000000)"; exit 1; }
-      - name: Upload ISO (release.yml downloads iso-*)
+          (( size < limit )) || { echo "::error::$iso is $size bytes (limit $limit)"; exit 1; }
+      - name: Upload ISO (release.yml downloads iso-*; the Security ISO is security-iso-*)
         uses: actions/upload-artifact@v6
         with:
-          name: iso-${{ matrix.arch }}
-          path: out/${{ matrix.arch }}/image/*.iso
+          name: ${{ matrix.edition == 'security' && 'security-' || '' }}iso-${{ matrix.arch }}
+          path: ${{ env.IMG }}/image/*.iso
           if-no-files-found: error
           retention-days: ${{ github.event_name == 'pull_request' && 3 || 14 }}
           compression-level: 0
@@ -83,21 +93,29 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: build-log-${{ matrix.arch }}
+          name: build-log-${{ matrix.arch }}${{ env.SUF }}
           path: |
-            out/build-${{ matrix.arch }}.log
-            out/${{ matrix.arch }}/packages.list
-            out/${{ matrix.arch }}/eltorito.txt
+            out/build-${{ matrix.arch }}${{ env.SUF }}.log
+            ${{ env.IMG }}/packages.list
+            ${{ env.IMG }}/eltorito.txt
           if-no-files-found: ignore
           retention-days: 14
       - name: Failure summary for agents (MISSION §11)
         if: failure()
         run: |
-          { echo "### build-iso $ARCH failed"; echo '```'; tail -n 40 "out/build-$ARCH.log" 2>/dev/null; echo '```'
+          { echo "### build-iso $ARCH $EDITION failed"; echo '```'; tail -n 40 "out/build-$ARCH$SUF.log" 2>/dev/null; echo '```'
             echo "Full summary: scripts/ci-summary.sh ${{ github.run_id }}"; } >>"$GITHUB_STEP_SUMMARY"
   boot:
     needs: build
     uses: ./.github/workflows/boot-test.yml
+  # The Security ISO boots with Secure Boot on only: sb-off is the same boot path and is
+  # covered by the main edition above (ADR-0017, #410).
+  boot-security:
+    needs: build
+    uses: ./.github/workflows/boot-test.yml
+    with:
+      edition: security
+      sb: '["on"]'
   # Secure Boot chain in the built ISO (ADR-0004, #9): Microsoft UEFI CA -> shim -> shim's vendor
   # cert -> GRUB, kernel; plus a tampered-GRUB negative test. Gates the required build-iso summary (#289).
   secureboot-chain:
@@ -106,7 +124,8 @@ jobs:
       fail-fast: false
       matrix:
         arch: [x86_64, aarch64]
-    name: secureboot-chain (${{ matrix.arch }})
+        edition: [main, security]
+    name: secureboot-chain (${{ matrix.arch }}${{ matrix.edition == 'security' && ', security' || '' }})
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -115,12 +134,12 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -yq --no-install-recommends sbsigntool xorriso
       - uses: actions/download-artifact@v6
         with:
-          name: iso-${{ matrix.arch }}
+          name: ${{ matrix.edition == 'security' && 'security-' || '' }}iso-${{ matrix.arch }}
           path: out/iso
       - name: Verify the chain (with the tamper test)
         run: |
           iso="$(find out/iso -name '*.iso' | head -n1)"
-          [[ -n "$iso" ]] || { echo "::error::no ISO in iso-${{ matrix.arch }}"; exit 1; }
+          [[ -n "$iso" ]] || { echo "::error::no ISO in the ${{ matrix.edition }} ${{ matrix.arch }} artifact"; exit 1; }
           set -o pipefail
           security/verify-secureboot-chain.sh "$iso" --tamper-test | tee -a "$GITHUB_STEP_SUMMARY"
   # The required summaries (scripts/iso-summary-gate.sh). They fail when the path selection failed
@@ -140,7 +159,7 @@ jobs:
           CHAIN: ${{ needs.secureboot-chain.result }}
         run: scripts/iso-summary-gate.sh "$ISO_CHANGED" "$CHANGES" build="$BUILD" secureboot-chain="$CHAIN"
   boot-test:
-    needs: [changes, boot]
+    needs: [changes, boot, boot-security]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -149,4 +168,5 @@ jobs:
           ISO_CHANGED: ${{ needs.changes.outputs.iso }}
           CHANGES: ${{ needs.changes.result }}
           BOOT: ${{ needs.boot.result }}
-        run: scripts/iso-summary-gate.sh "$ISO_CHANGED" "$CHANGES" boot="$BOOT"
+          BOOT_SECURITY: ${{ needs.boot-security.result }}
+        run: scripts/iso-summary-gate.sh "$ISO_CHANGED" "$CHANGES" boot="$BOOT" boot-security="$BOOT_SECURITY"
